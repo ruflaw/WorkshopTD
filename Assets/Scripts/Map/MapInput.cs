@@ -1,10 +1,15 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
+
 public class MapInput : MonoBehaviour
 {
     [SerializeField] private GameObject cameraArm;
-    [SerializeField] private GameObject cameraObject;
+    [SerializeField] private Camera camera;
+    [SerializeField] private GameObject debugCubeToSnap;
 
     [Header("Orbit Actions")]
     [SerializeField] private InputActionReference mousePressOrbitAction;
@@ -15,6 +20,9 @@ public class MapInput : MonoBehaviour
     [SerializeField] private float minZoom = 10.5f; // Furthest distance
     [SerializeField] private float maxZoom = 1.5f;  // Closest distance
     [SerializeField] private float zoomSensitivity = 0.02f;
+
+    [Header("Placement")]
+    [SerializeField] private LayerMask sphereColliderLayer;
 
     [Header("Settings")]
     [SerializeField] private float mouseSensitivity = 0.2f;
@@ -29,6 +37,8 @@ public class MapInput : MonoBehaviour
     private float targetZoom;
     private float zoomVelocity;
 
+    private MapDataLoader mapDataLoader;
+
     private void Start()
     {
         if (cameraArm != null)
@@ -38,10 +48,12 @@ public class MapInput : MonoBehaviour
             targetPitch = currentPitch = startAngles.x;
         }
 
-        if (cameraObject != null)
+        if (camera != null)
         {
-            targetZoom = Mathf.Clamp(Mathf.Abs(cameraObject.transform.localPosition.z), maxZoom, minZoom);
+            targetZoom = Mathf.Clamp(Mathf.Abs(camera.transform.localPosition.z), maxZoom, minZoom);
         }
+
+        mapDataLoader = GetComponent<MapDataLoader>();
     }
 
     private void OnEnable()
@@ -62,6 +74,7 @@ public class MapInput : MonoBehaviour
     {
         HandleOrbit();
         HandleZoom();
+        HandlePlacement();
     }
 
     private void HandleOrbit()
@@ -97,7 +110,7 @@ public class MapInput : MonoBehaviour
 
     private void HandleZoom()
     {
-        if (cameraObject == null) return;
+        if (camera == null) return;
 
         Vector2 zoomInputVec = zoomAction.action.ReadValue<Vector2>();
         float zoomInput = zoomInputVec.y;
@@ -107,11 +120,33 @@ public class MapInput : MonoBehaviour
             targetZoom = Mathf.Clamp(targetZoom, maxZoom, minZoom);
         }
 
-        Vector3 localPos = cameraObject.transform.localPosition;
+        Vector3 localPos = camera.transform.localPosition;
         float currentDistance = Mathf.Abs(localPos.z);
         float smoothDistance = Mathf.SmoothDamp(currentDistance, targetZoom, ref zoomVelocity, smoothTime);
 
         localPos.z = -smoothDistance;
-        cameraObject.transform.localPosition = localPos;
+        camera.transform.localPosition = localPos;
+    }
+
+    private void HandlePlacement()
+    {
+        if (RaycastUtility.RaycastFromCameraToMouse(camera, out RaycastHit hit, 100f, sphereColliderLayer))
+        {
+            Vector3 hitPos = hit.point;
+            FaceData closestFace = mapDataLoader.GetClosestFace(hitPos);
+            Vector3 faceCenter = mapDataLoader.GetFaceWorldCenter(closestFace);
+            Vector3 faceNormal = mapDataLoader.GetFaceWorldNormal(closestFace);
+            
+            debugCubeToSnap.transform.position = faceCenter;
+
+            Vector3 poleAxis = Vector3.up; 
+            Vector3 tangentNorth = Vector3.ProjectOnPlane(poleAxis, faceNormal).normalized;            
+            if (tangentNorth != Vector3.zero)
+            {
+                debugCubeToSnap.transform.rotation = Quaternion.LookRotation(tangentNorth, faceNormal);
+            }
+            
+            print("MaterialIndex=" + closestFace.materialIndex);
+        }
     }
 }

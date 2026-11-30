@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 8403384040014539875}
   - component: {fileID: 8988906393101465358}
   - component: {fileID: 4763166339598054744}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Camera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -146,7 +146,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8284462467484766931}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: CameraArm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -180,7 +180,7 @@ GameObject:
   - component: {fileID: 3403062235251952751}
   - component: {fileID: 5972797007817203112}
   - component: {fileID: 4713197325856293257}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: DebugSphere
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -273,7 +273,7 @@ GameObject:
   - component: {fileID: 7915570590576958144}
   - component: {fileID: 1297751055144866763}
   - component: {fileID: 1639928572222549816}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Map
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -330,6 +330,9 @@ MonoBehaviour:
   minZoom: 5
   maxZoom: 1.125
   zoomSensitivity: 0.25
+  sphereColliderLayer:
+    serializedVersion: 2
+    m_Bits: 64
   mouseSensitivity: 0.2
   controllerSensitivity: 120
   smoothTime: 0.12

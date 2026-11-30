@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.InputSystem;
 
 #region JSON Data Models
 
@@ -35,6 +36,8 @@ public class MapDataLoader : MonoBehaviour
 {
     [Header("Assign Exported JSON")]
     [SerializeField] private TextAsset mapJsonFile;
+    [SerializeField] private Transform meshTransform;
+    [SerializeField] private Camera camera;
 
     // Fast O(1) lookup by face ID for pathfinding and gameplay
     public Dictionary<int, FaceData> FacesById { get; private set; } = new Dictionary<int, FaceData>();
@@ -76,21 +79,26 @@ public class MapDataLoader : MonoBehaviour
     /// </summary>
     public Vector3 GetFaceWorldCenter(FaceData face)
     {
-        return transform.TransformPoint(face.center);
+        return face.center;
+    }
+
+    public Vector3 GetFaceWorldNormal(FaceData face)
+    {
+        return face.normal;
     }
 
     /// <summary>
     /// Helper to find the closest face to a raycast hit point on the mesh.
     /// </summary>
-    public FaceData GetClosestFace(Vector3 worldHitPoint)
+    public FaceData GetClosestFace(Vector3 position)
     {
-        Vector3 localPoint = transform.InverseTransformPoint(worldHitPoint);
         FaceData closest = null;
         float minSqrDist = float.MaxValue;
 
         foreach (FaceData face in CurrentMap.faces)
         {
-            float sqrDist = (face.center - localPoint).sqrMagnitude;
+            float sqrDist = (face.center - position).sqrMagnitude;
+
             if (sqrDist < minSqrDist)
             {
                 minSqrDist = sqrDist;
@@ -117,7 +125,13 @@ public class MapDataLoader : MonoBehaviour
             };
 
             Vector3 worldCenter = GetFaceWorldCenter(face);
-            Gizmos.DrawSphere(worldCenter, 0.08f);
+            Vector3 normal = GetFaceWorldNormal(face);
+            Gizmos.DrawRay(
+                worldCenter,
+                normal * 0.2f
+            );
+
+            Gizmos.DrawSphere(worldCenter, 0.04f);
 
             // // Draw lines to neighbor faces
             // if (FacesById != null && face.neighbors != null)

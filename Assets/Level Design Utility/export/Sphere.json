@@ -1,6 +1,7 @@
 {
   "meshName": "Sphere",
   "faceCount": 512,
+  "coordinateSystem": "Unity",
   "faces": [
     {
       "id": 0,
@@ -798,8 +799,8 @@
     },
     {
       "id": 38,
-      "materialIndex": 0,
-      "type": "placeable",
+      "materialIndex": 3,
+      "type": "unknown",
       "center": {
         "x": 0.2234,
         "y": 0.1444,
@@ -840,8 +841,8 @@
     },
     {
       "id": 40,
-      "materialIndex": 0,
-      "type": "placeable",
+      "materialIndex": 3,
+      "type": "unknown",
       "center": {
         "x": 0.2323,
         "y": 0.0488,
@@ -1006,8 +1007,8 @@
     },
     {
       "id": 48,
-      "materialIndex": 0,
-      "type": "placeable",
+      "materialIndex": 3,
+      "type": "unknown",
       "center": {
         "x": 0.3126,
         "y": 0.0488,
@@ -1298,8 +1299,8 @@
     },
     {
       "id": 62,
-      "materialIndex": 0,
-      "type": "placeable",
+      "materialIndex": 3,
+      "type": "unknown",
       "center": {
         "x": 0.3006,
         "y": 0.1444,
@@ -1445,8 +1446,8 @@
     },
     {
       "id": 69,
-      "materialIndex": 0,
-      "type": "placeable",
+      "materialIndex": 3,
+      "type": "unknown",
       "center": {
         "x": 0.3663,
         "y": 0.1444,
@@ -1487,8 +1488,8 @@
     },
     {
       "id": 71,
-      "materialIndex": 0,
-      "type": "placeable",
+      "materialIndex": 3,
+      "type": "unknown",
       "center": {
         "x": 0.3809,
         "y": 0.0488,
@@ -1945,8 +1946,8 @@
     },
     {
       "id": 93,
-      "materialIndex": 0,
-      "type": "placeable",
+      "materialIndex": 3,
+      "type": "unknown",
       "center": {
         "x": 0.4179,
         "y": 0.1444,
@@ -1987,8 +1988,8 @@
     },
     {
       "id": 95,
-      "materialIndex": 0,
-      "type": "placeable",
+      "materialIndex": 3,
+      "type": "unknown",
       "center": {
         "x": 0.4346,
         "y": 0.0488,
@@ -2092,8 +2093,8 @@
     },
     {
       "id": 100,
-      "materialIndex": 0,
-      "type": "placeable",
+      "materialIndex": 3,
+      "type": "unknown",
       "center": {
         "x": 0.4535,
         "y": 0.1444,
@@ -2134,8 +2135,8 @@
     },
     {
       "id": 102,
-      "materialIndex": 0,
-      "type": "placeable",
+      "materialIndex": 3,
+      "type": "unknown",
       "center": {
         "x": 0.4716,
         "y": 0.0488,
@@ -2573,8 +2574,8 @@
     },
     {
       "id": 123,
-      "materialIndex": 0,
-      "type": "placeable",
+      "materialIndex": 3,
+      "type": "unknown",
       "center": {
         "x": 0.4716,
         "y": 0.1444,
@@ -2615,8 +2616,8 @@
     },
     {
       "id": 125,
-      "materialIndex": 0,
-      "type": "placeable",
+      "materialIndex": 3,
+      "type": "unknown",
       "center": {
         "x": 0.4904,
         "y": 0.0488,
