@@ -7,7 +7,7 @@ if bpy.context.object and bpy.context.object.mode != 'OBJECT':
     bpy.ops.object.mode_set(mode='OBJECT')
 
 # Get active object
-obj = bpy.context.scene.objects[0]
+obj = bpy.context.active_object
 
 blend_dir = bpy.path.abspath("//")
 export_dir = os.path.join(blend_dir, "export")
