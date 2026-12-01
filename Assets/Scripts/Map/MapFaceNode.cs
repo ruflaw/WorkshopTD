@@ -15,7 +15,9 @@ public class MapFaceNode : MonoBehaviour
         {
             TileType.Placeable => Color.white,
             TileType.Walkable => Color.green,
-            TileType.Unplaceable => Color.yellow,
+            TileType.EnemySpawnPoint => Color.magenta,
+            TileType.NotAvailable => Color.black,
+            TileType.BaseEntry => Color.red,
             _ => Color.gray
         };
 

@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
+
 #if UNITY_EDITOR
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -30,7 +31,9 @@ public enum TileType : int
 {
     Placeable = 0,
     Walkable = 1,
-    Unplaceable = 2
+    EnemySpawnPoint = 2,
+    NotAvailable = 3,
+    BaseEntry = 4,
 }
 #endregion
 
@@ -59,14 +62,8 @@ public class MapDataLoader : MonoBehaviour
 #if UNITY_EDITOR
     private void OnEnable()
     {
-        if (!Application.isPlaying)
-        {
-            EditorApplication.delayCall += RefreshEditorNodes;
-        }
-        else
-        {
-            ClearDebugNodes();
-        }
+        // Refresh nodes both in Edit Mode and when entering Play Mode in the Editor
+        EditorApplication.delayCall += RefreshEditorNodes;
     }
 
     private void OnDisable()
@@ -76,32 +73,27 @@ public class MapDataLoader : MonoBehaviour
 
     private void OnValidate()
     {
-        if (!Application.isPlaying)
-        {
-            EditorApplication.delayCall += RefreshEditorNodes;
-        }
+        // Allow toggling showDebugNodes live during Editor Play Mode as well
+        EditorApplication.delayCall += RefreshEditorNodes;
     }
 
     private bool IsValidTargetForDebugNodes()
     {
         // 1. Block the Prefab asset sitting in the Project folder
-        if (PrefabUtility.IsPartOfPrefabAsset(this))
-            return false;
+        if (PrefabUtility.IsPartOfPrefabAsset(this)) return false;
 
         // 2. Block hidden background preview scenes
-        if (!gameObject.scene.IsValid() || !gameObject.scene.isLoaded)
-            return false;
+        if (!gameObject.scene.IsValid() || !gameObject.scene.isLoaded) return false;
 
         // 3. Optionally block Prefab Isolation Mode (double-clicking the prefab)
-        if (!allowInPrefabIsolationMode && PrefabStageUtility.GetPrefabStage(gameObject) != null)
-            return false;
+        if (!allowInPrefabIsolationMode && PrefabStageUtility.GetPrefabStage(gameObject) != null) return false;
 
         return true;
     }
 
     private void RefreshEditorNodes()
     {
-        if (this == null || Application.isPlaying) return;
+        if (this == null) return;
 
         if (!IsValidTargetForDebugNodes())
         {
@@ -134,7 +126,8 @@ public class MapDataLoader : MonoBehaviour
     {
         CurrentMap = JsonUtility.FromJson<MapData>(jsonText);
 
-        if (FacesById == null) FacesById = new Dictionary<int, FaceData>();
+        if (FacesById == null)
+            FacesById = new Dictionary<int, FaceData>();
         FacesById.Clear();
 
         if (CurrentMap == null || CurrentMap.faces == null)
