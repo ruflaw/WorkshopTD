@@ -36,6 +36,7 @@ public enum TileType : int
 
 #endregion
 
+[ExecuteAlways]
 public class MapDataLoader : MonoBehaviour
 {
     [Header("Assign Exported JSON")]
@@ -47,12 +48,27 @@ public class MapDataLoader : MonoBehaviour
 
     private void Awake()
     {
+        TryLoadMap();
+    }
+
+    private void OnValidate()
+    {
+        // Runs in the Editor whenever you assign or change mapJsonFile in the Inspector
+        if (!Application.isPlaying)
+        {
+            TryLoadMap();
+        }
+    }
+
+    private void TryLoadMap()
+    {
         if (mapJsonFile != null)
         {
             LoadMap(mapJsonFile.text);
         }
-        else
+        else if (Application.isPlaying)
         {
+            // Only log an error in Play Mode so you don't get spammed while setting up the prefab
             Debug.LogError("Map JSON file is not assigned on " + gameObject.name, this);
         }
     }
@@ -60,6 +76,8 @@ public class MapDataLoader : MonoBehaviour
     public void LoadMap(string jsonText)
     {
         CurrentMap = JsonUtility.FromJson<MapData>(jsonText);
+        
+        if (FacesById == null) FacesById = new Dictionary<int, FaceData>();
         FacesById.Clear();
 
         if (CurrentMap == null || CurrentMap.faces == null)
@@ -75,13 +93,6 @@ public class MapDataLoader : MonoBehaviour
 
         Debug.Log($"Loaded map '{CurrentMap.meshName}' with {CurrentMap.faceCount} faces.");
     }
-
-    /// <summary>
-    /// Helper to convert local JSON center coordinates to Unity World Space.
-    /// </summary>
-    public Vector3 GetFaceWorldCenter(FaceData face) => face.center;
-
-    public Vector3 GetFaceWorldNormal(FaceData face) => face.normal;
 
     /// <summary>
     /// Helper to find the closest face to a raycast hit point on the mesh.
@@ -119,7 +130,7 @@ public class MapDataLoader : MonoBehaviour
                 _ => Color.gray
             };
 
-            Vector3 worldCenter = GetFaceWorldCenter(face);
+            Vector3 worldCenter = face.center;
             // Vector3 normal = GetFaceWorldNormal(face);
             // Gizmos.DrawRay(
             //     worldCenter,

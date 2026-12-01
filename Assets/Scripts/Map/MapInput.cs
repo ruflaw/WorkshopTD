@@ -5,7 +5,7 @@ public class MapInput : MonoBehaviour
 {
     [SerializeField] private GameObject cameraArm;
     [SerializeField] private Camera camera;
-    [SerializeField] private GameObject debugCubeToSnap;
+    [SerializeField] private GameObject objectToPlace;
 
     [Header("Orbit Actions")]
     [SerializeField] private InputActionReference mousePressOrbitAction;
@@ -19,10 +19,12 @@ public class MapInput : MonoBehaviour
 [SerializeField] private float maxFov = 60f; // FOV when fully zoomed out (at minZoom)
     [SerializeField] private float zoomSensitivity = 0.02f;
 
-    [Header("Placement")]
+    [Header("Object Placement")]
     [SerializeField] private LayerMask sphereColliderLayer;
+    [SerializeField] private float objectPlacementLerpSpeed = 30f;
+    [SerializeField] private float objectPlacementInvalidLerpSpeed = 0.4f;
 
-    [Header("Settings")]
+    [Header("Player Settings")]
     [SerializeField] private float mouseSensitivity = 0.2f;
     [SerializeField] private float controllerSensitivity = 120f;
     [SerializeField] private float smoothTime = 0.12f; // Lower = snappier, Higher = floatier
@@ -138,37 +140,42 @@ public class MapInput : MonoBehaviour
 
             if (closestFace.materialIndex != 1)
             {
-                PlaceObjectVeryFar(debugCubeToSnap);
+                PlaceInsideSphere(objectToPlace);
                 return;
             }
 
-            PlaceObjectOnFace(debugCubeToSnap, closestFace);
+            PlaceObjectOnFace(objectToPlace, closestFace);
             
             print("MaterialIndex=" + closestFace.materialIndex);
         }
         else
         {
-            PlaceObjectVeryFar(debugCubeToSnap);    
+            PlaceInsideSphere(objectToPlace);    
         }
     }
 
     public void PlaceObjectOnFace(GameObject gameObject, FaceData face)
     {
-        Vector3 faceCenter = mapDataLoader.GetFaceWorldCenter(face);
-        Vector3 faceNormal = mapDataLoader.GetFaceWorldNormal(face);
-        
-        gameObject.transform.position = faceCenter;
+        gameObject.transform.position = Vector3.Lerp(
+            gameObject.transform.position,
+            face.center,
+            Time.deltaTime * objectPlacementLerpSpeed
+        );
 
         Vector3 poleAxis = Vector3.up; 
-        Vector3 tangentNorth = Vector3.ProjectOnPlane(poleAxis, faceNormal).normalized;            
+        Vector3 tangentNorth = Vector3.ProjectOnPlane(poleAxis, face.normal).normalized;            
         if (tangentNorth != Vector3.zero)
         {
-            gameObject.transform.rotation = Quaternion.LookRotation(tangentNorth, faceNormal);
+            gameObject.transform.rotation = Quaternion.LookRotation(tangentNorth, face.normal);
         }
     }
 
-    public void PlaceObjectVeryFar(GameObject gameObject)
+    public void PlaceInsideSphere(GameObject gameObject)
     {
-        gameObject.transform.position = new Vector3(100000, 100000, 100000);
+        gameObject.transform.position = Vector3.Lerp(
+            gameObject.transform.position,
+            Vector3.zero,
+            Time.deltaTime * objectPlacementInvalidLerpSpeed
+        );
     }
 }
