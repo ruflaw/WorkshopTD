@@ -233,8 +233,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapInput
   cameraArm: {fileID: 4261085407419628277}
-  camera: {fileID: 0}
-  objectToPlace: {fileID: 0}
+  camera: {fileID: 8403384040014539875}
+  objectToPlace: {fileID: 4261085407419628277}
   mousePressOrbitAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   orbitAction: {fileID: -1571503211467520809, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   zoomAction: {fileID: 4397429144919089724, guid: 052faaac586de48259a63d0c4782560b, type: 3}
@@ -243,6 +243,7 @@ MonoBehaviour:
   minFov: 35
   maxFov: 60
   zoomSensitivity: 0.25
+  placeAction: {fileID: -1824871483314282117, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   sphereColliderLayer:
     serializedVersion: 2
     m_Bits: 64

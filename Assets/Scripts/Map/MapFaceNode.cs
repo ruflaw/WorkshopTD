@@ -11,15 +11,35 @@ public class MapFaceNode : MonoBehaviour
     {
         if (data == null) return;
 
-        Color baseColor = (TileType)data.materialIndex switch
+        Color baseColor;
+
+        switch ((FaceType)data.typeIndex)
         {
-            TileType.Placeable => Color.white,
-            TileType.Walkable => Color.green,
-            TileType.EnemySpawnPoint => Color.magenta,
-            TileType.NotAvailable => Color.black,
-            TileType.BaseEntry => Color.red,
-            _ => Color.gray
-        };
+            case FaceType.Placeable:
+                baseColor = data.state.occupied ? Color.orange : Color.white;
+                break;
+
+            case FaceType.Walkable:
+                baseColor = Color.green;
+                // Add more lines here
+                break;
+
+            case FaceType.EnemySpawnPoint:
+                baseColor = Color.magenta;
+                break;
+
+            case FaceType.NotAvailable:
+                baseColor = Color.black;
+                break;
+
+            case FaceType.BaseEntry:
+                baseColor = Color.red;
+                break;
+
+            default:
+                baseColor = Color.gray;
+                break;
+        }
 
         // 1. Align local Z (forward) with North tangent and local Y (up) with data.normal
         Vector3 normal = data.normal.normalized;

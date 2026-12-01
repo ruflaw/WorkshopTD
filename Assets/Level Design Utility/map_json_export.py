@@ -42,16 +42,9 @@ world_matrix = obj.matrix_world
 # Correct normal transformation, including non-uniform scale
 normal_matrix = world_matrix.to_3x3().inverted().transposed()
 
-tile_types = {
-    0: "placeable",
-    1: "walkable",
-    2: "unplaceable"
-}
-
 faces_data = []
 
 for face in bm.faces:
-
     # Find neighboring faces
     neighbors = set()
 
@@ -71,9 +64,8 @@ for face in bm.faces:
     mat_idx = face.material_index
 
     faces_data.append({
-        "id": face.index,
-        "materialIndex": mat_idx,
-        "type": tile_types.get(mat_idx, "unknown"),
+        "faceId": face.index,
+        "typeIndex": mat_idx,
         "center": blender_to_unity(center_blender),
         "normal": blender_to_unity(normal_blender),
         "neighbors": sorted(neighbors)

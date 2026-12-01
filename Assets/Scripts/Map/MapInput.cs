@@ -20,6 +20,7 @@ public class MapInput : MonoBehaviour
     [SerializeField] private float zoomSensitivity = 0.02f;
 
     [Header("Object Placement")]
+    [SerializeField] private InputActionReference placeAction;
     [SerializeField] private LayerMask sphereColliderLayer;
     [SerializeField] private float objectPlacementLerpSpeed = 30f;
     [SerializeField] private float objectPlacementInvalidLerpSpeed = 0.4f;
@@ -133,20 +134,41 @@ public class MapInput : MonoBehaviour
 
     private void HandlePlacement()
     {
-        if (RaycastUtility.RaycastFromCameraToMouse(camera, out RaycastHit hit, 100f, sphereColliderLayer))
+        if (RaycastUtility.RaycastFromCameraToMouse(
+            camera, out RaycastHit hit, 100f, sphereColliderLayer
+        ))
         {
             Vector3 hitPos = hit.point;
             FaceData closestFace = mapDataLoader.GetClosestFace(hitPos);
 
-            if (closestFace.materialIndex != 0)
+            if (closestFace.typeIndex != (int)FaceType.Placeable)
             {
                 PlaceInsideSphere(objectToPlace);
                 return;
             }
 
+            switch ((FaceType)closestFace.typeIndex)
+            {
+                case FaceType.Placeable:
+                    break;
+                case FaceType.Walkable:
+                    break;
+                case FaceType.EnemySpawnPoint:
+                    break;
+                case FaceType.NotAvailable:
+                    break;
+                case FaceType.BaseEntry:
+                    break;
+            }
+
             PlaceObjectOnFace(objectToPlace, closestFace);
             
-            print("MaterialIndex=" + closestFace.materialIndex);
+            print("typeIndex=" + closestFace.typeIndex);
+
+            if (placeAction.action.WasPressedThisFrame())
+            {
+                closestFace.state.occupied = true;
+            }
         }
         else
         {

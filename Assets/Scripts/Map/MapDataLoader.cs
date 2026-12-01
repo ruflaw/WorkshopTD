@@ -19,15 +19,22 @@ public class MapData
 [System.Serializable]
 public class FaceData
 {
-    public int id;
-    public int materialIndex;
-    public string type;
+    public int faceId;
+    public int typeIndex;
     public Vector3 center;
     public Vector3 normal;
     public List<int> neighbors;
+    public FaceState state;
 }
 
-public enum TileType : int
+[System.Serializable]
+public class FaceState
+{
+    public bool occupied = false;
+    public bool wired = false;
+}
+
+public enum FaceType : int
 {
     Placeable = 0,
     Walkable = 1,
@@ -40,6 +47,8 @@ public enum TileType : int
 [ExecuteAlways]
 public class MapDataLoader : MonoBehaviour
 {
+    static MapDataLoader current = null;
+
     [Header("Assign Exported JSON")]
     [SerializeField] private TextAsset mapJsonFile;
 
@@ -56,6 +65,7 @@ public class MapDataLoader : MonoBehaviour
 
     private void Awake()
     {
+        current = this;
         TryLoadMap();
     }
 
@@ -138,7 +148,7 @@ public class MapDataLoader : MonoBehaviour
 
         foreach (FaceData face in CurrentMap.faces)
         {
-            FacesById[face.id] = face;
+            FacesById[face.faceId] = face;
         }
 
         Debug.Log($"Loaded map {CurrentMap.meshName} with {CurrentMap.faceCount} faces.");
@@ -185,7 +195,7 @@ public class MapDataLoader : MonoBehaviour
 
         foreach (FaceData face in CurrentMap.faces)
         {
-            GameObject faceObj = new GameObject($"Face_{face.id}");
+            GameObject faceObj = new GameObject($"Face_{face.faceId}");
             faceObj.transform.SetParent(_debugContainer.transform, false);
             faceObj.hideFlags = HideFlags.DontSave;
 

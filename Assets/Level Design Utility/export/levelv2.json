@@ -4,9 +4,8 @@
   "coordinateSystem": "Unity",
   "faces": [
     {
-      "id": 0,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 0,
+      "typeIndex": 3,
       "center": {
         "x": 0.0195,
         "y": 0.4563,
@@ -25,9 +24,8 @@
       ]
     },
     {
-      "id": 1,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 1,
+      "typeIndex": 3,
       "center": {
         "x": 0.0119,
         "y": -0.483,
@@ -46,9 +44,8 @@
       ]
     },
     {
-      "id": 2,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 2,
+      "typeIndex": 1,
       "center": {
         "x": 0.0479,
         "y": -0.082,
@@ -67,9 +64,8 @@
       ]
     },
     {
-      "id": 3,
-      "materialIndex": 4,
-      "type": "unknown",
+      "faceId": 3,
+      "typeIndex": 4,
       "center": {
         "x": 0.0266,
         "y": 0.4172,
@@ -88,9 +84,8 @@
       ]
     },
     {
-      "id": 4,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 4,
+      "typeIndex": 3,
       "center": {
         "x": 0.0054,
         "y": -0.4955,
@@ -108,9 +103,8 @@
       ]
     },
     {
-      "id": 5,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 5,
+      "typeIndex": 1,
       "center": {
         "x": 0.046,
         "y": -0.1618,
@@ -129,9 +123,8 @@
       ]
     },
     {
-      "id": 6,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 6,
+      "typeIndex": 1,
       "center": {
         "x": 0.0329,
         "y": 0.3666,
@@ -150,9 +143,8 @@
       ]
     },
     {
-      "id": 7,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 7,
+      "typeIndex": 1,
       "center": {
         "x": 0.0427,
         "y": -0.2372,
@@ -171,9 +163,8 @@
       ]
     },
     {
-      "id": 8,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 8,
+      "typeIndex": 0,
       "center": {
         "x": 0.0384,
         "y": 0.3061,
@@ -192,9 +183,8 @@
       ]
     },
     {
-      "id": 9,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 9,
+      "typeIndex": 3,
       "center": {
         "x": 0.0384,
         "y": -0.3061,
@@ -213,9 +203,8 @@
       ]
     },
     {
-      "id": 10,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 10,
+      "typeIndex": 0,
       "center": {
         "x": 0.0427,
         "y": 0.2372,
@@ -234,9 +223,8 @@
       ]
     },
     {
-      "id": 11,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 11,
+      "typeIndex": 1,
       "center": {
         "x": 0.0329,
         "y": -0.3666,
@@ -255,9 +243,8 @@
       ]
     },
     {
-      "id": 12,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 12,
+      "typeIndex": 3,
       "center": {
         "x": 0.046,
         "y": 0.1618,
@@ -276,9 +263,8 @@
       ]
     },
     {
-      "id": 13,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 13,
+      "typeIndex": 3,
       "center": {
         "x": 0.0054,
         "y": 0.4955,
@@ -296,9 +282,8 @@
       ]
     },
     {
-      "id": 14,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 14,
+      "typeIndex": 0,
       "center": {
         "x": 0.0266,
         "y": -0.4172,
@@ -317,9 +302,8 @@
       ]
     },
     {
-      "id": 15,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 15,
+      "typeIndex": 1,
       "center": {
         "x": 0.0479,
         "y": 0.082,
@@ -338,9 +322,8 @@
       ]
     },
     {
-      "id": 16,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 16,
+      "typeIndex": 3,
       "center": {
         "x": 0.0119,
         "y": 0.483,
@@ -359,9 +342,8 @@
       ]
     },
     {
-      "id": 17,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 17,
+      "typeIndex": 3,
       "center": {
         "x": 0.0195,
         "y": -0.4563,
@@ -380,9 +362,8 @@
       ]
     },
     {
-      "id": 18,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 18,
+      "typeIndex": 1,
       "center": {
         "x": 0.0486,
         "y": 0.0,
@@ -401,9 +382,8 @@
       ]
     },
     {
-      "id": 19,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 19,
+      "typeIndex": 0,
       "center": {
         "x": 0.1136,
         "y": 0.3061,
@@ -422,9 +402,8 @@
       ]
     },
     {
-      "id": 20,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 20,
+      "typeIndex": 3,
       "center": {
         "x": 0.1136,
         "y": -0.3061,
@@ -443,9 +422,8 @@
       ]
     },
     {
-      "id": 21,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 21,
+      "typeIndex": 1,
       "center": {
         "x": 0.1266,
         "y": 0.2372,
@@ -464,9 +442,8 @@
       ]
     },
     {
-      "id": 22,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 22,
+      "typeIndex": 1,
       "center": {
         "x": 0.0975,
         "y": -0.3666,
@@ -485,9 +462,8 @@
       ]
     },
     {
-      "id": 23,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 23,
+      "typeIndex": 1,
       "center": {
         "x": 0.1362,
         "y": 0.1618,
@@ -506,9 +482,8 @@
       ]
     },
     {
-      "id": 24,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 24,
+      "typeIndex": 3,
       "center": {
         "x": 0.0158,
         "y": 0.4955,
@@ -526,9 +501,8 @@
       ]
     },
     {
-      "id": 25,
-      "materialIndex": 2,
-      "type": "unplaceable",
+      "faceId": 25,
+      "typeIndex": 2,
       "center": {
         "x": 0.0787,
         "y": -0.4172,
@@ -547,9 +521,8 @@
       ]
     },
     {
-      "id": 26,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 26,
+      "typeIndex": 1,
       "center": {
         "x": 0.142,
         "y": 0.082,
@@ -568,9 +541,8 @@
       ]
     },
     {
-      "id": 27,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 27,
+      "typeIndex": 3,
       "center": {
         "x": 0.0353,
         "y": 0.483,
@@ -589,9 +561,8 @@
       ]
     },
     {
-      "id": 28,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 28,
+      "typeIndex": 3,
       "center": {
         "x": 0.0578,
         "y": -0.4563,
@@ -610,9 +581,8 @@
       ]
     },
     {
-      "id": 29,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 29,
+      "typeIndex": 0,
       "center": {
         "x": 0.144,
         "y": 0.0,
@@ -631,9 +601,8 @@
       ]
     },
     {
-      "id": 30,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 30,
+      "typeIndex": 3,
       "center": {
         "x": 0.0578,
         "y": 0.4563,
@@ -652,9 +621,8 @@
       ]
     },
     {
-      "id": 31,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 31,
+      "typeIndex": 3,
       "center": {
         "x": 0.0353,
         "y": -0.483,
@@ -673,9 +641,8 @@
       ]
     },
     {
-      "id": 32,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 32,
+      "typeIndex": 3,
       "center": {
         "x": 0.142,
         "y": -0.082,
@@ -694,9 +661,8 @@
       ]
     },
     {
-      "id": 33,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 33,
+      "typeIndex": 0,
       "center": {
         "x": 0.0787,
         "y": 0.4172,
@@ -715,9 +681,8 @@
       ]
     },
     {
-      "id": 34,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 34,
+      "typeIndex": 3,
       "center": {
         "x": 0.0158,
         "y": -0.4955,
@@ -735,9 +700,8 @@
       ]
     },
     {
-      "id": 35,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 35,
+      "typeIndex": 0,
       "center": {
         "x": 0.1362,
         "y": -0.1618,
@@ -756,9 +720,8 @@
       ]
     },
     {
-      "id": 36,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 36,
+      "typeIndex": 0,
       "center": {
         "x": 0.0975,
         "y": 0.3666,
@@ -777,9 +740,8 @@
       ]
     },
     {
-      "id": 37,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 37,
+      "typeIndex": 0,
       "center": {
         "x": 0.1266,
         "y": -0.2372,
@@ -798,9 +760,8 @@
       ]
     },
     {
-      "id": 38,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 38,
+      "typeIndex": 0,
       "center": {
         "x": 0.1279,
         "y": 0.4172,
@@ -819,9 +780,8 @@
       ]
     },
     {
-      "id": 39,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 39,
+      "typeIndex": 3,
       "center": {
         "x": 0.0257,
         "y": -0.4955,
@@ -839,9 +799,8 @@
       ]
     },
     {
-      "id": 40,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 40,
+      "typeIndex": 0,
       "center": {
         "x": 0.2211,
         "y": -0.1618,
@@ -860,9 +819,8 @@
       ]
     },
     {
-      "id": 41,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 41,
+      "typeIndex": 1,
       "center": {
         "x": 0.1583,
         "y": 0.3666,
@@ -881,9 +839,8 @@
       ]
     },
     {
-      "id": 42,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 42,
+      "typeIndex": 0,
       "center": {
         "x": 0.2056,
         "y": -0.2372,
@@ -902,9 +859,8 @@
       ]
     },
     {
-      "id": 43,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 43,
+      "typeIndex": 1,
       "center": {
         "x": 0.1845,
         "y": 0.3061,
@@ -923,9 +879,8 @@
       ]
     },
     {
-      "id": 44,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 44,
+      "typeIndex": 3,
       "center": {
         "x": 0.1845,
         "y": -0.3061,
@@ -944,9 +899,8 @@
       ]
     },
     {
-      "id": 45,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 45,
+      "typeIndex": 1,
       "center": {
         "x": 0.2056,
         "y": 0.2372,
@@ -965,9 +919,8 @@
       ]
     },
     {
-      "id": 46,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 46,
+      "typeIndex": 0,
       "center": {
         "x": 0.1583,
         "y": -0.3666,
@@ -986,9 +939,8 @@
       ]
     },
     {
-      "id": 47,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 47,
+      "typeIndex": 3,
       "center": {
         "x": 0.2211,
         "y": 0.1618,
@@ -1007,9 +959,8 @@
       ]
     },
     {
-      "id": 48,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 48,
+      "typeIndex": 3,
       "center": {
         "x": 0.0257,
         "y": 0.4955,
@@ -1027,9 +978,8 @@
       ]
     },
     {
-      "id": 49,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 49,
+      "typeIndex": 0,
       "center": {
         "x": 0.1279,
         "y": -0.4172,
@@ -1048,9 +998,8 @@
       ]
     },
     {
-      "id": 50,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 50,
+      "typeIndex": 0,
       "center": {
         "x": 0.2306,
         "y": 0.082,
@@ -1069,9 +1018,8 @@
       ]
     },
     {
-      "id": 51,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 51,
+      "typeIndex": 3,
       "center": {
         "x": 0.0574,
         "y": 0.483,
@@ -1090,9 +1038,8 @@
       ]
     },
     {
-      "id": 52,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 52,
+      "typeIndex": 3,
       "center": {
         "x": 0.0939,
         "y": -0.4563,
@@ -1111,9 +1058,8 @@
       ]
     },
     {
-      "id": 53,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 53,
+      "typeIndex": 0,
       "center": {
         "x": 0.2338,
         "y": 0.0,
@@ -1132,9 +1078,8 @@
       ]
     },
     {
-      "id": 54,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 54,
+      "typeIndex": 3,
       "center": {
         "x": 0.0939,
         "y": 0.4563,
@@ -1153,9 +1098,8 @@
       ]
     },
     {
-      "id": 55,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 55,
+      "typeIndex": 3,
       "center": {
         "x": 0.0574,
         "y": -0.483,
@@ -1174,9 +1118,8 @@
       ]
     },
     {
-      "id": 56,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 56,
+      "typeIndex": 3,
       "center": {
         "x": 0.2306,
         "y": -0.082,
@@ -1195,9 +1138,8 @@
       ]
     },
     {
-      "id": 57,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 57,
+      "typeIndex": 3,
       "center": {
         "x": 0.0772,
         "y": 0.483,
@@ -1216,9 +1158,8 @@
       ]
     },
     {
-      "id": 58,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 58,
+      "typeIndex": 3,
       "center": {
         "x": 0.1264,
         "y": -0.4563,
@@ -1237,9 +1178,8 @@
       ]
     },
     {
-      "id": 59,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 59,
+      "typeIndex": 1,
       "center": {
         "x": 0.3146,
         "y": 0.0,
@@ -1258,9 +1198,8 @@
       ]
     },
     {
-      "id": 60,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 60,
+      "typeIndex": 3,
       "center": {
         "x": 0.1264,
         "y": 0.4563,
@@ -1279,9 +1218,8 @@
       ]
     },
     {
-      "id": 61,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 61,
+      "typeIndex": 3,
       "center": {
         "x": 0.0772,
         "y": -0.483,
@@ -1300,9 +1238,8 @@
       ]
     },
     {
-      "id": 62,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 62,
+      "typeIndex": 1,
       "center": {
         "x": 0.3103,
         "y": -0.082,
@@ -1321,9 +1258,8 @@
       ]
     },
     {
-      "id": 63,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 63,
+      "typeIndex": 0,
       "center": {
         "x": 0.1721,
         "y": 0.4172,
@@ -1342,9 +1278,8 @@
       ]
     },
     {
-      "id": 64,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 64,
+      "typeIndex": 3,
       "center": {
         "x": 0.0346,
         "y": -0.4955,
@@ -1362,9 +1297,8 @@
       ]
     },
     {
-      "id": 65,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 65,
+      "typeIndex": 1,
       "center": {
         "x": 0.2975,
         "y": -0.1618,
@@ -1383,9 +1317,8 @@
       ]
     },
     {
-      "id": 66,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 66,
+      "typeIndex": 1,
       "center": {
         "x": 0.2131,
         "y": 0.3666,
@@ -1404,9 +1337,8 @@
       ]
     },
     {
-      "id": 67,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 67,
+      "typeIndex": 1,
       "center": {
         "x": 0.2767,
         "y": -0.2372,
@@ -1425,9 +1357,8 @@
       ]
     },
     {
-      "id": 68,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 68,
+      "typeIndex": 0,
       "center": {
         "x": 0.2483,
         "y": 0.3061,
@@ -1446,9 +1377,8 @@
       ]
     },
     {
-      "id": 69,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 69,
+      "typeIndex": 3,
       "center": {
         "x": 0.2483,
         "y": -0.3061,
@@ -1467,9 +1397,8 @@
       ]
     },
     {
-      "id": 70,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 70,
+      "typeIndex": 1,
       "center": {
         "x": 0.2767,
         "y": 0.2372,
@@ -1488,9 +1417,8 @@
       ]
     },
     {
-      "id": 71,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 71,
+      "typeIndex": 0,
       "center": {
         "x": 0.2131,
         "y": -0.3666,
@@ -1509,9 +1437,8 @@
       ]
     },
     {
-      "id": 72,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 72,
+      "typeIndex": 3,
       "center": {
         "x": 0.2975,
         "y": 0.1618,
@@ -1530,9 +1457,8 @@
       ]
     },
     {
-      "id": 73,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 73,
+      "typeIndex": 3,
       "center": {
         "x": 0.0346,
         "y": 0.4955,
@@ -1550,9 +1476,8 @@
       ]
     },
     {
-      "id": 74,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 74,
+      "typeIndex": 0,
       "center": {
         "x": 0.1721,
         "y": -0.4172,
@@ -1571,9 +1496,8 @@
       ]
     },
     {
-      "id": 75,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 75,
+      "typeIndex": 0,
       "center": {
         "x": 0.3103,
         "y": 0.082,
@@ -1592,9 +1516,8 @@
       ]
     },
     {
-      "id": 76,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 76,
+      "typeIndex": 0,
       "center": {
         "x": 0.2596,
         "y": -0.3666,
@@ -1613,9 +1536,8 @@
       ]
     },
     {
-      "id": 77,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 77,
+      "typeIndex": 3,
       "center": {
         "x": 0.3626,
         "y": 0.1618,
@@ -1634,9 +1556,8 @@
       ]
     },
     {
-      "id": 78,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 78,
+      "typeIndex": 3,
       "center": {
         "x": 0.0422,
         "y": 0.4955,
@@ -1654,9 +1575,8 @@
       ]
     },
     {
-      "id": 79,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 79,
+      "typeIndex": 0,
       "center": {
         "x": 0.2097,
         "y": -0.4172,
@@ -1675,9 +1595,8 @@
       ]
     },
     {
-      "id": 80,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 80,
+      "typeIndex": 0,
       "center": {
         "x": 0.3781,
         "y": 0.082,
@@ -1696,9 +1615,8 @@
       ]
     },
     {
-      "id": 81,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 81,
+      "typeIndex": 3,
       "center": {
         "x": 0.0941,
         "y": 0.483,
@@ -1717,9 +1635,8 @@
       ]
     },
     {
-      "id": 82,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 82,
+      "typeIndex": 3,
       "center": {
         "x": 0.154,
         "y": -0.4563,
@@ -1738,9 +1655,8 @@
       ]
     },
     {
-      "id": 83,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 83,
+      "typeIndex": 1,
       "center": {
         "x": 0.3833,
         "y": 0.0,
@@ -1759,9 +1675,8 @@
       ]
     },
     {
-      "id": 84,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 84,
+      "typeIndex": 3,
       "center": {
         "x": 0.154,
         "y": 0.4563,
@@ -1780,9 +1695,8 @@
       ]
     },
     {
-      "id": 85,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 85,
+      "typeIndex": 3,
       "center": {
         "x": 0.0941,
         "y": -0.483,
@@ -1801,9 +1715,8 @@
       ]
     },
     {
-      "id": 86,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 86,
+      "typeIndex": 3,
       "center": {
         "x": 0.3781,
         "y": -0.082,
@@ -1822,9 +1735,8 @@
       ]
     },
     {
-      "id": 87,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 87,
+      "typeIndex": 0,
       "center": {
         "x": 0.2097,
         "y": 0.4172,
@@ -1843,9 +1755,8 @@
       ]
     },
     {
-      "id": 88,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 88,
+      "typeIndex": 3,
       "center": {
         "x": 0.0422,
         "y": -0.4955,
@@ -1863,9 +1774,8 @@
       ]
     },
     {
-      "id": 89,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 89,
+      "typeIndex": 0,
       "center": {
         "x": 0.3626,
         "y": -0.1618,
@@ -1884,9 +1794,8 @@
       ]
     },
     {
-      "id": 90,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 90,
+      "typeIndex": 1,
       "center": {
         "x": 0.2596,
         "y": 0.3666,
@@ -1905,9 +1814,8 @@
       ]
     },
     {
-      "id": 91,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 91,
+      "typeIndex": 1,
       "center": {
         "x": 0.3371,
         "y": -0.2372,
@@ -1926,9 +1834,8 @@
       ]
     },
     {
-      "id": 92,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 92,
+      "typeIndex": 0,
       "center": {
         "x": 0.3025,
         "y": 0.3061,
@@ -1947,9 +1854,8 @@
       ]
     },
     {
-      "id": 93,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 93,
+      "typeIndex": 3,
       "center": {
         "x": 0.3025,
         "y": -0.3061,
@@ -1968,9 +1874,8 @@
       ]
     },
     {
-      "id": 94,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 94,
+      "typeIndex": 1,
       "center": {
         "x": 0.3371,
         "y": 0.2372,
@@ -1989,9 +1894,8 @@
       ]
     },
     {
-      "id": 95,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 95,
+      "typeIndex": 1,
       "center": {
         "x": 0.3846,
         "y": -0.2372,
@@ -2010,9 +1914,8 @@
       ]
     },
     {
-      "id": 96,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 96,
+      "typeIndex": 0,
       "center": {
         "x": 0.3451,
         "y": 0.3061,
@@ -2031,9 +1934,8 @@
       ]
     },
     {
-      "id": 97,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 97,
+      "typeIndex": 1,
       "center": {
         "x": 0.3451,
         "y": -0.3061,
@@ -2052,9 +1954,8 @@
       ]
     },
     {
-      "id": 98,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 98,
+      "typeIndex": 1,
       "center": {
         "x": 0.3846,
         "y": 0.2372,
@@ -2073,9 +1974,8 @@
       ]
     },
     {
-      "id": 99,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 99,
+      "typeIndex": 1,
       "center": {
         "x": 0.2962,
         "y": -0.3666,
@@ -2094,9 +1994,8 @@
       ]
     },
     {
-      "id": 100,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 100,
+      "typeIndex": 1,
       "center": {
         "x": 0.4136,
         "y": 0.1618,
@@ -2115,9 +2014,8 @@
       ]
     },
     {
-      "id": 101,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 101,
+      "typeIndex": 3,
       "center": {
         "x": 0.0482,
         "y": 0.4955,
@@ -2135,9 +2033,8 @@
       ]
     },
     {
-      "id": 102,
-      "materialIndex": 2,
-      "type": "unplaceable",
+      "faceId": 102,
+      "typeIndex": 2,
       "center": {
         "x": 0.2392,
         "y": -0.4172,
@@ -2156,9 +2053,8 @@
       ]
     },
     {
-      "id": 103,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 103,
+      "typeIndex": 1,
       "center": {
         "x": 0.4314,
         "y": 0.082,
@@ -2177,9 +2073,8 @@
       ]
     },
     {
-      "id": 104,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 104,
+      "typeIndex": 3,
       "center": {
         "x": 0.1074,
         "y": 0.483,
@@ -2198,9 +2093,8 @@
       ]
     },
     {
-      "id": 105,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 105,
+      "typeIndex": 3,
       "center": {
         "x": 0.1757,
         "y": -0.4563,
@@ -2219,9 +2113,8 @@
       ]
     },
     {
-      "id": 106,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 106,
+      "typeIndex": 1,
       "center": {
         "x": 0.4373,
         "y": 0.0,
@@ -2240,9 +2133,8 @@
       ]
     },
     {
-      "id": 107,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 107,
+      "typeIndex": 3,
       "center": {
         "x": 0.1757,
         "y": 0.4563,
@@ -2261,9 +2153,8 @@
       ]
     },
     {
-      "id": 108,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 108,
+      "typeIndex": 3,
       "center": {
         "x": 0.1074,
         "y": -0.483,
@@ -2282,9 +2173,8 @@
       ]
     },
     {
-      "id": 109,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 109,
+      "typeIndex": 3,
       "center": {
         "x": 0.4314,
         "y": -0.082,
@@ -2303,9 +2193,8 @@
       ]
     },
     {
-      "id": 110,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 110,
+      "typeIndex": 1,
       "center": {
         "x": 0.2392,
         "y": 0.4172,
@@ -2324,9 +2213,8 @@
       ]
     },
     {
-      "id": 111,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 111,
+      "typeIndex": 3,
       "center": {
         "x": 0.0482,
         "y": -0.4955,
@@ -2344,9 +2232,8 @@
       ]
     },
     {
-      "id": 112,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 112,
+      "typeIndex": 0,
       "center": {
         "x": 0.4136,
         "y": -0.1618,
@@ -2365,9 +2252,8 @@
       ]
     },
     {
-      "id": 113,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 113,
+      "typeIndex": 1,
       "center": {
         "x": 0.2962,
         "y": 0.3666,
@@ -2386,9 +2272,8 @@
       ]
     },
     {
-      "id": 114,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 114,
+      "typeIndex": 3,
       "center": {
         "x": 0.4681,
         "y": -0.082,
@@ -2407,9 +2292,8 @@
       ]
     },
     {
-      "id": 115,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 115,
+      "typeIndex": 1,
       "center": {
         "x": 0.2595,
         "y": 0.4172,
@@ -2428,9 +2312,8 @@
       ]
     },
     {
-      "id": 116,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 116,
+      "typeIndex": 3,
       "center": {
         "x": 0.0522,
         "y": -0.4955,
@@ -2448,9 +2331,8 @@
       ]
     },
     {
-      "id": 117,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 117,
+      "typeIndex": 0,
       "center": {
         "x": 0.4488,
         "y": -0.1618,
@@ -2469,9 +2351,8 @@
       ]
     },
     {
-      "id": 118,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 118,
+      "typeIndex": 0,
       "center": {
         "x": 0.3214,
         "y": 0.3666,
@@ -2490,9 +2371,8 @@
       ]
     },
     {
-      "id": 119,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 119,
+      "typeIndex": 0,
       "center": {
         "x": 0.4173,
         "y": -0.2372,
@@ -2511,9 +2391,8 @@
       ]
     },
     {
-      "id": 120,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 120,
+      "typeIndex": 0,
       "center": {
         "x": 0.3745,
         "y": 0.3061,
@@ -2532,9 +2411,8 @@
       ]
     },
     {
-      "id": 121,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 121,
+      "typeIndex": 3,
       "center": {
         "x": 0.3745,
         "y": -0.3061,
@@ -2553,9 +2431,8 @@
       ]
     },
     {
-      "id": 122,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 122,
+      "typeIndex": 0,
       "center": {
         "x": 0.4173,
         "y": 0.2372,
@@ -2574,9 +2451,8 @@
       ]
     },
     {
-      "id": 123,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 123,
+      "typeIndex": 0,
       "center": {
         "x": 0.3214,
         "y": -0.3666,
@@ -2595,9 +2471,8 @@
       ]
     },
     {
-      "id": 124,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 124,
+      "typeIndex": 3,
       "center": {
         "x": 0.4488,
         "y": 0.1618,
@@ -2616,9 +2491,8 @@
       ]
     },
     {
-      "id": 125,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 125,
+      "typeIndex": 3,
       "center": {
         "x": 0.0522,
         "y": 0.4955,
@@ -2636,9 +2510,8 @@
       ]
     },
     {
-      "id": 126,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 126,
+      "typeIndex": 0,
       "center": {
         "x": 0.2595,
         "y": -0.4172,
@@ -2657,9 +2530,8 @@
       ]
     },
     {
-      "id": 127,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 127,
+      "typeIndex": 0,
       "center": {
         "x": 0.4681,
         "y": 0.082,
@@ -2678,9 +2550,8 @@
       ]
     },
     {
-      "id": 128,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 128,
+      "typeIndex": 3,
       "center": {
         "x": 0.1165,
         "y": 0.483,
@@ -2699,9 +2570,8 @@
       ]
     },
     {
-      "id": 129,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 129,
+      "typeIndex": 3,
       "center": {
         "x": 0.1906,
         "y": -0.4563,
@@ -2720,9 +2590,8 @@
       ]
     },
     {
-      "id": 130,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 130,
+      "typeIndex": 0,
       "center": {
         "x": 0.4745,
         "y": 0.0,
@@ -2741,9 +2610,8 @@
       ]
     },
     {
-      "id": 131,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 131,
+      "typeIndex": 3,
       "center": {
         "x": 0.1906,
         "y": 0.4563,
@@ -2762,9 +2630,8 @@
       ]
     },
     {
-      "id": 132,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 132,
+      "typeIndex": 3,
       "center": {
         "x": 0.1165,
         "y": -0.483,
@@ -2783,9 +2650,8 @@
       ]
     },
     {
-      "id": 133,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 133,
+      "typeIndex": 1,
       "center": {
         "x": 0.4868,
         "y": 0.082,
@@ -2804,9 +2670,8 @@
       ]
     },
     {
-      "id": 134,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 134,
+      "typeIndex": 3,
       "center": {
         "x": 0.1211,
         "y": 0.483,
@@ -2825,9 +2690,8 @@
       ]
     },
     {
-      "id": 135,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 135,
+      "typeIndex": 3,
       "center": {
         "x": 0.1982,
         "y": -0.4563,
@@ -2846,9 +2710,8 @@
       ]
     },
     {
-      "id": 136,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 136,
+      "typeIndex": 0,
       "center": {
         "x": 0.4935,
         "y": 0.0,
@@ -2867,9 +2730,8 @@
       ]
     },
     {
-      "id": 137,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 137,
+      "typeIndex": 3,
       "center": {
         "x": 0.1982,
         "y": 0.4563,
@@ -2888,9 +2750,8 @@
       ]
     },
     {
-      "id": 138,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 138,
+      "typeIndex": 3,
       "center": {
         "x": 0.1211,
         "y": -0.483,
@@ -2909,9 +2770,8 @@
       ]
     },
     {
-      "id": 139,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 139,
+      "typeIndex": 3,
       "center": {
         "x": 0.4868,
         "y": -0.082,
@@ -2930,9 +2790,8 @@
       ]
     },
     {
-      "id": 140,
-      "materialIndex": 4,
-      "type": "unknown",
+      "faceId": 140,
+      "typeIndex": 4,
       "center": {
         "x": 0.2699,
         "y": 0.4172,
@@ -2951,9 +2810,8 @@
       ]
     },
     {
-      "id": 141,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 141,
+      "typeIndex": 3,
       "center": {
         "x": 0.0543,
         "y": -0.4955,
@@ -2971,9 +2829,8 @@
       ]
     },
     {
-      "id": 142,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 142,
+      "typeIndex": 0,
       "center": {
         "x": 0.4668,
         "y": -0.1618,
@@ -2992,9 +2849,8 @@
       ]
     },
     {
-      "id": 143,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 143,
+      "typeIndex": 0,
       "center": {
         "x": 0.3342,
         "y": 0.3666,
@@ -3013,9 +2869,8 @@
       ]
     },
     {
-      "id": 144,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 144,
+      "typeIndex": 0,
       "center": {
         "x": 0.434,
         "y": -0.2372,
@@ -3034,9 +2889,8 @@
       ]
     },
     {
-      "id": 145,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 145,
+      "typeIndex": 1,
       "center": {
         "x": 0.3894,
         "y": 0.3061,
@@ -3055,9 +2909,8 @@
       ]
     },
     {
-      "id": 146,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 146,
+      "typeIndex": 3,
       "center": {
         "x": 0.3894,
         "y": -0.3061,
@@ -3076,9 +2929,8 @@
       ]
     },
     {
-      "id": 147,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 147,
+      "typeIndex": 1,
       "center": {
         "x": 0.434,
         "y": 0.2372,
@@ -3097,9 +2949,8 @@
       ]
     },
     {
-      "id": 148,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 148,
+      "typeIndex": 0,
       "center": {
         "x": 0.3342,
         "y": -0.3666,
@@ -3118,9 +2969,8 @@
       ]
     },
     {
-      "id": 149,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 149,
+      "typeIndex": 1,
       "center": {
         "x": 0.4668,
         "y": 0.1618,
@@ -3139,9 +2989,8 @@
       ]
     },
     {
-      "id": 150,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 150,
+      "typeIndex": 3,
       "center": {
         "x": 0.0543,
         "y": 0.4955,
@@ -3159,9 +3008,8 @@
       ]
     },
     {
-      "id": 151,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 151,
+      "typeIndex": 0,
       "center": {
         "x": 0.2699,
         "y": -0.4172,
@@ -3180,9 +3028,8 @@
       ]
     },
     {
-      "id": 152,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 152,
+      "typeIndex": 0,
       "center": {
         "x": 0.434,
         "y": 0.2372,
@@ -3201,9 +3048,8 @@
       ]
     },
     {
-      "id": 153,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 153,
+      "typeIndex": 0,
       "center": {
         "x": 0.3342,
         "y": -0.3666,
@@ -3222,9 +3068,8 @@
       ]
     },
     {
-      "id": 154,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 154,
+      "typeIndex": 3,
       "center": {
         "x": 0.4668,
         "y": 0.1618,
@@ -3243,9 +3088,8 @@
       ]
     },
     {
-      "id": 155,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 155,
+      "typeIndex": 3,
       "center": {
         "x": 0.0543,
         "y": 0.4955,
@@ -3263,9 +3107,8 @@
       ]
     },
     {
-      "id": 156,
-      "materialIndex": 2,
-      "type": "unplaceable",
+      "faceId": 156,
+      "typeIndex": 2,
       "center": {
         "x": 0.2699,
         "y": -0.4172,
@@ -3284,9 +3127,8 @@
       ]
     },
     {
-      "id": 157,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 157,
+      "typeIndex": 1,
       "center": {
         "x": 0.4868,
         "y": 0.082,
@@ -3305,9 +3147,8 @@
       ]
     },
     {
-      "id": 158,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 158,
+      "typeIndex": 3,
       "center": {
         "x": 0.1211,
         "y": 0.483,
@@ -3326,9 +3167,8 @@
       ]
     },
     {
-      "id": 159,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 159,
+      "typeIndex": 3,
       "center": {
         "x": 0.1982,
         "y": -0.4563,
@@ -3347,9 +3187,8 @@
       ]
     },
     {
-      "id": 160,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 160,
+      "typeIndex": 0,
       "center": {
         "x": 0.4935,
         "y": 0.0,
@@ -3368,9 +3207,8 @@
       ]
     },
     {
-      "id": 161,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 161,
+      "typeIndex": 3,
       "center": {
         "x": 0.1982,
         "y": 0.4563,
@@ -3389,9 +3227,8 @@
       ]
     },
     {
-      "id": 162,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 162,
+      "typeIndex": 3,
       "center": {
         "x": 0.1211,
         "y": -0.483,
@@ -3410,9 +3247,8 @@
       ]
     },
     {
-      "id": 163,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 163,
+      "typeIndex": 3,
       "center": {
         "x": 0.4868,
         "y": -0.082,
@@ -3431,9 +3267,8 @@
       ]
     },
     {
-      "id": 164,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 164,
+      "typeIndex": 1,
       "center": {
         "x": 0.2699,
         "y": 0.4172,
@@ -3452,9 +3287,8 @@
       ]
     },
     {
-      "id": 165,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 165,
+      "typeIndex": 3,
       "center": {
         "x": 0.0543,
         "y": -0.4955,
@@ -3472,9 +3306,8 @@
       ]
     },
     {
-      "id": 166,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 166,
+      "typeIndex": 0,
       "center": {
         "x": 0.4668,
         "y": -0.1618,
@@ -3493,9 +3326,8 @@
       ]
     },
     {
-      "id": 167,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 167,
+      "typeIndex": 0,
       "center": {
         "x": 0.3342,
         "y": 0.3666,
@@ -3514,9 +3346,8 @@
       ]
     },
     {
-      "id": 168,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 168,
+      "typeIndex": 0,
       "center": {
         "x": 0.434,
         "y": -0.2372,
@@ -3535,9 +3366,8 @@
       ]
     },
     {
-      "id": 169,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 169,
+      "typeIndex": 1,
       "center": {
         "x": 0.3894,
         "y": 0.3061,
@@ -3556,9 +3386,8 @@
       ]
     },
     {
-      "id": 170,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 170,
+      "typeIndex": 3,
       "center": {
         "x": 0.3894,
         "y": -0.3061,
@@ -3577,9 +3406,8 @@
       ]
     },
     {
-      "id": 171,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 171,
+      "typeIndex": 1,
       "center": {
         "x": 0.3214,
         "y": 0.3666,
@@ -3598,9 +3426,8 @@
       ]
     },
     {
-      "id": 172,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 172,
+      "typeIndex": 1,
       "center": {
         "x": 0.4173,
         "y": -0.2372,
@@ -3619,9 +3446,8 @@
       ]
     },
     {
-      "id": 173,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 173,
+      "typeIndex": 1,
       "center": {
         "x": 0.3745,
         "y": 0.3061,
@@ -3640,9 +3466,8 @@
       ]
     },
     {
-      "id": 174,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 174,
+      "typeIndex": 1,
       "center": {
         "x": 0.3745,
         "y": -0.3061,
@@ -3661,9 +3486,8 @@
       ]
     },
     {
-      "id": 175,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 175,
+      "typeIndex": 0,
       "center": {
         "x": 0.4173,
         "y": 0.2372,
@@ -3682,9 +3506,8 @@
       ]
     },
     {
-      "id": 176,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 176,
+      "typeIndex": 1,
       "center": {
         "x": 0.3214,
         "y": -0.3666,
@@ -3703,9 +3526,8 @@
       ]
     },
     {
-      "id": 177,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 177,
+      "typeIndex": 3,
       "center": {
         "x": 0.4488,
         "y": 0.1618,
@@ -3724,9 +3546,8 @@
       ]
     },
     {
-      "id": 178,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 178,
+      "typeIndex": 3,
       "center": {
         "x": 0.0522,
         "y": 0.4955,
@@ -3744,9 +3565,8 @@
       ]
     },
     {
-      "id": 179,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 179,
+      "typeIndex": 1,
       "center": {
         "x": 0.2595,
         "y": -0.4172,
@@ -3765,9 +3585,8 @@
       ]
     },
     {
-      "id": 180,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 180,
+      "typeIndex": 1,
       "center": {
         "x": 0.4681,
         "y": 0.082,
@@ -3786,9 +3605,8 @@
       ]
     },
     {
-      "id": 181,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 181,
+      "typeIndex": 3,
       "center": {
         "x": 0.1165,
         "y": 0.483,
@@ -3807,9 +3625,8 @@
       ]
     },
     {
-      "id": 182,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 182,
+      "typeIndex": 3,
       "center": {
         "x": 0.1906,
         "y": -0.4563,
@@ -3828,9 +3645,8 @@
       ]
     },
     {
-      "id": 183,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 183,
+      "typeIndex": 0,
       "center": {
         "x": 0.4745,
         "y": 0.0,
@@ -3849,9 +3665,8 @@
       ]
     },
     {
-      "id": 184,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 184,
+      "typeIndex": 3,
       "center": {
         "x": 0.1906,
         "y": 0.4563,
@@ -3870,9 +3685,8 @@
       ]
     },
     {
-      "id": 185,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 185,
+      "typeIndex": 3,
       "center": {
         "x": 0.1165,
         "y": -0.483,
@@ -3891,9 +3705,8 @@
       ]
     },
     {
-      "id": 186,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 186,
+      "typeIndex": 3,
       "center": {
         "x": 0.4681,
         "y": -0.082,
@@ -3912,9 +3725,8 @@
       ]
     },
     {
-      "id": 187,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 187,
+      "typeIndex": 1,
       "center": {
         "x": 0.2595,
         "y": 0.4172,
@@ -3933,9 +3745,8 @@
       ]
     },
     {
-      "id": 188,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 188,
+      "typeIndex": 3,
       "center": {
         "x": 0.0522,
         "y": -0.4955,
@@ -3953,9 +3764,8 @@
       ]
     },
     {
-      "id": 189,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 189,
+      "typeIndex": 0,
       "center": {
         "x": 0.4488,
         "y": -0.1618,
@@ -3974,9 +3784,8 @@
       ]
     },
     {
-      "id": 190,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 190,
+      "typeIndex": 3,
       "center": {
         "x": 0.1757,
         "y": 0.4563,
@@ -3995,9 +3804,8 @@
       ]
     },
     {
-      "id": 191,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 191,
+      "typeIndex": 3,
       "center": {
         "x": 0.1074,
         "y": -0.483,
@@ -4016,9 +3824,8 @@
       ]
     },
     {
-      "id": 192,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 192,
+      "typeIndex": 3,
       "center": {
         "x": 0.4314,
         "y": -0.082,
@@ -4037,9 +3844,8 @@
       ]
     },
     {
-      "id": 193,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 193,
+      "typeIndex": 0,
       "center": {
         "x": 0.2392,
         "y": 0.4172,
@@ -4058,9 +3864,8 @@
       ]
     },
     {
-      "id": 194,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 194,
+      "typeIndex": 3,
       "center": {
         "x": 0.0482,
         "y": -0.4955,
@@ -4078,9 +3883,8 @@
       ]
     },
     {
-      "id": 195,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 195,
+      "typeIndex": 0,
       "center": {
         "x": 0.4136,
         "y": -0.1618,
@@ -4099,9 +3903,8 @@
       ]
     },
     {
-      "id": 196,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 196,
+      "typeIndex": 0,
       "center": {
         "x": 0.2962,
         "y": 0.3666,
@@ -4120,9 +3923,8 @@
       ]
     },
     {
-      "id": 197,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 197,
+      "typeIndex": 1,
       "center": {
         "x": 0.3846,
         "y": -0.2372,
@@ -4141,9 +3943,8 @@
       ]
     },
     {
-      "id": 198,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 198,
+      "typeIndex": 0,
       "center": {
         "x": 0.3451,
         "y": 0.3061,
@@ -4162,9 +3963,8 @@
       ]
     },
     {
-      "id": 199,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 199,
+      "typeIndex": 3,
       "center": {
         "x": 0.3451,
         "y": -0.3061,
@@ -4183,9 +3983,8 @@
       ]
     },
     {
-      "id": 200,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 200,
+      "typeIndex": 0,
       "center": {
         "x": 0.3846,
         "y": 0.2372,
@@ -4204,9 +4003,8 @@
       ]
     },
     {
-      "id": 201,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 201,
+      "typeIndex": 0,
       "center": {
         "x": 0.2962,
         "y": -0.3666,
@@ -4225,9 +4023,8 @@
       ]
     },
     {
-      "id": 202,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 202,
+      "typeIndex": 3,
       "center": {
         "x": 0.4136,
         "y": 0.1618,
@@ -4246,9 +4043,8 @@
       ]
     },
     {
-      "id": 203,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 203,
+      "typeIndex": 3,
       "center": {
         "x": 0.0482,
         "y": 0.4955,
@@ -4266,9 +4062,8 @@
       ]
     },
     {
-      "id": 204,
-      "materialIndex": 2,
-      "type": "unplaceable",
+      "faceId": 204,
+      "typeIndex": 2,
       "center": {
         "x": 0.2392,
         "y": -0.4172,
@@ -4287,9 +4082,8 @@
       ]
     },
     {
-      "id": 205,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 205,
+      "typeIndex": 1,
       "center": {
         "x": 0.4314,
         "y": 0.082,
@@ -4308,9 +4102,8 @@
       ]
     },
     {
-      "id": 206,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 206,
+      "typeIndex": 3,
       "center": {
         "x": 0.1074,
         "y": 0.483,
@@ -4329,9 +4122,8 @@
       ]
     },
     {
-      "id": 207,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 207,
+      "typeIndex": 3,
       "center": {
         "x": 0.1757,
         "y": -0.4563,
@@ -4350,9 +4142,8 @@
       ]
     },
     {
-      "id": 208,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 208,
+      "typeIndex": 0,
       "center": {
         "x": 0.4373,
         "y": 0.0,
@@ -4371,9 +4162,8 @@
       ]
     },
     {
-      "id": 209,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 209,
+      "typeIndex": 3,
       "center": {
         "x": 0.0422,
         "y": 0.4955,
@@ -4391,9 +4181,8 @@
       ]
     },
     {
-      "id": 210,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 210,
+      "typeIndex": 0,
       "center": {
         "x": 0.2097,
         "y": -0.4172,
@@ -4412,9 +4201,8 @@
       ]
     },
     {
-      "id": 211,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 211,
+      "typeIndex": 1,
       "center": {
         "x": 0.3781,
         "y": 0.082,
@@ -4433,9 +4221,8 @@
       ]
     },
     {
-      "id": 212,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 212,
+      "typeIndex": 3,
       "center": {
         "x": 0.0941,
         "y": 0.483,
@@ -4454,9 +4241,8 @@
       ]
     },
     {
-      "id": 213,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 213,
+      "typeIndex": 3,
       "center": {
         "x": 0.154,
         "y": -0.4563,
@@ -4475,9 +4261,8 @@
       ]
     },
     {
-      "id": 214,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 214,
+      "typeIndex": 1,
       "center": {
         "x": 0.3833,
         "y": 0.0,
@@ -4496,9 +4281,8 @@
       ]
     },
     {
-      "id": 215,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 215,
+      "typeIndex": 3,
       "center": {
         "x": 0.154,
         "y": 0.4563,
@@ -4517,9 +4301,8 @@
       ]
     },
     {
-      "id": 216,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 216,
+      "typeIndex": 3,
       "center": {
         "x": 0.0941,
         "y": -0.483,
@@ -4538,9 +4321,8 @@
       ]
     },
     {
-      "id": 217,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 217,
+      "typeIndex": 3,
       "center": {
         "x": 0.3781,
         "y": -0.082,
@@ -4559,9 +4341,8 @@
       ]
     },
     {
-      "id": 218,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 218,
+      "typeIndex": 0,
       "center": {
         "x": 0.2097,
         "y": 0.4172,
@@ -4580,9 +4361,8 @@
       ]
     },
     {
-      "id": 219,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 219,
+      "typeIndex": 3,
       "center": {
         "x": 0.0422,
         "y": -0.4955,
@@ -4600,9 +4380,8 @@
       ]
     },
     {
-      "id": 220,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 220,
+      "typeIndex": 0,
       "center": {
         "x": 0.3626,
         "y": -0.1618,
@@ -4621,9 +4400,8 @@
       ]
     },
     {
-      "id": 221,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 221,
+      "typeIndex": 0,
       "center": {
         "x": 0.2596,
         "y": 0.3666,
@@ -4642,9 +4420,8 @@
       ]
     },
     {
-      "id": 222,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 222,
+      "typeIndex": 1,
       "center": {
         "x": 0.3371,
         "y": -0.2372,
@@ -4663,9 +4440,8 @@
       ]
     },
     {
-      "id": 223,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 223,
+      "typeIndex": 0,
       "center": {
         "x": 0.3025,
         "y": 0.3061,
@@ -4684,9 +4460,8 @@
       ]
     },
     {
-      "id": 224,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 224,
+      "typeIndex": 3,
       "center": {
         "x": 0.3025,
         "y": -0.3061,
@@ -4705,9 +4480,8 @@
       ]
     },
     {
-      "id": 225,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 225,
+      "typeIndex": 0,
       "center": {
         "x": 0.3371,
         "y": 0.2372,
@@ -4726,9 +4500,8 @@
       ]
     },
     {
-      "id": 226,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 226,
+      "typeIndex": 0,
       "center": {
         "x": 0.2596,
         "y": -0.3666,
@@ -4747,9 +4520,8 @@
       ]
     },
     {
-      "id": 227,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 227,
+      "typeIndex": 3,
       "center": {
         "x": 0.3626,
         "y": 0.1618,
@@ -4768,9 +4540,8 @@
       ]
     },
     {
-      "id": 228,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 228,
+      "typeIndex": 3,
       "center": {
         "x": 0.2483,
         "y": -0.3061,
@@ -4789,9 +4560,8 @@
       ]
     },
     {
-      "id": 229,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 229,
+      "typeIndex": 1,
       "center": {
         "x": 0.2767,
         "y": 0.2372,
@@ -4810,9 +4580,8 @@
       ]
     },
     {
-      "id": 230,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 230,
+      "typeIndex": 0,
       "center": {
         "x": 0.2131,
         "y": -0.3666,
@@ -4831,9 +4600,8 @@
       ]
     },
     {
-      "id": 231,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 231,
+      "typeIndex": 3,
       "center": {
         "x": 0.2975,
         "y": 0.1618,
@@ -4852,9 +4620,8 @@
       ]
     },
     {
-      "id": 232,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 232,
+      "typeIndex": 3,
       "center": {
         "x": 0.0346,
         "y": 0.4955,
@@ -4872,9 +4639,8 @@
       ]
     },
     {
-      "id": 233,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 233,
+      "typeIndex": 0,
       "center": {
         "x": 0.1721,
         "y": -0.4172,
@@ -4893,9 +4659,8 @@
       ]
     },
     {
-      "id": 234,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 234,
+      "typeIndex": 0,
       "center": {
         "x": 0.3103,
         "y": 0.082,
@@ -4914,9 +4679,8 @@
       ]
     },
     {
-      "id": 235,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 235,
+      "typeIndex": 3,
       "center": {
         "x": 0.0772,
         "y": 0.483,
@@ -4935,9 +4699,8 @@
       ]
     },
     {
-      "id": 236,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 236,
+      "typeIndex": 3,
       "center": {
         "x": 0.1264,
         "y": -0.4563,
@@ -4956,9 +4719,8 @@
       ]
     },
     {
-      "id": 237,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 237,
+      "typeIndex": 1,
       "center": {
         "x": 0.3146,
         "y": 0.0,
@@ -4977,9 +4739,8 @@
       ]
     },
     {
-      "id": 238,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 238,
+      "typeIndex": 3,
       "center": {
         "x": 0.1264,
         "y": 0.4563,
@@ -4998,9 +4759,8 @@
       ]
     },
     {
-      "id": 239,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 239,
+      "typeIndex": 3,
       "center": {
         "x": 0.0772,
         "y": -0.483,
@@ -5019,9 +4779,8 @@
       ]
     },
     {
-      "id": 240,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 240,
+      "typeIndex": 1,
       "center": {
         "x": 0.3103,
         "y": -0.082,
@@ -5040,9 +4799,8 @@
       ]
     },
     {
-      "id": 241,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 241,
+      "typeIndex": 0,
       "center": {
         "x": 0.1721,
         "y": 0.4172,
@@ -5061,9 +4819,8 @@
       ]
     },
     {
-      "id": 242,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 242,
+      "typeIndex": 3,
       "center": {
         "x": 0.0346,
         "y": -0.4955,
@@ -5081,9 +4838,8 @@
       ]
     },
     {
-      "id": 243,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 243,
+      "typeIndex": 1,
       "center": {
         "x": 0.2975,
         "y": -0.1618,
@@ -5102,9 +4858,8 @@
       ]
     },
     {
-      "id": 244,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 244,
+      "typeIndex": 1,
       "center": {
         "x": 0.2131,
         "y": 0.3666,
@@ -5123,9 +4878,8 @@
       ]
     },
     {
-      "id": 245,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 245,
+      "typeIndex": 1,
       "center": {
         "x": 0.2767,
         "y": -0.2372,
@@ -5144,9 +4898,8 @@
       ]
     },
     {
-      "id": 246,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 246,
+      "typeIndex": 1,
       "center": {
         "x": 0.2483,
         "y": 0.3061,
@@ -5165,9 +4918,8 @@
       ]
     },
     {
-      "id": 247,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 247,
+      "typeIndex": 3,
       "center": {
         "x": 0.0257,
         "y": -0.4955,
@@ -5185,9 +4937,8 @@
       ]
     },
     {
-      "id": 248,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 248,
+      "typeIndex": 0,
       "center": {
         "x": 0.2211,
         "y": -0.1618,
@@ -5206,9 +4957,8 @@
       ]
     },
     {
-      "id": 249,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 249,
+      "typeIndex": 1,
       "center": {
         "x": 0.1583,
         "y": 0.3666,
@@ -5227,9 +4977,8 @@
       ]
     },
     {
-      "id": 250,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 250,
+      "typeIndex": 0,
       "center": {
         "x": 0.2056,
         "y": -0.2372,
@@ -5248,9 +4997,8 @@
       ]
     },
     {
-      "id": 251,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 251,
+      "typeIndex": 0,
       "center": {
         "x": 0.1845,
         "y": 0.3061,
@@ -5269,9 +5017,8 @@
       ]
     },
     {
-      "id": 252,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 252,
+      "typeIndex": 3,
       "center": {
         "x": 0.1845,
         "y": -0.3061,
@@ -5290,9 +5037,8 @@
       ]
     },
     {
-      "id": 253,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 253,
+      "typeIndex": 1,
       "center": {
         "x": 0.2056,
         "y": 0.2372,
@@ -5311,9 +5057,8 @@
       ]
     },
     {
-      "id": 254,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 254,
+      "typeIndex": 1,
       "center": {
         "x": 0.1583,
         "y": -0.3666,
@@ -5332,9 +5077,8 @@
       ]
     },
     {
-      "id": 255,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 255,
+      "typeIndex": 3,
       "center": {
         "x": 0.2211,
         "y": 0.1618,
@@ -5353,9 +5097,8 @@
       ]
     },
     {
-      "id": 256,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 256,
+      "typeIndex": 3,
       "center": {
         "x": 0.0257,
         "y": 0.4955,
@@ -5373,9 +5116,8 @@
       ]
     },
     {
-      "id": 257,
-      "materialIndex": 2,
-      "type": "unplaceable",
+      "faceId": 257,
+      "typeIndex": 2,
       "center": {
         "x": 0.1279,
         "y": -0.4172,
@@ -5394,9 +5136,8 @@
       ]
     },
     {
-      "id": 258,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 258,
+      "typeIndex": 0,
       "center": {
         "x": 0.2306,
         "y": 0.082,
@@ -5415,9 +5156,8 @@
       ]
     },
     {
-      "id": 259,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 259,
+      "typeIndex": 3,
       "center": {
         "x": 0.0574,
         "y": 0.483,
@@ -5436,9 +5176,8 @@
       ]
     },
     {
-      "id": 260,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 260,
+      "typeIndex": 3,
       "center": {
         "x": 0.0939,
         "y": -0.4563,
@@ -5457,9 +5196,8 @@
       ]
     },
     {
-      "id": 261,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 261,
+      "typeIndex": 0,
       "center": {
         "x": 0.2338,
         "y": 0.0,
@@ -5478,9 +5216,8 @@
       ]
     },
     {
-      "id": 262,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 262,
+      "typeIndex": 3,
       "center": {
         "x": 0.0939,
         "y": 0.4563,
@@ -5499,9 +5236,8 @@
       ]
     },
     {
-      "id": 263,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 263,
+      "typeIndex": 3,
       "center": {
         "x": 0.0574,
         "y": -0.483,
@@ -5520,9 +5256,8 @@
       ]
     },
     {
-      "id": 264,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 264,
+      "typeIndex": 3,
       "center": {
         "x": 0.2306,
         "y": -0.082,
@@ -5541,9 +5276,8 @@
       ]
     },
     {
-      "id": 265,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 265,
+      "typeIndex": 0,
       "center": {
         "x": 0.1279,
         "y": 0.4172,
@@ -5562,9 +5296,8 @@
       ]
     },
     {
-      "id": 266,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 266,
+      "typeIndex": 3,
       "center": {
         "x": 0.0578,
         "y": -0.4563,
@@ -5583,9 +5316,8 @@
       ]
     },
     {
-      "id": 267,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 267,
+      "typeIndex": 0,
       "center": {
         "x": 0.1439,
         "y": 0.0,
@@ -5604,9 +5336,8 @@
       ]
     },
     {
-      "id": 268,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 268,
+      "typeIndex": 3,
       "center": {
         "x": 0.0578,
         "y": 0.4563,
@@ -5625,9 +5356,8 @@
       ]
     },
     {
-      "id": 269,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 269,
+      "typeIndex": 3,
       "center": {
         "x": 0.0353,
         "y": -0.483,
@@ -5646,9 +5376,8 @@
       ]
     },
     {
-      "id": 270,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 270,
+      "typeIndex": 3,
       "center": {
         "x": 0.142,
         "y": -0.082,
@@ -5667,9 +5396,8 @@
       ]
     },
     {
-      "id": 271,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 271,
+      "typeIndex": 0,
       "center": {
         "x": 0.0787,
         "y": 0.4172,
@@ -5688,9 +5416,8 @@
       ]
     },
     {
-      "id": 272,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 272,
+      "typeIndex": 3,
       "center": {
         "x": 0.0158,
         "y": -0.4955,
@@ -5708,9 +5435,8 @@
       ]
     },
     {
-      "id": 273,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 273,
+      "typeIndex": 0,
       "center": {
         "x": 0.1362,
         "y": -0.1618,
@@ -5729,9 +5455,8 @@
       ]
     },
     {
-      "id": 274,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 274,
+      "typeIndex": 1,
       "center": {
         "x": 0.0975,
         "y": 0.3666,
@@ -5750,9 +5475,8 @@
       ]
     },
     {
-      "id": 275,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 275,
+      "typeIndex": 0,
       "center": {
         "x": 0.1266,
         "y": -0.2372,
@@ -5771,9 +5495,8 @@
       ]
     },
     {
-      "id": 276,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 276,
+      "typeIndex": 0,
       "center": {
         "x": 0.1136,
         "y": 0.3061,
@@ -5792,9 +5515,8 @@
       ]
     },
     {
-      "id": 277,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 277,
+      "typeIndex": 3,
       "center": {
         "x": 0.1136,
         "y": -0.3061,
@@ -5813,9 +5535,8 @@
       ]
     },
     {
-      "id": 278,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 278,
+      "typeIndex": 1,
       "center": {
         "x": 0.1266,
         "y": 0.2372,
@@ -5834,9 +5555,8 @@
       ]
     },
     {
-      "id": 279,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 279,
+      "typeIndex": 1,
       "center": {
         "x": 0.0975,
         "y": -0.3666,
@@ -5855,9 +5575,8 @@
       ]
     },
     {
-      "id": 280,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 280,
+      "typeIndex": 1,
       "center": {
         "x": 0.1362,
         "y": 0.1618,
@@ -5876,9 +5595,8 @@
       ]
     },
     {
-      "id": 281,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 281,
+      "typeIndex": 3,
       "center": {
         "x": 0.0158,
         "y": 0.4955,
@@ -5896,9 +5614,8 @@
       ]
     },
     {
-      "id": 282,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 282,
+      "typeIndex": 0,
       "center": {
         "x": 0.0787,
         "y": -0.4172,
@@ -5917,9 +5634,8 @@
       ]
     },
     {
-      "id": 283,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 283,
+      "typeIndex": 1,
       "center": {
         "x": 0.142,
         "y": 0.082,
@@ -5938,9 +5654,8 @@
       ]
     },
     {
-      "id": 284,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 284,
+      "typeIndex": 3,
       "center": {
         "x": 0.0353,
         "y": 0.483,
@@ -5959,9 +5674,8 @@
       ]
     },
     {
-      "id": 285,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 285,
+      "typeIndex": 1,
       "center": {
         "x": 0.0329,
         "y": -0.3666,
@@ -5980,9 +5694,8 @@
       ]
     },
     {
-      "id": 286,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 286,
+      "typeIndex": 3,
       "center": {
         "x": 0.046,
         "y": 0.1618,
@@ -6001,9 +5714,8 @@
       ]
     },
     {
-      "id": 287,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 287,
+      "typeIndex": 3,
       "center": {
         "x": 0.0054,
         "y": 0.4955,
@@ -6021,9 +5733,8 @@
       ]
     },
     {
-      "id": 288,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 288,
+      "typeIndex": 0,
       "center": {
         "x": 0.0266,
         "y": -0.4172,
@@ -6042,9 +5753,8 @@
       ]
     },
     {
-      "id": 289,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 289,
+      "typeIndex": 1,
       "center": {
         "x": 0.0479,
         "y": 0.082,
@@ -6063,9 +5773,8 @@
       ]
     },
     {
-      "id": 290,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 290,
+      "typeIndex": 3,
       "center": {
         "x": 0.0119,
         "y": 0.483,
@@ -6084,9 +5793,8 @@
       ]
     },
     {
-      "id": 291,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 291,
+      "typeIndex": 3,
       "center": {
         "x": 0.0195,
         "y": -0.4563,
@@ -6105,9 +5813,8 @@
       ]
     },
     {
-      "id": 292,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 292,
+      "typeIndex": 0,
       "center": {
         "x": 0.0486,
         "y": 0.0,
@@ -6126,9 +5833,8 @@
       ]
     },
     {
-      "id": 293,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 293,
+      "typeIndex": 3,
       "center": {
         "x": 0.0195,
         "y": 0.4563,
@@ -6147,9 +5853,8 @@
       ]
     },
     {
-      "id": 294,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 294,
+      "typeIndex": 3,
       "center": {
         "x": 0.0119,
         "y": -0.483,
@@ -6168,9 +5873,8 @@
       ]
     },
     {
-      "id": 295,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 295,
+      "typeIndex": 3,
       "center": {
         "x": 0.0479,
         "y": -0.082,
@@ -6189,9 +5893,8 @@
       ]
     },
     {
-      "id": 296,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 296,
+      "typeIndex": 0,
       "center": {
         "x": 0.0266,
         "y": 0.4172,
@@ -6210,9 +5913,8 @@
       ]
     },
     {
-      "id": 297,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 297,
+      "typeIndex": 3,
       "center": {
         "x": 0.0054,
         "y": -0.4955,
@@ -6230,9 +5932,8 @@
       ]
     },
     {
-      "id": 298,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 298,
+      "typeIndex": 1,
       "center": {
         "x": 0.046,
         "y": -0.1618,
@@ -6251,9 +5952,8 @@
       ]
     },
     {
-      "id": 299,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 299,
+      "typeIndex": 1,
       "center": {
         "x": 0.0329,
         "y": 0.3666,
@@ -6272,9 +5972,8 @@
       ]
     },
     {
-      "id": 300,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 300,
+      "typeIndex": 1,
       "center": {
         "x": 0.0427,
         "y": -0.2372,
@@ -6293,9 +5992,8 @@
       ]
     },
     {
-      "id": 301,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 301,
+      "typeIndex": 0,
       "center": {
         "x": 0.0384,
         "y": 0.3061,
@@ -6314,9 +6012,8 @@
       ]
     },
     {
-      "id": 302,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 302,
+      "typeIndex": 1,
       "center": {
         "x": 0.0384,
         "y": -0.3061,
@@ -6335,9 +6032,8 @@
       ]
     },
     {
-      "id": 303,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 303,
+      "typeIndex": 0,
       "center": {
         "x": 0.0427,
         "y": 0.2372,
@@ -6356,9 +6052,8 @@
       ]
     },
     {
-      "id": 304,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 304,
+      "typeIndex": 0,
       "center": {
         "x": -0.0427,
         "y": -0.2372,
@@ -6377,9 +6072,8 @@
       ]
     },
     {
-      "id": 305,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 305,
+      "typeIndex": 0,
       "center": {
         "x": -0.0384,
         "y": 0.3061,
@@ -6398,9 +6092,8 @@
       ]
     },
     {
-      "id": 306,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 306,
+      "typeIndex": 3,
       "center": {
         "x": -0.0384,
         "y": -0.3061,
@@ -6419,9 +6112,8 @@
       ]
     },
     {
-      "id": 307,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 307,
+      "typeIndex": 0,
       "center": {
         "x": -0.0427,
         "y": 0.2372,
@@ -6440,9 +6132,8 @@
       ]
     },
     {
-      "id": 308,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 308,
+      "typeIndex": 0,
       "center": {
         "x": -0.0329,
         "y": -0.3666,
@@ -6461,9 +6152,8 @@
       ]
     },
     {
-      "id": 309,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 309,
+      "typeIndex": 3,
       "center": {
         "x": -0.046,
         "y": 0.1618,
@@ -6482,9 +6172,8 @@
       ]
     },
     {
-      "id": 310,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 310,
+      "typeIndex": 3,
       "center": {
         "x": -0.0054,
         "y": 0.4955,
@@ -6502,9 +6191,8 @@
       ]
     },
     {
-      "id": 311,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 311,
+      "typeIndex": 0,
       "center": {
         "x": -0.0266,
         "y": -0.4172,
@@ -6523,9 +6211,8 @@
       ]
     },
     {
-      "id": 312,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 312,
+      "typeIndex": 1,
       "center": {
         "x": -0.0479,
         "y": 0.082,
@@ -6544,9 +6231,8 @@
       ]
     },
     {
-      "id": 313,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 313,
+      "typeIndex": 3,
       "center": {
         "x": -0.0119,
         "y": 0.483,
@@ -6565,9 +6251,8 @@
       ]
     },
     {
-      "id": 314,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 314,
+      "typeIndex": 3,
       "center": {
         "x": -0.0195,
         "y": -0.4563,
@@ -6586,9 +6271,8 @@
       ]
     },
     {
-      "id": 315,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 315,
+      "typeIndex": 1,
       "center": {
         "x": -0.0486,
         "y": 0.0,
@@ -6607,9 +6291,8 @@
       ]
     },
     {
-      "id": 316,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 316,
+      "typeIndex": 3,
       "center": {
         "x": -0.0195,
         "y": 0.4563,
@@ -6628,9 +6311,8 @@
       ]
     },
     {
-      "id": 317,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 317,
+      "typeIndex": 3,
       "center": {
         "x": -0.0119,
         "y": -0.483,
@@ -6649,9 +6331,8 @@
       ]
     },
     {
-      "id": 318,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 318,
+      "typeIndex": 1,
       "center": {
         "x": -0.0479,
         "y": -0.082,
@@ -6670,9 +6351,8 @@
       ]
     },
     {
-      "id": 319,
-      "materialIndex": 4,
-      "type": "unknown",
+      "faceId": 319,
+      "typeIndex": 4,
       "center": {
         "x": -0.0266,
         "y": 0.4172,
@@ -6691,9 +6371,8 @@
       ]
     },
     {
-      "id": 320,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 320,
+      "typeIndex": 3,
       "center": {
         "x": -0.0054,
         "y": -0.4955,
@@ -6711,9 +6390,8 @@
       ]
     },
     {
-      "id": 321,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 321,
+      "typeIndex": 1,
       "center": {
         "x": -0.046,
         "y": -0.1618,
@@ -6732,9 +6410,8 @@
       ]
     },
     {
-      "id": 322,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 322,
+      "typeIndex": 1,
       "center": {
         "x": -0.0329,
         "y": 0.3666,
@@ -6753,9 +6430,8 @@
       ]
     },
     {
-      "id": 323,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 323,
+      "typeIndex": 3,
       "center": {
         "x": -0.142,
         "y": -0.082,
@@ -6774,9 +6450,8 @@
       ]
     },
     {
-      "id": 324,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 324,
+      "typeIndex": 0,
       "center": {
         "x": -0.0787,
         "y": 0.4172,
@@ -6795,9 +6470,8 @@
       ]
     },
     {
-      "id": 325,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 325,
+      "typeIndex": 3,
       "center": {
         "x": -0.0158,
         "y": -0.4955,
@@ -6815,9 +6489,8 @@
       ]
     },
     {
-      "id": 326,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 326,
+      "typeIndex": 0,
       "center": {
         "x": -0.1362,
         "y": -0.1618,
@@ -6836,9 +6509,8 @@
       ]
     },
     {
-      "id": 327,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 327,
+      "typeIndex": 1,
       "center": {
         "x": -0.0975,
         "y": 0.3666,
@@ -6857,9 +6529,8 @@
       ]
     },
     {
-      "id": 328,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 328,
+      "typeIndex": 0,
       "center": {
         "x": -0.1266,
         "y": -0.2372,
@@ -6878,9 +6549,8 @@
       ]
     },
     {
-      "id": 329,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 329,
+      "typeIndex": 0,
       "center": {
         "x": -0.1136,
         "y": 0.3061,
@@ -6899,9 +6569,8 @@
       ]
     },
     {
-      "id": 330,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 330,
+      "typeIndex": 3,
       "center": {
         "x": -0.1136,
         "y": -0.3061,
@@ -6920,9 +6589,8 @@
       ]
     },
     {
-      "id": 331,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 331,
+      "typeIndex": 0,
       "center": {
         "x": -0.1266,
         "y": 0.2372,
@@ -6941,9 +6609,8 @@
       ]
     },
     {
-      "id": 332,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 332,
+      "typeIndex": 1,
       "center": {
         "x": -0.0975,
         "y": -0.3666,
@@ -6962,9 +6629,8 @@
       ]
     },
     {
-      "id": 333,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 333,
+      "typeIndex": 3,
       "center": {
         "x": -0.1362,
         "y": 0.1618,
@@ -6983,9 +6649,8 @@
       ]
     },
     {
-      "id": 334,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 334,
+      "typeIndex": 3,
       "center": {
         "x": -0.0158,
         "y": 0.4955,
@@ -7003,9 +6668,8 @@
       ]
     },
     {
-      "id": 335,
-      "materialIndex": 2,
-      "type": "unplaceable",
+      "faceId": 335,
+      "typeIndex": 2,
       "center": {
         "x": -0.0787,
         "y": -0.4172,
@@ -7024,9 +6688,8 @@
       ]
     },
     {
-      "id": 336,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 336,
+      "typeIndex": 0,
       "center": {
         "x": -0.142,
         "y": 0.082,
@@ -7045,9 +6708,8 @@
       ]
     },
     {
-      "id": 337,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 337,
+      "typeIndex": 3,
       "center": {
         "x": -0.0353,
         "y": 0.483,
@@ -7066,9 +6728,8 @@
       ]
     },
     {
-      "id": 338,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 338,
+      "typeIndex": 3,
       "center": {
         "x": -0.0578,
         "y": -0.4563,
@@ -7087,9 +6748,8 @@
       ]
     },
     {
-      "id": 339,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 339,
+      "typeIndex": 0,
       "center": {
         "x": -0.144,
         "y": 0.0,
@@ -7108,9 +6768,8 @@
       ]
     },
     {
-      "id": 340,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 340,
+      "typeIndex": 3,
       "center": {
         "x": -0.0578,
         "y": 0.4563,
@@ -7129,9 +6788,8 @@
       ]
     },
     {
-      "id": 341,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 341,
+      "typeIndex": 3,
       "center": {
         "x": -0.0353,
         "y": -0.483,
@@ -7150,9 +6808,8 @@
       ]
     },
     {
-      "id": 342,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 342,
+      "typeIndex": 0,
       "center": {
         "x": -0.2306,
         "y": 0.082,
@@ -7171,9 +6828,8 @@
       ]
     },
     {
-      "id": 343,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 343,
+      "typeIndex": 3,
       "center": {
         "x": -0.0574,
         "y": 0.483,
@@ -7192,9 +6848,8 @@
       ]
     },
     {
-      "id": 344,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 344,
+      "typeIndex": 3,
       "center": {
         "x": -0.0939,
         "y": -0.4563,
@@ -7213,9 +6868,8 @@
       ]
     },
     {
-      "id": 345,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 345,
+      "typeIndex": 0,
       "center": {
         "x": -0.2338,
         "y": 0.0,
@@ -7234,9 +6888,8 @@
       ]
     },
     {
-      "id": 346,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 346,
+      "typeIndex": 3,
       "center": {
         "x": -0.0939,
         "y": 0.4563,
@@ -7255,9 +6908,8 @@
       ]
     },
     {
-      "id": 347,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 347,
+      "typeIndex": 3,
       "center": {
         "x": -0.0574,
         "y": -0.483,
@@ -7276,9 +6928,8 @@
       ]
     },
     {
-      "id": 348,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 348,
+      "typeIndex": 3,
       "center": {
         "x": -0.2306,
         "y": -0.082,
@@ -7297,9 +6948,8 @@
       ]
     },
     {
-      "id": 349,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 349,
+      "typeIndex": 0,
       "center": {
         "x": -0.1279,
         "y": 0.4172,
@@ -7318,9 +6968,8 @@
       ]
     },
     {
-      "id": 350,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 350,
+      "typeIndex": 3,
       "center": {
         "x": -0.0257,
         "y": -0.4955,
@@ -7338,9 +6987,8 @@
       ]
     },
     {
-      "id": 351,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 351,
+      "typeIndex": 0,
       "center": {
         "x": -0.2211,
         "y": -0.1618,
@@ -7359,9 +7007,8 @@
       ]
     },
     {
-      "id": 352,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 352,
+      "typeIndex": 1,
       "center": {
         "x": -0.1583,
         "y": 0.3666,
@@ -7380,9 +7027,8 @@
       ]
     },
     {
-      "id": 353,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 353,
+      "typeIndex": 0,
       "center": {
         "x": -0.2056,
         "y": -0.2372,
@@ -7401,9 +7047,8 @@
       ]
     },
     {
-      "id": 354,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 354,
+      "typeIndex": 1,
       "center": {
         "x": -0.1845,
         "y": 0.3061,
@@ -7422,9 +7067,8 @@
       ]
     },
     {
-      "id": 355,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 355,
+      "typeIndex": 3,
       "center": {
         "x": -0.1845,
         "y": -0.3061,
@@ -7443,9 +7087,8 @@
       ]
     },
     {
-      "id": 356,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 356,
+      "typeIndex": 1,
       "center": {
         "x": -0.2056,
         "y": 0.2372,
@@ -7464,9 +7107,8 @@
       ]
     },
     {
-      "id": 357,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 357,
+      "typeIndex": 1,
       "center": {
         "x": -0.1583,
         "y": -0.3666,
@@ -7485,9 +7127,8 @@
       ]
     },
     {
-      "id": 358,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 358,
+      "typeIndex": 3,
       "center": {
         "x": -0.2211,
         "y": 0.1618,
@@ -7506,9 +7147,8 @@
       ]
     },
     {
-      "id": 359,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 359,
+      "typeIndex": 3,
       "center": {
         "x": -0.0257,
         "y": 0.4955,
@@ -7526,9 +7166,8 @@
       ]
     },
     {
-      "id": 360,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 360,
+      "typeIndex": 0,
       "center": {
         "x": -0.1279,
         "y": -0.4172,
@@ -7547,9 +7186,8 @@
       ]
     },
     {
-      "id": 361,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 361,
+      "typeIndex": 1,
       "center": {
         "x": -0.2767,
         "y": 0.2372,
@@ -7568,9 +7206,8 @@
       ]
     },
     {
-      "id": 362,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 362,
+      "typeIndex": 1,
       "center": {
         "x": -0.2131,
         "y": -0.3666,
@@ -7589,9 +7226,8 @@
       ]
     },
     {
-      "id": 363,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 363,
+      "typeIndex": 1,
       "center": {
         "x": -0.2975,
         "y": 0.1618,
@@ -7610,9 +7246,8 @@
       ]
     },
     {
-      "id": 364,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 364,
+      "typeIndex": 3,
       "center": {
         "x": -0.0346,
         "y": 0.4955,
@@ -7630,9 +7265,8 @@
       ]
     },
     {
-      "id": 365,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 365,
+      "typeIndex": 0,
       "center": {
         "x": -0.1721,
         "y": -0.4172,
@@ -7651,9 +7285,8 @@
       ]
     },
     {
-      "id": 366,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 366,
+      "typeIndex": 1,
       "center": {
         "x": -0.3103,
         "y": 0.082,
@@ -7672,9 +7305,8 @@
       ]
     },
     {
-      "id": 367,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 367,
+      "typeIndex": 3,
       "center": {
         "x": -0.0772,
         "y": 0.483,
@@ -7693,9 +7325,8 @@
       ]
     },
     {
-      "id": 368,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 368,
+      "typeIndex": 3,
       "center": {
         "x": -0.1264,
         "y": -0.4563,
@@ -7714,9 +7345,8 @@
       ]
     },
     {
-      "id": 369,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 369,
+      "typeIndex": 0,
       "center": {
         "x": -0.3146,
         "y": 0.0,
@@ -7735,9 +7365,8 @@
       ]
     },
     {
-      "id": 370,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 370,
+      "typeIndex": 3,
       "center": {
         "x": -0.1264,
         "y": 0.4563,
@@ -7756,9 +7385,8 @@
       ]
     },
     {
-      "id": 371,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 371,
+      "typeIndex": 3,
       "center": {
         "x": -0.0772,
         "y": -0.483,
@@ -7777,9 +7405,8 @@
       ]
     },
     {
-      "id": 372,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 372,
+      "typeIndex": 3,
       "center": {
         "x": -0.3103,
         "y": -0.082,
@@ -7798,9 +7425,8 @@
       ]
     },
     {
-      "id": 373,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 373,
+      "typeIndex": 0,
       "center": {
         "x": -0.1721,
         "y": 0.4172,
@@ -7819,9 +7445,8 @@
       ]
     },
     {
-      "id": 374,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 374,
+      "typeIndex": 3,
       "center": {
         "x": -0.0346,
         "y": -0.4955,
@@ -7839,9 +7464,8 @@
       ]
     },
     {
-      "id": 375,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 375,
+      "typeIndex": 1,
       "center": {
         "x": -0.2975,
         "y": -0.1618,
@@ -7860,9 +7484,8 @@
       ]
     },
     {
-      "id": 376,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 376,
+      "typeIndex": 0,
       "center": {
         "x": -0.2131,
         "y": 0.3666,
@@ -7881,9 +7504,8 @@
       ]
     },
     {
-      "id": 377,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 377,
+      "typeIndex": 1,
       "center": {
         "x": -0.2767,
         "y": -0.2372,
@@ -7902,9 +7524,8 @@
       ]
     },
     {
-      "id": 378,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 378,
+      "typeIndex": 0,
       "center": {
         "x": -0.2483,
         "y": 0.3061,
@@ -7923,9 +7544,8 @@
       ]
     },
     {
-      "id": 379,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 379,
+      "typeIndex": 1,
       "center": {
         "x": -0.2483,
         "y": -0.3061,
@@ -7944,9 +7564,8 @@
       ]
     },
     {
-      "id": 380,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 380,
+      "typeIndex": 0,
       "center": {
         "x": -0.2596,
         "y": 0.3666,
@@ -7965,9 +7584,8 @@
       ]
     },
     {
-      "id": 381,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 381,
+      "typeIndex": 0,
       "center": {
         "x": -0.3371,
         "y": -0.2372,
@@ -7986,9 +7604,8 @@
       ]
     },
     {
-      "id": 382,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 382,
+      "typeIndex": 0,
       "center": {
         "x": -0.3025,
         "y": 0.3061,
@@ -8007,9 +7624,8 @@
       ]
     },
     {
-      "id": 383,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 383,
+      "typeIndex": 3,
       "center": {
         "x": -0.3025,
         "y": -0.3061,
@@ -8028,9 +7644,8 @@
       ]
     },
     {
-      "id": 384,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 384,
+      "typeIndex": 0,
       "center": {
         "x": -0.3371,
         "y": 0.2372,
@@ -8049,9 +7664,8 @@
       ]
     },
     {
-      "id": 385,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 385,
+      "typeIndex": 0,
       "center": {
         "x": -0.2596,
         "y": -0.3666,
@@ -8070,9 +7684,8 @@
       ]
     },
     {
-      "id": 386,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 386,
+      "typeIndex": 3,
       "center": {
         "x": -0.3626,
         "y": 0.1618,
@@ -8091,9 +7704,8 @@
       ]
     },
     {
-      "id": 387,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 387,
+      "typeIndex": 3,
       "center": {
         "x": -0.0422,
         "y": 0.4955,
@@ -8111,9 +7723,8 @@
       ]
     },
     {
-      "id": 388,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 388,
+      "typeIndex": 0,
       "center": {
         "x": -0.2097,
         "y": -0.4172,
@@ -8132,9 +7743,8 @@
       ]
     },
     {
-      "id": 389,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 389,
+      "typeIndex": 1,
       "center": {
         "x": -0.3781,
         "y": 0.082,
@@ -8153,9 +7763,8 @@
       ]
     },
     {
-      "id": 390,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 390,
+      "typeIndex": 3,
       "center": {
         "x": -0.0941,
         "y": 0.483,
@@ -8174,9 +7783,8 @@
       ]
     },
     {
-      "id": 391,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 391,
+      "typeIndex": 3,
       "center": {
         "x": -0.154,
         "y": -0.4563,
@@ -8195,9 +7803,8 @@
       ]
     },
     {
-      "id": 392,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 392,
+      "typeIndex": 0,
       "center": {
         "x": -0.3833,
         "y": 0.0,
@@ -8216,9 +7823,8 @@
       ]
     },
     {
-      "id": 393,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 393,
+      "typeIndex": 3,
       "center": {
         "x": -0.154,
         "y": 0.4563,
@@ -8237,9 +7843,8 @@
       ]
     },
     {
-      "id": 394,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 394,
+      "typeIndex": 3,
       "center": {
         "x": -0.0941,
         "y": -0.483,
@@ -8258,9 +7863,8 @@
       ]
     },
     {
-      "id": 395,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 395,
+      "typeIndex": 3,
       "center": {
         "x": -0.3781,
         "y": -0.082,
@@ -8279,9 +7883,8 @@
       ]
     },
     {
-      "id": 396,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 396,
+      "typeIndex": 0,
       "center": {
         "x": -0.2097,
         "y": 0.4172,
@@ -8300,9 +7903,8 @@
       ]
     },
     {
-      "id": 397,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 397,
+      "typeIndex": 3,
       "center": {
         "x": -0.0422,
         "y": -0.4955,
@@ -8320,9 +7922,8 @@
       ]
     },
     {
-      "id": 398,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 398,
+      "typeIndex": 1,
       "center": {
         "x": -0.3626,
         "y": -0.1618,
@@ -8341,9 +7942,8 @@
       ]
     },
     {
-      "id": 399,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 399,
+      "typeIndex": 3,
       "center": {
         "x": -0.1757,
         "y": 0.4563,
@@ -8362,9 +7962,8 @@
       ]
     },
     {
-      "id": 400,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 400,
+      "typeIndex": 3,
       "center": {
         "x": -0.1074,
         "y": -0.483,
@@ -8383,9 +7982,8 @@
       ]
     },
     {
-      "id": 401,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 401,
+      "typeIndex": 1,
       "center": {
         "x": -0.4314,
         "y": -0.082,
@@ -8404,9 +8002,8 @@
       ]
     },
     {
-      "id": 402,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 402,
+      "typeIndex": 0,
       "center": {
         "x": -0.2392,
         "y": 0.4172,
@@ -8425,9 +8022,8 @@
       ]
     },
     {
-      "id": 403,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 403,
+      "typeIndex": 3,
       "center": {
         "x": -0.0482,
         "y": -0.4955,
@@ -8445,9 +8041,8 @@
       ]
     },
     {
-      "id": 404,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 404,
+      "typeIndex": 1,
       "center": {
         "x": -0.4136,
         "y": -0.1618,
@@ -8466,9 +8061,8 @@
       ]
     },
     {
-      "id": 405,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 405,
+      "typeIndex": 0,
       "center": {
         "x": -0.2962,
         "y": 0.3666,
@@ -8487,9 +8081,8 @@
       ]
     },
     {
-      "id": 406,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 406,
+      "typeIndex": 0,
       "center": {
         "x": -0.3846,
         "y": -0.2372,
@@ -8508,9 +8101,8 @@
       ]
     },
     {
-      "id": 407,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 407,
+      "typeIndex": 0,
       "center": {
         "x": -0.3451,
         "y": 0.3061,
@@ -8529,9 +8121,8 @@
       ]
     },
     {
-      "id": 408,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 408,
+      "typeIndex": 3,
       "center": {
         "x": -0.3451,
         "y": -0.3061,
@@ -8550,9 +8141,8 @@
       ]
     },
     {
-      "id": 409,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 409,
+      "typeIndex": 0,
       "center": {
         "x": -0.3846,
         "y": 0.2372,
@@ -8571,9 +8161,8 @@
       ]
     },
     {
-      "id": 410,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 410,
+      "typeIndex": 1,
       "center": {
         "x": -0.2962,
         "y": -0.3666,
@@ -8592,9 +8181,8 @@
       ]
     },
     {
-      "id": 411,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 411,
+      "typeIndex": 3,
       "center": {
         "x": -0.4136,
         "y": 0.1618,
@@ -8613,9 +8201,8 @@
       ]
     },
     {
-      "id": 412,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 412,
+      "typeIndex": 3,
       "center": {
         "x": -0.0482,
         "y": 0.4955,
@@ -8633,9 +8220,8 @@
       ]
     },
     {
-      "id": 413,
-      "materialIndex": 2,
-      "type": "unplaceable",
+      "faceId": 413,
+      "typeIndex": 2,
       "center": {
         "x": -0.2392,
         "y": -0.4172,
@@ -8654,9 +8240,8 @@
       ]
     },
     {
-      "id": 414,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 414,
+      "typeIndex": 1,
       "center": {
         "x": -0.4314,
         "y": 0.082,
@@ -8675,9 +8260,8 @@
       ]
     },
     {
-      "id": 415,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 415,
+      "typeIndex": 3,
       "center": {
         "x": -0.1074,
         "y": 0.483,
@@ -8696,9 +8280,8 @@
       ]
     },
     {
-      "id": 416,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 416,
+      "typeIndex": 3,
       "center": {
         "x": -0.1757,
         "y": -0.4563,
@@ -8717,9 +8300,8 @@
       ]
     },
     {
-      "id": 417,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 417,
+      "typeIndex": 1,
       "center": {
         "x": -0.4373,
         "y": 0.0,
@@ -8738,9 +8320,8 @@
       ]
     },
     {
-      "id": 418,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 418,
+      "typeIndex": 3,
       "center": {
         "x": -0.0522,
         "y": 0.4955,
@@ -8758,9 +8339,8 @@
       ]
     },
     {
-      "id": 419,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 419,
+      "typeIndex": 0,
       "center": {
         "x": -0.2595,
         "y": -0.4172,
@@ -8779,9 +8359,8 @@
       ]
     },
     {
-      "id": 420,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 420,
+      "typeIndex": 0,
       "center": {
         "x": -0.4681,
         "y": 0.082,
@@ -8800,9 +8379,8 @@
       ]
     },
     {
-      "id": 421,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 421,
+      "typeIndex": 3,
       "center": {
         "x": -0.1165,
         "y": 0.483,
@@ -8821,9 +8399,8 @@
       ]
     },
     {
-      "id": 422,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 422,
+      "typeIndex": 3,
       "center": {
         "x": -0.1906,
         "y": -0.4563,
@@ -8842,9 +8419,8 @@
       ]
     },
     {
-      "id": 423,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 423,
+      "typeIndex": 0,
       "center": {
         "x": -0.4745,
         "y": 0.0,
@@ -8863,9 +8439,8 @@
       ]
     },
     {
-      "id": 424,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 424,
+      "typeIndex": 3,
       "center": {
         "x": -0.1906,
         "y": 0.4563,
@@ -8884,9 +8459,8 @@
       ]
     },
     {
-      "id": 425,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 425,
+      "typeIndex": 3,
       "center": {
         "x": -0.1165,
         "y": -0.483,
@@ -8905,9 +8479,8 @@
       ]
     },
     {
-      "id": 426,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 426,
+      "typeIndex": 3,
       "center": {
         "x": -0.4681,
         "y": -0.082,
@@ -8926,9 +8499,8 @@
       ]
     },
     {
-      "id": 427,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 427,
+      "typeIndex": 0,
       "center": {
         "x": -0.2595,
         "y": 0.4172,
@@ -8947,9 +8519,8 @@
       ]
     },
     {
-      "id": 428,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 428,
+      "typeIndex": 3,
       "center": {
         "x": -0.0522,
         "y": -0.4955,
@@ -8967,9 +8538,8 @@
       ]
     },
     {
-      "id": 429,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 429,
+      "typeIndex": 0,
       "center": {
         "x": -0.4488,
         "y": -0.1618,
@@ -8988,9 +8558,8 @@
       ]
     },
     {
-      "id": 430,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 430,
+      "typeIndex": 0,
       "center": {
         "x": -0.3214,
         "y": 0.3666,
@@ -9009,9 +8578,8 @@
       ]
     },
     {
-      "id": 431,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 431,
+      "typeIndex": 0,
       "center": {
         "x": -0.4173,
         "y": -0.2372,
@@ -9030,9 +8598,8 @@
       ]
     },
     {
-      "id": 432,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 432,
+      "typeIndex": 0,
       "center": {
         "x": -0.3745,
         "y": 0.3061,
@@ -9051,9 +8618,8 @@
       ]
     },
     {
-      "id": 433,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 433,
+      "typeIndex": 3,
       "center": {
         "x": -0.3745,
         "y": -0.3061,
@@ -9072,9 +8638,8 @@
       ]
     },
     {
-      "id": 434,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 434,
+      "typeIndex": 0,
       "center": {
         "x": -0.4173,
         "y": 0.2372,
@@ -9093,9 +8658,8 @@
       ]
     },
     {
-      "id": 435,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 435,
+      "typeIndex": 1,
       "center": {
         "x": -0.3214,
         "y": -0.3666,
@@ -9114,9 +8678,8 @@
       ]
     },
     {
-      "id": 436,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 436,
+      "typeIndex": 3,
       "center": {
         "x": -0.4488,
         "y": 0.1618,
@@ -9135,9 +8698,8 @@
       ]
     },
     {
-      "id": 437,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 437,
+      "typeIndex": 1,
       "center": {
         "x": -0.3894,
         "y": -0.3061,
@@ -9156,9 +8718,8 @@
       ]
     },
     {
-      "id": 438,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 438,
+      "typeIndex": 0,
       "center": {
         "x": -0.434,
         "y": 0.2372,
@@ -9177,9 +8738,8 @@
       ]
     },
     {
-      "id": 439,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 439,
+      "typeIndex": 1,
       "center": {
         "x": -0.3342,
         "y": -0.3666,
@@ -9198,9 +8758,8 @@
       ]
     },
     {
-      "id": 440,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 440,
+      "typeIndex": 3,
       "center": {
         "x": -0.4668,
         "y": 0.1618,
@@ -9219,9 +8778,8 @@
       ]
     },
     {
-      "id": 441,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 441,
+      "typeIndex": 3,
       "center": {
         "x": -0.0543,
         "y": 0.4955,
@@ -9239,9 +8797,8 @@
       ]
     },
     {
-      "id": 442,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 442,
+      "typeIndex": 0,
       "center": {
         "x": -0.2699,
         "y": -0.4172,
@@ -9260,9 +8817,8 @@
       ]
     },
     {
-      "id": 443,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 443,
+      "typeIndex": 0,
       "center": {
         "x": -0.4868,
         "y": 0.082,
@@ -9281,9 +8837,8 @@
       ]
     },
     {
-      "id": 444,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 444,
+      "typeIndex": 3,
       "center": {
         "x": -0.1211,
         "y": 0.483,
@@ -9302,9 +8857,8 @@
       ]
     },
     {
-      "id": 445,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 445,
+      "typeIndex": 3,
       "center": {
         "x": -0.1982,
         "y": -0.4563,
@@ -9323,9 +8877,8 @@
       ]
     },
     {
-      "id": 446,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 446,
+      "typeIndex": 0,
       "center": {
         "x": -0.4935,
         "y": 0.0,
@@ -9344,9 +8897,8 @@
       ]
     },
     {
-      "id": 447,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 447,
+      "typeIndex": 3,
       "center": {
         "x": -0.1982,
         "y": 0.4563,
@@ -9365,9 +8917,8 @@
       ]
     },
     {
-      "id": 448,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 448,
+      "typeIndex": 3,
       "center": {
         "x": -0.1211,
         "y": -0.483,
@@ -9386,9 +8937,8 @@
       ]
     },
     {
-      "id": 449,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 449,
+      "typeIndex": 3,
       "center": {
         "x": -0.4868,
         "y": -0.082,
@@ -9407,9 +8957,8 @@
       ]
     },
     {
-      "id": 450,
-      "materialIndex": 4,
-      "type": "unknown",
+      "faceId": 450,
+      "typeIndex": 4,
       "center": {
         "x": -0.2699,
         "y": 0.4172,
@@ -9428,9 +8977,8 @@
       ]
     },
     {
-      "id": 451,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 451,
+      "typeIndex": 3,
       "center": {
         "x": -0.0543,
         "y": -0.4955,
@@ -9448,9 +8996,8 @@
       ]
     },
     {
-      "id": 452,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 452,
+      "typeIndex": 1,
       "center": {
         "x": -0.4668,
         "y": -0.1618,
@@ -9469,9 +9016,8 @@
       ]
     },
     {
-      "id": 453,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 453,
+      "typeIndex": 1,
       "center": {
         "x": -0.3342,
         "y": 0.3666,
@@ -9490,9 +9036,8 @@
       ]
     },
     {
-      "id": 454,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 454,
+      "typeIndex": 1,
       "center": {
         "x": -0.434,
         "y": -0.2372,
@@ -9511,9 +9056,8 @@
       ]
     },
     {
-      "id": 455,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 455,
+      "typeIndex": 0,
       "center": {
         "x": -0.3894,
         "y": 0.3061,
@@ -9532,9 +9076,8 @@
       ]
     },
     {
-      "id": 456,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 456,
+      "typeIndex": 1,
       "center": {
         "x": -0.4668,
         "y": -0.1618,
@@ -9553,9 +9096,8 @@
       ]
     },
     {
-      "id": 457,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 457,
+      "typeIndex": 1,
       "center": {
         "x": -0.3342,
         "y": 0.3666,
@@ -9574,9 +9116,8 @@
       ]
     },
     {
-      "id": 458,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 458,
+      "typeIndex": 0,
       "center": {
         "x": -0.434,
         "y": -0.2372,
@@ -9595,9 +9136,8 @@
       ]
     },
     {
-      "id": 459,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 459,
+      "typeIndex": 1,
       "center": {
         "x": -0.3894,
         "y": 0.3061,
@@ -9616,9 +9156,8 @@
       ]
     },
     {
-      "id": 460,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 460,
+      "typeIndex": 3,
       "center": {
         "x": -0.3894,
         "y": -0.3061,
@@ -9637,9 +9176,8 @@
       ]
     },
     {
-      "id": 461,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 461,
+      "typeIndex": 1,
       "center": {
         "x": -0.434,
         "y": 0.2372,
@@ -9658,9 +9196,8 @@
       ]
     },
     {
-      "id": 462,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 462,
+      "typeIndex": 0,
       "center": {
         "x": -0.3342,
         "y": -0.3666,
@@ -9679,9 +9216,8 @@
       ]
     },
     {
-      "id": 463,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 463,
+      "typeIndex": 3,
       "center": {
         "x": -0.4668,
         "y": 0.1618,
@@ -9700,9 +9236,8 @@
       ]
     },
     {
-      "id": 464,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 464,
+      "typeIndex": 3,
       "center": {
         "x": -0.0543,
         "y": 0.4955,
@@ -9720,9 +9255,8 @@
       ]
     },
     {
-      "id": 465,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 465,
+      "typeIndex": 0,
       "center": {
         "x": -0.2699,
         "y": -0.4172,
@@ -9741,9 +9275,8 @@
       ]
     },
     {
-      "id": 466,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 466,
+      "typeIndex": 0,
       "center": {
         "x": -0.4868,
         "y": 0.082,
@@ -9762,9 +9295,8 @@
       ]
     },
     {
-      "id": 467,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 467,
+      "typeIndex": 3,
       "center": {
         "x": -0.1211,
         "y": 0.483,
@@ -9783,9 +9315,8 @@
       ]
     },
     {
-      "id": 468,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 468,
+      "typeIndex": 3,
       "center": {
         "x": -0.1982,
         "y": -0.4563,
@@ -9804,9 +9335,8 @@
       ]
     },
     {
-      "id": 469,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 469,
+      "typeIndex": 0,
       "center": {
         "x": -0.4935,
         "y": 0.0,
@@ -9825,9 +9355,8 @@
       ]
     },
     {
-      "id": 470,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 470,
+      "typeIndex": 3,
       "center": {
         "x": -0.1982,
         "y": 0.4563,
@@ -9846,9 +9375,8 @@
       ]
     },
     {
-      "id": 471,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 471,
+      "typeIndex": 3,
       "center": {
         "x": -0.1211,
         "y": -0.483,
@@ -9867,9 +9395,8 @@
       ]
     },
     {
-      "id": 472,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 472,
+      "typeIndex": 3,
       "center": {
         "x": -0.4868,
         "y": -0.082,
@@ -9888,9 +9415,8 @@
       ]
     },
     {
-      "id": 473,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 473,
+      "typeIndex": 0,
       "center": {
         "x": -0.2699,
         "y": 0.4172,
@@ -9909,9 +9435,8 @@
       ]
     },
     {
-      "id": 474,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 474,
+      "typeIndex": 3,
       "center": {
         "x": -0.0543,
         "y": -0.4955,
@@ -9929,9 +9454,8 @@
       ]
     },
     {
-      "id": 475,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 475,
+      "typeIndex": 1,
       "center": {
         "x": -0.4745,
         "y": 0.0,
@@ -9950,9 +9474,8 @@
       ]
     },
     {
-      "id": 476,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 476,
+      "typeIndex": 3,
       "center": {
         "x": -0.1906,
         "y": 0.4563,
@@ -9971,9 +9494,8 @@
       ]
     },
     {
-      "id": 477,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 477,
+      "typeIndex": 3,
       "center": {
         "x": -0.1165,
         "y": -0.483,
@@ -9992,9 +9514,8 @@
       ]
     },
     {
-      "id": 478,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 478,
+      "typeIndex": 1,
       "center": {
         "x": -0.4681,
         "y": -0.082,
@@ -10013,9 +9534,8 @@
       ]
     },
     {
-      "id": 479,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 479,
+      "typeIndex": 0,
       "center": {
         "x": -0.2595,
         "y": 0.4172,
@@ -10034,9 +9554,8 @@
       ]
     },
     {
-      "id": 480,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 480,
+      "typeIndex": 3,
       "center": {
         "x": -0.0522,
         "y": -0.4955,
@@ -10054,9 +9573,8 @@
       ]
     },
     {
-      "id": 481,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 481,
+      "typeIndex": 1,
       "center": {
         "x": -0.4488,
         "y": -0.1618,
@@ -10075,9 +9593,8 @@
       ]
     },
     {
-      "id": 482,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 482,
+      "typeIndex": 0,
       "center": {
         "x": -0.3214,
         "y": 0.3666,
@@ -10096,9 +9613,8 @@
       ]
     },
     {
-      "id": 483,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 483,
+      "typeIndex": 0,
       "center": {
         "x": -0.4173,
         "y": -0.2372,
@@ -10117,9 +9633,8 @@
       ]
     },
     {
-      "id": 484,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 484,
+      "typeIndex": 0,
       "center": {
         "x": -0.3745,
         "y": 0.3061,
@@ -10138,9 +9653,8 @@
       ]
     },
     {
-      "id": 485,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 485,
+      "typeIndex": 3,
       "center": {
         "x": -0.3745,
         "y": -0.3061,
@@ -10159,9 +9673,8 @@
       ]
     },
     {
-      "id": 486,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 486,
+      "typeIndex": 1,
       "center": {
         "x": -0.4173,
         "y": 0.2372,
@@ -10180,9 +9693,8 @@
       ]
     },
     {
-      "id": 487,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 487,
+      "typeIndex": 1,
       "center": {
         "x": -0.3214,
         "y": -0.3666,
@@ -10201,9 +9713,8 @@
       ]
     },
     {
-      "id": 488,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 488,
+      "typeIndex": 3,
       "center": {
         "x": -0.4488,
         "y": 0.1618,
@@ -10222,9 +9733,8 @@
       ]
     },
     {
-      "id": 489,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 489,
+      "typeIndex": 3,
       "center": {
         "x": -0.0522,
         "y": 0.4955,
@@ -10242,9 +9752,8 @@
       ]
     },
     {
-      "id": 490,
-      "materialIndex": 2,
-      "type": "unplaceable",
+      "faceId": 490,
+      "typeIndex": 2,
       "center": {
         "x": -0.2595,
         "y": -0.4172,
@@ -10263,9 +9772,8 @@
       ]
     },
     {
-      "id": 491,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 491,
+      "typeIndex": 1,
       "center": {
         "x": -0.4681,
         "y": 0.082,
@@ -10284,9 +9792,8 @@
       ]
     },
     {
-      "id": 492,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 492,
+      "typeIndex": 3,
       "center": {
         "x": -0.1165,
         "y": 0.483,
@@ -10305,9 +9812,8 @@
       ]
     },
     {
-      "id": 493,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 493,
+      "typeIndex": 3,
       "center": {
         "x": -0.1906,
         "y": -0.4563,
@@ -10326,9 +9832,8 @@
       ]
     },
     {
-      "id": 494,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 494,
+      "typeIndex": 3,
       "center": {
         "x": -0.4136,
         "y": 0.1618,
@@ -10347,9 +9852,8 @@
       ]
     },
     {
-      "id": 495,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 495,
+      "typeIndex": 3,
       "center": {
         "x": -0.0482,
         "y": 0.4955,
@@ -10367,9 +9871,8 @@
       ]
     },
     {
-      "id": 496,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 496,
+      "typeIndex": 0,
       "center": {
         "x": -0.2392,
         "y": -0.4172,
@@ -10388,9 +9891,8 @@
       ]
     },
     {
-      "id": 497,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 497,
+      "typeIndex": 1,
       "center": {
         "x": -0.4314,
         "y": 0.082,
@@ -10409,9 +9911,8 @@
       ]
     },
     {
-      "id": 498,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 498,
+      "typeIndex": 3,
       "center": {
         "x": -0.1074,
         "y": 0.483,
@@ -10430,9 +9931,8 @@
       ]
     },
     {
-      "id": 499,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 499,
+      "typeIndex": 3,
       "center": {
         "x": -0.1757,
         "y": -0.4563,
@@ -10451,9 +9951,8 @@
       ]
     },
     {
-      "id": 500,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 500,
+      "typeIndex": 0,
       "center": {
         "x": -0.4373,
         "y": 0.0,
@@ -10472,9 +9971,8 @@
       ]
     },
     {
-      "id": 501,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 501,
+      "typeIndex": 3,
       "center": {
         "x": -0.1757,
         "y": 0.4563,
@@ -10493,9 +9991,8 @@
       ]
     },
     {
-      "id": 502,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 502,
+      "typeIndex": 3,
       "center": {
         "x": -0.1074,
         "y": -0.483,
@@ -10514,9 +10011,8 @@
       ]
     },
     {
-      "id": 503,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 503,
+      "typeIndex": 3,
       "center": {
         "x": -0.4314,
         "y": -0.082,
@@ -10535,9 +10031,8 @@
       ]
     },
     {
-      "id": 504,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 504,
+      "typeIndex": 0,
       "center": {
         "x": -0.2392,
         "y": 0.4172,
@@ -10556,9 +10051,8 @@
       ]
     },
     {
-      "id": 505,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 505,
+      "typeIndex": 3,
       "center": {
         "x": -0.0482,
         "y": -0.4955,
@@ -10576,9 +10070,8 @@
       ]
     },
     {
-      "id": 506,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 506,
+      "typeIndex": 0,
       "center": {
         "x": -0.4136,
         "y": -0.1618,
@@ -10597,9 +10090,8 @@
       ]
     },
     {
-      "id": 507,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 507,
+      "typeIndex": 0,
       "center": {
         "x": -0.2962,
         "y": 0.3666,
@@ -10618,9 +10110,8 @@
       ]
     },
     {
-      "id": 508,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 508,
+      "typeIndex": 0,
       "center": {
         "x": -0.3846,
         "y": -0.2372,
@@ -10639,9 +10130,8 @@
       ]
     },
     {
-      "id": 509,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 509,
+      "typeIndex": 0,
       "center": {
         "x": -0.3451,
         "y": 0.3061,
@@ -10660,9 +10150,8 @@
       ]
     },
     {
-      "id": 510,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 510,
+      "typeIndex": 3,
       "center": {
         "x": -0.3451,
         "y": -0.3061,
@@ -10681,9 +10170,8 @@
       ]
     },
     {
-      "id": 511,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 511,
+      "typeIndex": 1,
       "center": {
         "x": -0.3846,
         "y": 0.2372,
@@ -10702,9 +10190,8 @@
       ]
     },
     {
-      "id": 512,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 512,
+      "typeIndex": 1,
       "center": {
         "x": -0.2962,
         "y": -0.3666,
@@ -10723,9 +10210,8 @@
       ]
     },
     {
-      "id": 513,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 513,
+      "typeIndex": 0,
       "center": {
         "x": -0.3025,
         "y": 0.3061,
@@ -10744,9 +10230,8 @@
       ]
     },
     {
-      "id": 514,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 514,
+      "typeIndex": 1,
       "center": {
         "x": -0.3025,
         "y": -0.3061,
@@ -10765,9 +10250,8 @@
       ]
     },
     {
-      "id": 515,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 515,
+      "typeIndex": 1,
       "center": {
         "x": -0.3371,
         "y": 0.2372,
@@ -10786,9 +10270,8 @@
       ]
     },
     {
-      "id": 516,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 516,
+      "typeIndex": 1,
       "center": {
         "x": -0.2596,
         "y": -0.3666,
@@ -10807,9 +10290,8 @@
       ]
     },
     {
-      "id": 517,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 517,
+      "typeIndex": 1,
       "center": {
         "x": -0.3626,
         "y": 0.1618,
@@ -10828,9 +10310,8 @@
       ]
     },
     {
-      "id": 518,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 518,
+      "typeIndex": 3,
       "center": {
         "x": -0.0422,
         "y": 0.4955,
@@ -10848,9 +10329,8 @@
       ]
     },
     {
-      "id": 519,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 519,
+      "typeIndex": 0,
       "center": {
         "x": -0.2097,
         "y": -0.4172,
@@ -10869,9 +10349,8 @@
       ]
     },
     {
-      "id": 520,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 520,
+      "typeIndex": 1,
       "center": {
         "x": -0.3781,
         "y": 0.082,
@@ -10890,9 +10369,8 @@
       ]
     },
     {
-      "id": 521,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 521,
+      "typeIndex": 3,
       "center": {
         "x": -0.0941,
         "y": 0.483,
@@ -10911,9 +10389,8 @@
       ]
     },
     {
-      "id": 522,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 522,
+      "typeIndex": 3,
       "center": {
         "x": -0.154,
         "y": -0.4563,
@@ -10932,9 +10409,8 @@
       ]
     },
     {
-      "id": 523,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 523,
+      "typeIndex": 0,
       "center": {
         "x": -0.3833,
         "y": 0.0,
@@ -10953,9 +10429,8 @@
       ]
     },
     {
-      "id": 524,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 524,
+      "typeIndex": 3,
       "center": {
         "x": -0.154,
         "y": 0.4563,
@@ -10974,9 +10449,8 @@
       ]
     },
     {
-      "id": 525,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 525,
+      "typeIndex": 3,
       "center": {
         "x": -0.0941,
         "y": -0.483,
@@ -10995,9 +10469,8 @@
       ]
     },
     {
-      "id": 526,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 526,
+      "typeIndex": 3,
       "center": {
         "x": -0.3781,
         "y": -0.082,
@@ -11016,9 +10489,8 @@
       ]
     },
     {
-      "id": 527,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 527,
+      "typeIndex": 0,
       "center": {
         "x": -0.2097,
         "y": 0.4172,
@@ -11037,9 +10509,8 @@
       ]
     },
     {
-      "id": 528,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 528,
+      "typeIndex": 3,
       "center": {
         "x": -0.0422,
         "y": -0.4955,
@@ -11057,9 +10528,8 @@
       ]
     },
     {
-      "id": 529,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 529,
+      "typeIndex": 0,
       "center": {
         "x": -0.3626,
         "y": -0.1618,
@@ -11078,9 +10548,8 @@
       ]
     },
     {
-      "id": 530,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 530,
+      "typeIndex": 0,
       "center": {
         "x": -0.2596,
         "y": 0.3666,
@@ -11099,9 +10568,8 @@
       ]
     },
     {
-      "id": 531,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 531,
+      "typeIndex": 1,
       "center": {
         "x": -0.3371,
         "y": -0.2372,
@@ -11120,9 +10588,8 @@
       ]
     },
     {
-      "id": 532,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 532,
+      "typeIndex": 0,
       "center": {
         "x": -0.1721,
         "y": 0.4172,
@@ -11141,9 +10608,8 @@
       ]
     },
     {
-      "id": 533,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 533,
+      "typeIndex": 3,
       "center": {
         "x": -0.0346,
         "y": -0.4955,
@@ -11161,9 +10627,8 @@
       ]
     },
     {
-      "id": 534,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 534,
+      "typeIndex": 0,
       "center": {
         "x": -0.2975,
         "y": -0.1618,
@@ -11182,9 +10647,8 @@
       ]
     },
     {
-      "id": 535,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 535,
+      "typeIndex": 0,
       "center": {
         "x": -0.2131,
         "y": 0.3666,
@@ -11203,9 +10667,8 @@
       ]
     },
     {
-      "id": 536,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 536,
+      "typeIndex": 1,
       "center": {
         "x": -0.2767,
         "y": -0.2372,
@@ -11224,9 +10687,8 @@
       ]
     },
     {
-      "id": 537,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 537,
+      "typeIndex": 0,
       "center": {
         "x": -0.2483,
         "y": 0.3061,
@@ -11245,9 +10707,8 @@
       ]
     },
     {
-      "id": 538,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 538,
+      "typeIndex": 3,
       "center": {
         "x": -0.2483,
         "y": -0.3061,
@@ -11266,9 +10727,8 @@
       ]
     },
     {
-      "id": 539,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 539,
+      "typeIndex": 0,
       "center": {
         "x": -0.2767,
         "y": 0.2372,
@@ -11287,9 +10747,8 @@
       ]
     },
     {
-      "id": 540,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 540,
+      "typeIndex": 1,
       "center": {
         "x": -0.2131,
         "y": -0.3666,
@@ -11308,9 +10767,8 @@
       ]
     },
     {
-      "id": 541,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 541,
+      "typeIndex": 3,
       "center": {
         "x": -0.2975,
         "y": 0.1618,
@@ -11329,9 +10787,8 @@
       ]
     },
     {
-      "id": 542,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 542,
+      "typeIndex": 3,
       "center": {
         "x": -0.0346,
         "y": 0.4955,
@@ -11349,9 +10806,8 @@
       ]
     },
     {
-      "id": 543,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 543,
+      "typeIndex": 0,
       "center": {
         "x": -0.1721,
         "y": -0.4172,
@@ -11370,9 +10826,8 @@
       ]
     },
     {
-      "id": 544,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 544,
+      "typeIndex": 0,
       "center": {
         "x": -0.3103,
         "y": 0.082,
@@ -11391,9 +10846,8 @@
       ]
     },
     {
-      "id": 545,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 545,
+      "typeIndex": 3,
       "center": {
         "x": -0.0772,
         "y": 0.483,
@@ -11412,9 +10866,8 @@
       ]
     },
     {
-      "id": 546,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 546,
+      "typeIndex": 3,
       "center": {
         "x": -0.1264,
         "y": -0.4563,
@@ -11433,9 +10886,8 @@
       ]
     },
     {
-      "id": 547,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 547,
+      "typeIndex": 0,
       "center": {
         "x": -0.3146,
         "y": 0.0,
@@ -11454,9 +10906,8 @@
       ]
     },
     {
-      "id": 548,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 548,
+      "typeIndex": 3,
       "center": {
         "x": -0.1264,
         "y": 0.4563,
@@ -11475,9 +10926,8 @@
       ]
     },
     {
-      "id": 549,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 549,
+      "typeIndex": 3,
       "center": {
         "x": -0.0772,
         "y": -0.483,
@@ -11496,9 +10946,8 @@
       ]
     },
     {
-      "id": 550,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 550,
+      "typeIndex": 3,
       "center": {
         "x": -0.3103,
         "y": -0.082,
@@ -11517,9 +10966,8 @@
       ]
     },
     {
-      "id": 551,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 551,
+      "typeIndex": 3,
       "center": {
         "x": -0.0574,
         "y": 0.483,
@@ -11538,9 +10986,8 @@
       ]
     },
     {
-      "id": 552,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 552,
+      "typeIndex": 3,
       "center": {
         "x": -0.0939,
         "y": -0.4563,
@@ -11559,9 +11006,8 @@
       ]
     },
     {
-      "id": 553,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 553,
+      "typeIndex": 1,
       "center": {
         "x": -0.2338,
         "y": 0.0,
@@ -11580,9 +11026,8 @@
       ]
     },
     {
-      "id": 554,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 554,
+      "typeIndex": 3,
       "center": {
         "x": -0.0939,
         "y": 0.4563,
@@ -11601,9 +11046,8 @@
       ]
     },
     {
-      "id": 555,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 555,
+      "typeIndex": 3,
       "center": {
         "x": -0.0574,
         "y": -0.483,
@@ -11622,9 +11066,8 @@
       ]
     },
     {
-      "id": 556,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 556,
+      "typeIndex": 1,
       "center": {
         "x": -0.2306,
         "y": -0.082,
@@ -11643,9 +11086,8 @@
       ]
     },
     {
-      "id": 557,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 557,
+      "typeIndex": 0,
       "center": {
         "x": -0.1279,
         "y": 0.4172,
@@ -11664,9 +11106,8 @@
       ]
     },
     {
-      "id": 558,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 558,
+      "typeIndex": 3,
       "center": {
         "x": -0.0257,
         "y": -0.4955,
@@ -11684,9 +11125,8 @@
       ]
     },
     {
-      "id": 559,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 559,
+      "typeIndex": 1,
       "center": {
         "x": -0.2211,
         "y": -0.1618,
@@ -11705,9 +11145,8 @@
       ]
     },
     {
-      "id": 560,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 560,
+      "typeIndex": 1,
       "center": {
         "x": -0.1583,
         "y": 0.3666,
@@ -11726,9 +11165,8 @@
       ]
     },
     {
-      "id": 561,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 561,
+      "typeIndex": 1,
       "center": {
         "x": -0.2056,
         "y": -0.2372,
@@ -11747,9 +11185,8 @@
       ]
     },
     {
-      "id": 562,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 562,
+      "typeIndex": 1,
       "center": {
         "x": -0.1845,
         "y": 0.3061,
@@ -11768,9 +11205,8 @@
       ]
     },
     {
-      "id": 563,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 563,
+      "typeIndex": 3,
       "center": {
         "x": -0.1845,
         "y": -0.3061,
@@ -11789,9 +11225,8 @@
       ]
     },
     {
-      "id": 564,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 564,
+      "typeIndex": 1,
       "center": {
         "x": -0.2056,
         "y": 0.2372,
@@ -11810,9 +11245,8 @@
       ]
     },
     {
-      "id": 565,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 565,
+      "typeIndex": 1,
       "center": {
         "x": -0.1583,
         "y": -0.3666,
@@ -11831,9 +11265,8 @@
       ]
     },
     {
-      "id": 566,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 566,
+      "typeIndex": 3,
       "center": {
         "x": -0.2211,
         "y": 0.1618,
@@ -11852,9 +11285,8 @@
       ]
     },
     {
-      "id": 567,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 567,
+      "typeIndex": 3,
       "center": {
         "x": -0.0257,
         "y": 0.4955,
@@ -11872,9 +11304,8 @@
       ]
     },
     {
-      "id": 568,
-      "materialIndex": 2,
-      "type": "unplaceable",
+      "faceId": 568,
+      "typeIndex": 2,
       "center": {
         "x": -0.1279,
         "y": -0.4172,
@@ -11893,9 +11324,8 @@
       ]
     },
     {
-      "id": 569,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 569,
+      "typeIndex": 0,
       "center": {
         "x": -0.2306,
         "y": 0.082,
@@ -11914,9 +11344,8 @@
       ]
     },
     {
-      "id": 570,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 570,
+      "typeIndex": 0,
       "center": {
         "x": -0.0975,
         "y": -0.3666,
@@ -11935,9 +11364,8 @@
       ]
     },
     {
-      "id": 571,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 571,
+      "typeIndex": 1,
       "center": {
         "x": -0.1362,
         "y": 0.1618,
@@ -11956,9 +11384,8 @@
       ]
     },
     {
-      "id": 572,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 572,
+      "typeIndex": 3,
       "center": {
         "x": -0.0158,
         "y": 0.4955,
@@ -11976,9 +11403,8 @@
       ]
     },
     {
-      "id": 573,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 573,
+      "typeIndex": 0,
       "center": {
         "x": -0.0787,
         "y": -0.4172,
@@ -11997,9 +11423,8 @@
       ]
     },
     {
-      "id": 574,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 574,
+      "typeIndex": 1,
       "center": {
         "x": -0.142,
         "y": 0.082,
@@ -12018,9 +11443,8 @@
       ]
     },
     {
-      "id": 575,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 575,
+      "typeIndex": 3,
       "center": {
         "x": -0.0353,
         "y": 0.483,
@@ -12039,9 +11463,8 @@
       ]
     },
     {
-      "id": 576,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 576,
+      "typeIndex": 3,
       "center": {
         "x": -0.0578,
         "y": -0.4563,
@@ -12060,9 +11483,8 @@
       ]
     },
     {
-      "id": 577,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 577,
+      "typeIndex": 1,
       "center": {
         "x": -0.1439,
         "y": 0.0,
@@ -12081,9 +11503,8 @@
       ]
     },
     {
-      "id": 578,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 578,
+      "typeIndex": 3,
       "center": {
         "x": -0.0578,
         "y": 0.4563,
@@ -12102,9 +11523,8 @@
       ]
     },
     {
-      "id": 579,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 579,
+      "typeIndex": 3,
       "center": {
         "x": -0.0353,
         "y": -0.483,
@@ -12123,9 +11543,8 @@
       ]
     },
     {
-      "id": 580,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 580,
+      "typeIndex": 3,
       "center": {
         "x": -0.142,
         "y": -0.082,
@@ -12144,9 +11563,8 @@
       ]
     },
     {
-      "id": 581,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 581,
+      "typeIndex": 0,
       "center": {
         "x": -0.0787,
         "y": 0.4172,
@@ -12165,9 +11583,8 @@
       ]
     },
     {
-      "id": 582,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 582,
+      "typeIndex": 3,
       "center": {
         "x": -0.0158,
         "y": -0.4955,
@@ -12185,9 +11602,8 @@
       ]
     },
     {
-      "id": 583,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 583,
+      "typeIndex": 0,
       "center": {
         "x": -0.1362,
         "y": -0.1618,
@@ -12206,9 +11622,8 @@
       ]
     },
     {
-      "id": 584,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 584,
+      "typeIndex": 1,
       "center": {
         "x": -0.0975,
         "y": 0.3666,
@@ -12227,9 +11642,8 @@
       ]
     },
     {
-      "id": 585,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 585,
+      "typeIndex": 0,
       "center": {
         "x": -0.1266,
         "y": -0.2372,
@@ -12248,9 +11662,8 @@
       ]
     },
     {
-      "id": 586,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 586,
+      "typeIndex": 0,
       "center": {
         "x": -0.1136,
         "y": 0.3061,
@@ -12269,9 +11682,8 @@
       ]
     },
     {
-      "id": 587,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 587,
+      "typeIndex": 3,
       "center": {
         "x": -0.1136,
         "y": -0.3061,
@@ -12290,9 +11702,8 @@
       ]
     },
     {
-      "id": 588,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 588,
+      "typeIndex": 1,
       "center": {
         "x": -0.1266,
         "y": 0.2372,
@@ -12311,9 +11722,8 @@
       ]
     },
     {
-      "id": 589,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 589,
+      "typeIndex": 1,
       "center": {
         "x": -0.0427,
         "y": -0.2372,
@@ -12332,9 +11742,8 @@
       ]
     },
     {
-      "id": 590,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 590,
+      "typeIndex": 0,
       "center": {
         "x": -0.0384,
         "y": 0.3061,
@@ -12353,9 +11762,8 @@
       ]
     },
     {
-      "id": 591,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 591,
+      "typeIndex": 1,
       "center": {
         "x": -0.0384,
         "y": -0.3061,
@@ -12374,9 +11782,8 @@
       ]
     },
     {
-      "id": 592,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 592,
+      "typeIndex": 0,
       "center": {
         "x": -0.0427,
         "y": 0.2372,
@@ -12395,9 +11802,8 @@
       ]
     },
     {
-      "id": 593,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 593,
+      "typeIndex": 1,
       "center": {
         "x": -0.0329,
         "y": -0.3666,
@@ -12416,9 +11822,8 @@
       ]
     },
     {
-      "id": 594,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 594,
+      "typeIndex": 3,
       "center": {
         "x": -0.046,
         "y": 0.1618,
@@ -12437,9 +11842,8 @@
       ]
     },
     {
-      "id": 595,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 595,
+      "typeIndex": 3,
       "center": {
         "x": -0.0054,
         "y": 0.4955,
@@ -12457,9 +11861,8 @@
       ]
     },
     {
-      "id": 596,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 596,
+      "typeIndex": 0,
       "center": {
         "x": -0.0266,
         "y": -0.4172,
@@ -12478,9 +11881,8 @@
       ]
     },
     {
-      "id": 597,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 597,
+      "typeIndex": 0,
       "center": {
         "x": -0.0479,
         "y": 0.082,
@@ -12499,9 +11901,8 @@
       ]
     },
     {
-      "id": 598,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 598,
+      "typeIndex": 3,
       "center": {
         "x": -0.0119,
         "y": 0.483,
@@ -12520,9 +11921,8 @@
       ]
     },
     {
-      "id": 599,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 599,
+      "typeIndex": 3,
       "center": {
         "x": -0.0195,
         "y": -0.4563,
@@ -12541,9 +11941,8 @@
       ]
     },
     {
-      "id": 600,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 600,
+      "typeIndex": 0,
       "center": {
         "x": -0.0486,
         "y": 0.0,
@@ -12562,9 +11961,8 @@
       ]
     },
     {
-      "id": 601,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 601,
+      "typeIndex": 3,
       "center": {
         "x": -0.0195,
         "y": 0.4563,
@@ -12583,9 +11981,8 @@
       ]
     },
     {
-      "id": 602,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 602,
+      "typeIndex": 3,
       "center": {
         "x": -0.0119,
         "y": -0.483,
@@ -12604,9 +12001,8 @@
       ]
     },
     {
-      "id": 603,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 603,
+      "typeIndex": 3,
       "center": {
         "x": -0.0479,
         "y": -0.082,
@@ -12625,9 +12021,8 @@
       ]
     },
     {
-      "id": 604,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 604,
+      "typeIndex": 0,
       "center": {
         "x": -0.0266,
         "y": 0.4172,
@@ -12646,9 +12041,8 @@
       ]
     },
     {
-      "id": 605,
-      "materialIndex": 3,
-      "type": "unknown",
+      "faceId": 605,
+      "typeIndex": 3,
       "center": {
         "x": -0.0054,
         "y": -0.4955,
@@ -12666,9 +12060,8 @@
       ]
     },
     {
-      "id": 606,
-      "materialIndex": 0,
-      "type": "placeable",
+      "faceId": 606,
+      "typeIndex": 0,
       "center": {
         "x": -0.046,
         "y": -0.1618,
@@ -12687,9 +12080,8 @@
       ]
     },
     {
-      "id": 607,
-      "materialIndex": 1,
-      "type": "walkable",
+      "faceId": 607,
+      "typeIndex": 1,
       "center": {
         "x": -0.0329,
         "y": 0.3666,
