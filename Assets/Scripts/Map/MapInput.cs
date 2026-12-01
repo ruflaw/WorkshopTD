@@ -15,6 +15,8 @@ public class MapInput : MonoBehaviour
     [SerializeField] private InputActionReference zoomAction; // Bound to Scroll Wheel (Vector2)
     [SerializeField] private float minZoom = 10.5f; // Furthest distance
     [SerializeField] private float maxZoom = 1.5f;  // Closest distance
+    [SerializeField] private float minFov = 40f; // FOV when fully zoomed in (at maxZoom)
+[SerializeField] private float maxFov = 60f; // FOV when fully zoomed out (at minZoom)
     [SerializeField] private float zoomSensitivity = 0.02f;
 
     [Header("Placement")]
@@ -94,7 +96,8 @@ public class MapInput : MonoBehaviour
 
         // Smooth rotation
         targetYaw += rotationDelta.x;
-        targetPitch -= rotationDelta.y;
+        targetPitch = Mathf.Clamp(
+            targetPitch - rotationDelta.y, -90f, 90f);
 
         float t = 1f - Mathf.Exp(-Time.deltaTime / Mathf.Max(0.0001f, smoothTime));
         currentYaw = Mathf.Lerp(currentYaw, targetYaw, t);
@@ -121,6 +124,9 @@ public class MapInput : MonoBehaviour
 
         localPos.z = -smoothDistance;
         camera.transform.localPosition = localPos;
+
+        float zoomPercent = Mathf.InverseLerp(maxZoom, minZoom, smoothDistance);
+        camera.fieldOfView = Mathf.Lerp(minFov, maxFov, zoomPercent);
     }
 
     private void HandlePlacement()
@@ -129,13 +135,20 @@ public class MapInput : MonoBehaviour
         {
             Vector3 hitPos = hit.point;
             FaceData closestFace = mapDataLoader.GetClosestFace(hitPos);
+
+            if (closestFace.materialIndex != 1)
+            {
+                PlaceObjectVeryFar(debugCubeToSnap);
+                return;
+            }
+
             PlaceObjectOnFace(debugCubeToSnap, closestFace);
             
             print("MaterialIndex=" + closestFace.materialIndex);
         }
         else
         {
-            debugCubeToSnap.transform.position = new Vector3(100000, 100000, 100000);
+            PlaceObjectVeryFar(debugCubeToSnap);    
         }
     }
 
@@ -152,5 +165,10 @@ public class MapInput : MonoBehaviour
         {
             gameObject.transform.rotation = Quaternion.LookRotation(tangentNorth, faceNormal);
         }
+    }
+
+    public void PlaceObjectVeryFar(GameObject gameObject)
+    {
+        gameObject.transform.position = new Vector3(100000, 100000, 100000);
     }
 }

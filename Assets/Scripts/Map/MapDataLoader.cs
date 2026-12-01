@@ -27,7 +27,7 @@ public class FaceData
     public List<int> neighbors;
 }
 
-public enum TileType
+public enum TileType : int
 {
     Placeable = 0,
     Walkable = 1,
@@ -126,7 +126,7 @@ public class MapDataLoader : MonoBehaviour
             //     normal * 0.2f
             // );
 
-            // Gizmos.DrawSphere(worldCenter, 0.04f);
+            Gizmos.DrawSphere(worldCenter, 0.04f);
             
             #if UNITY_EDITOR
             Handles.color = Gizmos.color;
