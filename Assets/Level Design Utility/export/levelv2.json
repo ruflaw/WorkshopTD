@@ -11288,8 +11288,8 @@
     },
     {
       "id": 540,
-      "materialIndex": 0,
-      "type": "placeable",
+      "materialIndex": 1,
+      "type": "walkable",
       "center": {
         "x": -0.2131,
         "y": -0.3666,
@@ -11811,8 +11811,8 @@
     },
     {
       "id": 565,
-      "materialIndex": 0,
-      "type": "placeable",
+      "materialIndex": 1,
+      "type": "walkable",
       "center": {
         "x": -0.1583,
         "y": -0.3666,
