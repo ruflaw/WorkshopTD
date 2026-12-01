@@ -17,7 +17,7 @@ fbx_path = os.path.join(export_dir, f"{obj.name}.fbx")
 
 bpy.ops.export_scene.fbx(
     filepath=fbx_path,
-    use_selection=False,
+    use_selection=True,
     apply_scale_options='FBX_SCALE_ALL',
     axis_forward='Z',
     axis_up='Y',
