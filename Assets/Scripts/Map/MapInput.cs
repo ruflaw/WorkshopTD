@@ -163,7 +163,7 @@ public class MapInput : MonoBehaviour
 
             PlaceObjectOnFace(objectToPlace, closestFace);
             
-            print("typeIndex=" + closestFace.typeIndex);
+            // print("typeIndex=" + closestFace.typeIndex);
 
             if (placeAction.action.WasPressedThisFrame())
             {

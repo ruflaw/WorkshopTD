@@ -2,17 +2,17 @@ using UnityEngine;
 
 public class WaveSpawner : MonoBehaviour
 {
-    [SerializeField] private MapDataLoader mapDataLoader;
+    [SerializeField] private MapDataLoader dataLoader;
 
     public Wave[] waves;
 
     public void OnDrawGizmos()
     {
-        if (!mapDataLoader.didAwake) return;
+        if (!dataLoader.didAwake) return;
         
         Gizmos.color = Color.magenta;
-        FaceData closestFace = mapDataLoader.GetClosestFace(transform.position);
-        
-        Gizmos.DrawWireSphere(closestFace.center, 0.04f);
+        Gizmos.DrawWireSphere(GetClosestFace().center, 0.04f);
     }
+
+    public FaceData GetClosestFace() => dataLoader.GetClosestFace(transform.position);
 }

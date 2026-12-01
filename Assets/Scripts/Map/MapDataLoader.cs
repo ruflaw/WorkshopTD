@@ -47,8 +47,6 @@ public enum FaceType : int
 [ExecuteAlways]
 public class MapDataLoader : MonoBehaviour
 {
-    static MapDataLoader current = null;
-
     [Header("Assign Exported JSON")]
     [SerializeField] private TextAsset mapJsonFile;
 
@@ -65,7 +63,6 @@ public class MapDataLoader : MonoBehaviour
 
     private void Awake()
     {
-        current = this;
         TryLoadMap();
     }
 
