@@ -31,24 +31,13 @@ public class MapWaveManager : MonoBehaviour
             }
 
             Wave wave = spawner.waves[currentWave];
-
             var spawnerFace = spawner.GetClosestFace();
 
             foreach (var enemyPrefab in wave.enemiesPrefabs)
             {
                 var enemy = Instantiate(enemyPrefab);
-                if (enemy.TryGetComponent<Enemy>(out var enemyComp))
-                {
-                    enemyComp.dataLoader = dataLoader;
-                    
-                    // ugly ahh TryGet<> wall incoming.
-                    if (enemy.TryGetComponent<EnemyGround>(out var ground))
-                        ground.Init(spawnerFace);
-                    else
-                    {
-                        
-                    }
-                }                
+                foreach (var component in enemy.GetComponents<IEnemy>())
+                    component.Init(dataLoader, spawnerFace);         
             }
         }
     }

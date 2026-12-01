@@ -157,7 +157,7 @@ public class MapInput : MonoBehaviour
                     break;
                 case FaceType.NotAvailable:
                     break;
-                case FaceType.BaseEntry:
+                case FaceType.BaseAccess:
                     break;
             }
 

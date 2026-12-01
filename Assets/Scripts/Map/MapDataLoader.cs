@@ -40,7 +40,7 @@ public enum FaceType : int
     Walkable = 1,
     EnemySpawnPoint = 2,
     NotAvailable = 3,
-    BaseEntry = 4,
+    BaseAccess = 4,
 }
 #endregion
 
@@ -57,6 +57,10 @@ public class MapDataLoader : MonoBehaviour
     // Fast O(1) lookup by face ID for pathfinding and gameplay
     public Dictionary<int, FaceData> FacesById { get; private set; } = new Dictionary<int, FaceData>();
     public MapData CurrentMap { get; private set; }
+
+    // Base Access Faces stored in a list for enemies to use.
+    private List<FaceData> baseAccessFaces = new List<FaceData>();
+    public List<FaceData> BaseAccessFaces => baseAccessFaces;
 
     private GameObject _debugContainer;
     private const string DEBUG_CONTAINER_NAME = "_EditorDebugFaces_DontSave";
@@ -145,6 +149,10 @@ public class MapDataLoader : MonoBehaviour
 
         foreach (FaceData face in CurrentMap.faces)
         {
+            // Add face to base accesses
+            if (face.typeIndex == (int)FaceType.BaseAccess)
+                baseAccessFaces.Add(face);
+            
             FacesById[face.faceId] = face;
         }
 

@@ -32,7 +32,7 @@ public class MapFaceNode : MonoBehaviour
                 baseColor = Color.black;
                 break;
 
-            case FaceType.BaseEntry:
+            case FaceType.BaseAccess:
                 baseColor = Color.red;
                 break;
 

@@ -622,14 +622,14 @@ MonoBehaviour:
   waves:
   - enemiesPrefabs:
     - {fileID: 1859528017594372940, guid: 060cd94f387b4ef4996702dd0e086f90, type: 3}
-    - {fileID: 1859528017594372940, guid: 060cd94f387b4ef4996702dd0e086f90, type: 3}
+    - {fileID: 1859528017594372940, guid: b3d75d27ea32c1e47bca80863fa133d3, type: 3}
 --- !u!114 &1777577732 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7915570590576958144, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
   m_PrefabInstance: {fileID: 1271626901}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 26de9406feeb75340af1d1c988c79d43, type: 3}
   m_Name: 

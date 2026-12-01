@@ -1,22 +1,22 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class EnemyGround : MonoBehaviour
+public class EnemyGround : MonoBehaviour, IEnemy
 {
     [HideInInspector] public FaceData targetFace = null;
     [SerializeField] private float moveSpeed = 0.5f;
-    [SerializeField] private float rotationSpeed = 360f;
     
     private MapDataLoader dataLoader;
+    private int lastVisitedFace = -1;
     private HashSet<int> visitedFaces = new HashSet<int>();
 
-    public void Init(FaceData face)
+    public void Init(MapDataLoader dataLoader, FaceData spawningFace)
     {
-        targetFace = face;
-        dataLoader = GetComponent<Enemy>().dataLoader;
+        this.dataLoader = dataLoader;
+        targetFace = spawningFace;
         UpdateNextNeighborFace();
 
-        transform.position = face.center;
+        transform.position = targetFace.center;
 
         Vector3 poleAxis = Vector3.up;
         Vector3 tangentNorth = Vector3.ProjectOnPlane(poleAxis, targetFace.normal).normalized;
@@ -26,40 +26,45 @@ public class EnemyGround : MonoBehaviour
 
     void Update()
     {
-        Vector3 targetPosition = targetFace.center;
-
         transform.position = Vector3.MoveTowards(
             transform.position,
-            targetPosition,
+            targetFace.center,
             moveSpeed * Time.deltaTime
         );
 
-        Vector3 poleAxis = Vector3.up;
-        Vector3 tangentNorth = Vector3.ProjectOnPlane(poleAxis, targetFace.normal).normalized;
-        
-        if (tangentNorth != Vector3.zero)
+        if (dataLoader.FacesById.TryGetValue(
+            lastVisitedFace, out FaceData previousFace))
         {
-            Quaternion targetRotation = Quaternion.LookRotation(tangentNorth, targetFace.normal);
-            transform.rotation = Quaternion.RotateTowards(
-                transform.rotation, 
-                targetRotation, 
-                rotationSpeed * Time.deltaTime
-            );
+            Vector3 poleAxis = Vector3.up;
+            Vector3 tangentNorth = Vector3.ProjectOnPlane(poleAxis, targetFace.normal).normalized;
+            Vector3 previousTangentNorth = Vector3.ProjectOnPlane(poleAxis, previousFace.normal).normalized;
+
+            if (tangentNorth != Vector3.zero)
+            {
+                var percentPosition = MathUtility.GetPercentageBetween(
+                    previousFace.center,
+                    targetFace.center,
+                    transform.position
+                );
+
+                Quaternion startRotation = Quaternion.LookRotation(previousTangentNorth, previousFace.normal);
+                Quaternion targetRotation = Quaternion.LookRotation(tangentNorth, targetFace.normal);
+                transform.rotation = Quaternion.Slerp(startRotation, targetRotation, percentPosition);
+            }   
         }
 
-        if (Vector3.Distance(transform.position, targetPosition) <= 0.01f)
-        {
+        if (Vector3.Distance(transform.position, targetFace.center) <= 0.01f)
             UpdateNextNeighborFace();
-        }
     }
 
     private void UpdateNextNeighborFace()
     {
         if (targetFace == null || targetFace.neighbors == null) return;
-        if (targetFace.typeIndex == (int)FaceType.BaseEntry) return;
+        if (targetFace.typeIndex == (int)FaceType.BaseAccess) return;
 
         // Ensure the starting face is marked as visited
         visitedFaces.Add(targetFace.faceId);
+        lastVisitedFace = targetFace.faceId;
 
         Vector3 currentPos = transform.TransformPoint(targetFace.center);
         Vector3 normal = transform.TransformDirection(targetFace.normal).normalized;
@@ -80,7 +85,7 @@ public class EnemyGround : MonoBehaviour
 
             if (dataLoader.FacesById.TryGetValue(neighborId, out var nextFace))
             {
-                if (nextFace.typeIndex == (int)FaceType.BaseEntry)
+                if (nextFace.typeIndex == (int)FaceType.BaseAccess)
                 {
                     targetFace = nextFace;
                     break;
