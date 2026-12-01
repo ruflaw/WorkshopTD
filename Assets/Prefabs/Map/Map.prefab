@@ -311,6 +311,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapDataLoader
   mapJsonFile: {fileID: 4900000, guid: 4e57e14b24183ed45b86b203f25080ff, type: 3}
+  showDebugNodes: 1
 --- !u!114 &1297751055144866763
 MonoBehaviour:
   m_ObjectHideFlags: 0

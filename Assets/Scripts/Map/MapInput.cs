@@ -138,7 +138,7 @@ public class MapInput : MonoBehaviour
             Vector3 hitPos = hit.point;
             FaceData closestFace = mapDataLoader.GetClosestFace(hitPos);
 
-            if (closestFace.materialIndex != 1)
+            if (closestFace.materialIndex != 0)
             {
                 PlaceInsideSphere(objectToPlace);
                 return;

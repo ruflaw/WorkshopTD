@@ -1,13 +1,12 @@
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
-
 #if UNITY_EDITOR
 using UnityEditor;
+using UnityEditor.SceneManagement;
 #endif
 
 #region JSON Data Models
-
 [System.Serializable]
 public class MapData
 {
@@ -33,7 +32,6 @@ public enum TileType : int
     Walkable = 1,
     Unplaceable = 2
 }
-
 #endregion
 
 [ExecuteAlways]
@@ -41,24 +39,84 @@ public class MapDataLoader : MonoBehaviour
 {
     [Header("Assign Exported JSON")]
     [SerializeField] private TextAsset mapJsonFile;
-    
+
+    [Header("Editor Debug")]
+    [SerializeField] private bool showDebugNodes = true;
+    [SerializeField] private bool allowInPrefabIsolationMode = false;
+
     // Fast O(1) lookup by face ID for pathfinding and gameplay
     public Dictionary<int, FaceData> FacesById { get; private set; } = new Dictionary<int, FaceData>();
     public MapData CurrentMap { get; private set; }
+
+    private GameObject _debugContainer;
+    private const string DEBUG_CONTAINER_NAME = "_EditorDebugFaces_DontSave";
 
     private void Awake()
     {
         TryLoadMap();
     }
 
-    private void OnValidate()
+#if UNITY_EDITOR
+    private void OnEnable()
     {
-        // Runs in the Editor whenever you assign or change mapJsonFile in the Inspector
         if (!Application.isPlaying)
         {
-            TryLoadMap();
+            EditorApplication.delayCall += RefreshEditorNodes;
+        }
+        else
+        {
+            ClearDebugNodes();
         }
     }
+
+    private void OnDisable()
+    {
+        ClearDebugNodes();
+    }
+
+    private void OnValidate()
+    {
+        if (!Application.isPlaying)
+        {
+            EditorApplication.delayCall += RefreshEditorNodes;
+        }
+    }
+
+    private bool IsValidTargetForDebugNodes()
+    {
+        // 1. Block the Prefab asset sitting in the Project folder
+        if (PrefabUtility.IsPartOfPrefabAsset(this))
+            return false;
+
+        // 2. Block hidden background preview scenes
+        if (!gameObject.scene.IsValid() || !gameObject.scene.isLoaded)
+            return false;
+
+        // 3. Optionally block Prefab Isolation Mode (double-clicking the prefab)
+        if (!allowInPrefabIsolationMode && PrefabStageUtility.GetPrefabStage(gameObject) != null)
+            return false;
+
+        return true;
+    }
+
+    private void RefreshEditorNodes()
+    {
+        if (this == null || Application.isPlaying) return;
+
+        if (!IsValidTargetForDebugNodes())
+        {
+            ClearDebugNodes();
+            return;
+        }
+
+        TryLoadMap();
+
+        if (showDebugNodes)
+            GenerateDebugNodes();
+        else
+            ClearDebugNodes();
+    }
+#endif
 
     private void TryLoadMap()
     {
@@ -68,7 +126,6 @@ public class MapDataLoader : MonoBehaviour
         }
         else if (Application.isPlaying)
         {
-            // Only log an error in Play Mode so you don't get spammed while setting up the prefab
             Debug.LogError("Map JSON file is not assigned on " + gameObject.name, this);
         }
     }
@@ -76,7 +133,7 @@ public class MapDataLoader : MonoBehaviour
     public void LoadMap(string jsonText)
     {
         CurrentMap = JsonUtility.FromJson<MapData>(jsonText);
-        
+
         if (FacesById == null) FacesById = new Dictionary<int, FaceData>();
         FacesById.Clear();
 
@@ -91,7 +148,7 @@ public class MapDataLoader : MonoBehaviour
             FacesById[face.id] = face;
         }
 
-        Debug.Log($"Loaded map '{CurrentMap.meshName}' with {CurrentMap.faceCount} faces.");
+        Debug.Log($"Loaded map {CurrentMap.meshName} with {CurrentMap.faceCount} faces.");
     }
 
     /// <summary>
@@ -105,44 +162,70 @@ public class MapDataLoader : MonoBehaviour
         foreach (FaceData face in CurrentMap.faces)
         {
             float sqrDist = (face.center - position).sqrMagnitude;
-
             if (sqrDist < minSqrDist)
             {
                 minSqrDist = sqrDist;
                 closest = face;
             }
         }
-
         return closest;
     }
 
-    private void OnDrawGizmosSelected()
+    private void OnDrawGizmos()
     {
+        Gizmos.color = Color.black;
+        Gizmos.DrawSphere(transform.position, .5f);
+    }
+
+#if UNITY_EDITOR
+    [ContextMenu("Rebuild Debug Nodes")]
+    public void GenerateDebugNodes()
+    {
+        ClearDebugNodes();
+
+        if (!IsValidTargetForDebugNodes()) return;
         if (CurrentMap == null || CurrentMap.faces == null) return;
+
+        _debugContainer = new GameObject(DEBUG_CONTAINER_NAME);
+        _debugContainer.transform.SetParent(transform, false);
+        _debugContainer.hideFlags = HideFlags.DontSave;
 
         foreach (FaceData face in CurrentMap.faces)
         {
-            Gizmos.color = (TileType)face.materialIndex switch
+            GameObject faceObj = new GameObject($"Face_{face.id}");
+            faceObj.transform.SetParent(_debugContainer.transform, false);
+            faceObj.hideFlags = HideFlags.DontSave;
+
+            // Assumes face.center is local to the object; change to .position if world space
+            faceObj.transform.localPosition = face.center;
+            if (face.normal != Vector3.zero)
             {
-                TileType.Placeable => Color.white,
-                TileType.Walkable => Color.green,
-                TileType.Unplaceable => Color.yellow,
-                _ => Color.gray
-            };
+                faceObj.transform.localRotation = Quaternion.LookRotation(face.normal);
+            }
 
-            Vector3 worldCenter = face.center;
-            // Vector3 normal = GetFaceWorldNormal(face);
-            // Gizmos.DrawRay(
-            //     worldCenter,
-            //     normal * 0.2f
-            // );
-
-            Gizmos.DrawSphere(worldCenter, 0.04f);
-            
-            #if UNITY_EDITOR
-            Handles.color = Gizmos.color;
-            Handles.Label(worldCenter, face.id.ToString());
-            #endif
+            MapFaceNode node = faceObj.AddComponent<MapFaceNode>();
+            node.data = face;
         }
     }
+
+    [ContextMenu("Clear Debug Nodes")]
+    public void ClearDebugNodes()
+    {
+        if (_debugContainer != null)
+        {
+            DestroyImmediate(_debugContainer);
+            _debugContainer = null;
+        }
+
+        // Cleanup any leftover containers after a script recompile
+        for (int i = transform.childCount - 1; i >= 0; i--)
+        {
+            Transform child = transform.GetChild(i);
+            if (child.name == DEBUG_CONTAINER_NAME)
+            {
+                DestroyImmediate(child.gameObject);
+            }
+        }
+    }
+#endif
 }
