@@ -1,10 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-#if UNITY_EDITOR
-using UnityEditor;
-#endif
-
 public class MapInput : MonoBehaviour
 {
     [SerializeField] private GameObject cameraArm;
@@ -83,24 +79,23 @@ public class MapInput : MonoBehaviour
 
         Vector2 rotationDelta = Vector2.zero;
 
-        // 1. Mouse Drag Orbit
+        // Mouse Drag Orbit
         if (mousePressOrbitAction.action.IsPressed() && Mouse.current != null)
         {
             rotationDelta += Mouse.current.delta.ReadValue() * mouseSensitivity;
         }
 
-        // 2. Controller Stick Orbit
+        // Controller Stick Orbit
         Vector2 stickInput = orbitAction.action.ReadValue<Vector2>();
         if (stickInput.sqrMagnitude > 0.001f)
         {
             rotationDelta += stickInput * (controllerSensitivity * Time.deltaTime);
         }
 
-        // 3. Accumulate unrestricted yaw & pitch floats
+        // Smooth rotation
         targetYaw += rotationDelta.x;
         targetPitch -= rotationDelta.y;
 
-        // 4. Smoothly interpolate the angles themselves, then lock Z-roll to 0
         float t = 1f - Mathf.Exp(-Time.deltaTime / Mathf.Max(0.0001f, smoothTime));
         currentYaw = Mathf.Lerp(currentYaw, targetYaw, t);
         currentPitch = Mathf.Lerp(currentPitch, targetPitch, t);
@@ -134,19 +129,28 @@ public class MapInput : MonoBehaviour
         {
             Vector3 hitPos = hit.point;
             FaceData closestFace = mapDataLoader.GetClosestFace(hitPos);
-            Vector3 faceCenter = mapDataLoader.GetFaceWorldCenter(closestFace);
-            Vector3 faceNormal = mapDataLoader.GetFaceWorldNormal(closestFace);
-            
-            debugCubeToSnap.transform.position = faceCenter;
-
-            Vector3 poleAxis = Vector3.up; 
-            Vector3 tangentNorth = Vector3.ProjectOnPlane(poleAxis, faceNormal).normalized;            
-            if (tangentNorth != Vector3.zero)
-            {
-                debugCubeToSnap.transform.rotation = Quaternion.LookRotation(tangentNorth, faceNormal);
-            }
+            PlaceObjectOnFace(debugCubeToSnap, closestFace);
             
             print("MaterialIndex=" + closestFace.materialIndex);
+        }
+        else
+        {
+            debugCubeToSnap.transform.position = new Vector3(100000, 100000, 100000);
+        }
+    }
+
+    public void PlaceObjectOnFace(GameObject gameObject, FaceData face)
+    {
+        Vector3 faceCenter = mapDataLoader.GetFaceWorldCenter(face);
+        Vector3 faceNormal = mapDataLoader.GetFaceWorldNormal(face);
+        
+        gameObject.transform.position = faceCenter;
+
+        Vector3 poleAxis = Vector3.up; 
+        Vector3 tangentNorth = Vector3.ProjectOnPlane(poleAxis, faceNormal).normalized;            
+        if (tangentNorth != Vector3.zero)
+        {
+            gameObject.transform.rotation = Quaternion.LookRotation(tangentNorth, faceNormal);
         }
     }
 }

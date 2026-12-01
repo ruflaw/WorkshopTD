@@ -2,6 +2,10 @@ using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.InputSystem;
 
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
+
 #region JSON Data Models
 
 [System.Serializable]
@@ -36,9 +40,7 @@ public class MapDataLoader : MonoBehaviour
 {
     [Header("Assign Exported JSON")]
     [SerializeField] private TextAsset mapJsonFile;
-    [SerializeField] private Transform meshTransform;
-    [SerializeField] private Camera camera;
-
+    
     // Fast O(1) lookup by face ID for pathfinding and gameplay
     public Dictionary<int, FaceData> FacesById { get; private set; } = new Dictionary<int, FaceData>();
     public MapData CurrentMap { get; private set; }
@@ -77,15 +79,9 @@ public class MapDataLoader : MonoBehaviour
     /// <summary>
     /// Helper to convert local JSON center coordinates to Unity World Space.
     /// </summary>
-    public Vector3 GetFaceWorldCenter(FaceData face)
-    {
-        return face.center;
-    }
+    public Vector3 GetFaceWorldCenter(FaceData face) => face.center;
 
-    public Vector3 GetFaceWorldNormal(FaceData face)
-    {
-        return face.normal;
-    }
+    public Vector3 GetFaceWorldNormal(FaceData face) => face.normal;
 
     /// <summary>
     /// Helper to find the closest face to a raycast hit point on the mesh.
@@ -109,7 +105,6 @@ public class MapDataLoader : MonoBehaviour
         return closest;
     }
 
-    // Optional: Visualize tile types and neighbor connections in the Scene view
     private void OnDrawGizmosSelected()
     {
         if (CurrentMap == null || CurrentMap.faces == null) return;
@@ -125,26 +120,18 @@ public class MapDataLoader : MonoBehaviour
             };
 
             Vector3 worldCenter = GetFaceWorldCenter(face);
-            Vector3 normal = GetFaceWorldNormal(face);
-            Gizmos.DrawRay(
-                worldCenter,
-                normal * 0.2f
-            );
+            // Vector3 normal = GetFaceWorldNormal(face);
+            // Gizmos.DrawRay(
+            //     worldCenter,
+            //     normal * 0.2f
+            // );
 
-            Gizmos.DrawSphere(worldCenter, 0.04f);
-
-            // // Draw lines to neighbor faces
-            // if (FacesById != null && face.neighbors != null)
-            // {
-            //     Gizmos.color = new Color(1f, 1f, 1f, 0.25f);
-            //     foreach (int neighborId in face.neighbors)
-            //     {
-            //         if (FacesById.TryGetValue(neighborId, out FaceData neighbor))
-            //         {
-            //             Gizmos.DrawLine(worldCenter, GetFaceWorldCenter(neighbor));
-            //         }
-            //     }
-            // }
+            // Gizmos.DrawSphere(worldCenter, 0.04f);
+            
+            #if UNITY_EDITOR
+            Handles.color = Gizmos.color;
+            Handles.Label(worldCenter, face.id.ToString());
+            #endif
         }
     }
 }
