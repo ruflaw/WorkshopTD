@@ -73,10 +73,10 @@ public class EnemyGround : MonoBehaviour, IEnemy
         Vector3 localUp = Vector3.ProjectOnPlane(referenceUp, normal).normalized;
         if (localUp.sqrMagnitude < 0.001f)
         {
-            localUp = Vector3.ProjectOnPlane(Camera.main.transform.forward, normal).normalized;
+            localUp = Vector3.ProjectOnPlane(Camera.main != null ? Camera.main.transform.forward : Vector3.forward, normal).normalized;
         }
 
-        var candidates = new List<(FaceData face, int priority, float angleDiff)>();
+        var candidates = new List<(FaceData face, float centerY, int priority, float angleDiff)>();
 
         foreach (int neighborId in targetFace.neighbors)
         {
@@ -88,7 +88,8 @@ public class EnemyGround : MonoBehaviour, IEnemy
                 if (nextFace.typeIndex == (int)FaceType.BaseAccess)
                 {
                     targetFace = nextFace;
-                    break;
+                    visitedFaces.Add(targetFace.faceId);
+                    return; // Fixed: return immediately so candidates[0] doesn't overwrite this
                 }
 
                 if (nextFace.typeIndex != (int)FaceType.Walkable) continue;
@@ -124,7 +125,9 @@ public class EnemyGround : MonoBehaviour, IEnemy
                 }
 
                 float angleDiff = Mathf.Abs(Mathf.DeltaAngle(signedAngle, targetAngle));
-                candidates.Add((nextFace, priority, angleDiff));
+
+                // Use nextFace.center.y for local Y, or neighborPos.y for world Y
+                candidates.Add((nextFace, nextFace.center.y, priority, angleDiff));
             }
         }
 
@@ -132,11 +135,20 @@ public class EnemyGround : MonoBehaviour, IEnemy
 
         candidates.Sort((a, b) =>
         {
-            int cmp = a.priority.CompareTo(b.priority);
-            return cmp != 0 ? cmp : a.angleDiff.CompareTo(b.angleDiff);
+            // 1. Highest center.y takes top priority (descending order)
+            int yCmp = b.centerY.CompareTo(a.centerY);
+            if (yCmp != 0) return yCmp;
+
+            // 2. Fallback to directional priority (Top -> Right -> Left -> Down)
+            int prioCmp = a.priority.CompareTo(b.priority);
+            if (prioCmp != 0) return prioCmp;
+
+            // 3. Fallback to closest angle match
+            return a.angleDiff.CompareTo(b.angleDiff);
         });
 
         targetFace = candidates[0].face;
         visitedFaces.Add(targetFace.faceId);
     }
+
 }

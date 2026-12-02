@@ -32,6 +32,7 @@ public class MapWaveManager : MonoBehaviour
 
     public void Start()
     {
+        currentWave = 13;
         StartNextWave();
     }
 

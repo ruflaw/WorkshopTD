@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class EnemyAerialMovement : MonoBehaviour, IEnemy
@@ -12,6 +11,8 @@ public class EnemyAerialMovement : MonoBehaviour, IEnemy
 
     private Vector3 sphereCenter = Vector3.zero;
     private float sphereRadius;
+
+    private Vector3 targetOffset;
 
     public void Init(MapDataLoader dataLoader, FaceData spawningFace)
     {
@@ -40,6 +41,15 @@ public class EnemyAerialMovement : MonoBehaviour, IEnemy
                 targetFace = face;
             }
         }
+
+        // Initialize once the end offset.
+        const float XZ_OFFSET = 0.08f;
+        const float Y_OFFSET = 0.07f;
+        targetOffset = new Vector3(
+            Random.Range(-XZ_OFFSET, XZ_OFFSET),
+            Random.Range(0f, Y_OFFSET),
+            Random.Range(-XZ_OFFSET, XZ_OFFSET)
+        );
     }
 
     void Update()
@@ -49,9 +59,11 @@ public class EnemyAerialMovement : MonoBehaviour, IEnemy
         // Target position at the enemy's flying height
         Vector3 targetPosition = sphereCenter +
             (targetFace.center - sphereCenter).normalized * movementRadius;
+        
+        targetPosition += targetOffset;
 
         // Stop when close enough to target
-        if (Vector3.Distance(transform.position, targetPosition) <= 0.01f)
+        if (Vector3.Distance(transform.position, targetPosition) <= 0.05f)
             return;
 
         Vector3 radial =

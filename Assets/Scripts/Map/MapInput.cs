@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 public class MapInput : MonoBehaviour
@@ -91,10 +93,14 @@ public class MapInput : MonoBehaviour
 
         Vector2 rotationDelta = Vector2.zero;
 
-        // Mouse Drag Orbit
-        if (mousePressOrbitAction.action.IsPressed() && Mouse.current != null)
+        
+        if (!EventSystem.current.IsPointerOverGameObject())
         {
-            rotationDelta += Mouse.current.delta.ReadValue() * mouseSensitivity;
+            // Mouse Drag Orbit
+            if (mousePressOrbitAction.action.IsPressed() && Mouse.current != null)
+            {
+                rotationDelta += Mouse.current.delta.ReadValue() * mouseSensitivity;
+            }
         }
 
         // Controller Stick Orbit
@@ -119,6 +125,9 @@ public class MapInput : MonoBehaviour
     private void HandleZoom()
     {
         if (camera == null) return;
+
+        if (EventSystem.current.IsPointerOverGameObject())
+            return;
 
         Vector2 zoomInputVec = zoomAction.action.ReadValue<Vector2>();
         float zoomInput = zoomInputVec.y;
@@ -148,6 +157,17 @@ public class MapInput : MonoBehaviour
             Time.deltaTime * objectPlacementLerpSpeed
         );
 
+        Vector3 poleAxis = Vector3.up; 
+        Vector3 tangentNorth = Vector3.ProjectOnPlane(poleAxis, face.normal).normalized;            
+        if (tangentNorth != Vector3.zero)
+        {
+            gameObject.transform.rotation = Quaternion.LookRotation(tangentNorth, face.normal);
+        }
+    }
+
+    public void PlaceObjectOnFaceInstantly(GameObject gameObject, FaceData face)
+    {
+        gameObject.transform.position = face.center;
         Vector3 poleAxis = Vector3.up; 
         Vector3 tangentNorth = Vector3.ProjectOnPlane(poleAxis, face.normal).normalized;            
         if (tangentNorth != Vector3.zero)
