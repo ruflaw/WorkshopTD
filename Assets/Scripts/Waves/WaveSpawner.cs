@@ -2,10 +2,12 @@ using UnityEngine;
 
 public class WaveSpawner : MonoBehaviour
 {
+    #if UNITY_EDITOR
     [SerializeField] private MapDataLoader dataLoader;
-
+    #endif
     public Wave[] waves;
 
+    #if UNITY_EDITOR
     public void OnDrawGizmos()
     {
         if (!dataLoader.didAwake) return;
@@ -15,4 +17,5 @@ public class WaveSpawner : MonoBehaviour
     }
 
     public FaceData GetClosestFace() => dataLoader.GetClosestFace(transform.position);
+    #endif
 }
