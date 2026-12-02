@@ -3,9 +3,8 @@ using UnityEngine.InputSystem;
 
 public class MapInput : MonoBehaviour
 {
-    [SerializeField] private GameObject cameraArm;
-    [SerializeField] private Camera camera;
-    [SerializeField] private GameObject objectToPlace;
+    [SerializeField] internal GameObject cameraArm;
+    [SerializeField] internal Camera camera;
 
     [Header("Orbit Actions")]
     [SerializeField] private InputActionReference mousePressOrbitAction;
@@ -20,10 +19,10 @@ public class MapInput : MonoBehaviour
     [SerializeField] private float zoomSensitivity = 0.02f;
 
     [Header("Object Placement")]
-    [SerializeField] private InputActionReference placeAction;
-    [SerializeField] private LayerMask sphereColliderLayer;
-    [SerializeField] private float objectPlacementLerpSpeed = 30f;
-    [SerializeField] private float objectPlacementInvalidLerpSpeed = 0.4f;
+    [SerializeField] internal InputActionReference placeAction;
+    [SerializeField] internal LayerMask sphereColliderLayer;
+    [SerializeField] internal float objectPlacementLerpSpeed = 30f;
+    [SerializeField] internal float objectPlacementInvalidLerpSpeed = 0.4f;
 
     [Header("Player Settings")]
     [SerializeField] private float mouseSensitivity = 0.2f;
@@ -38,10 +37,18 @@ public class MapInput : MonoBehaviour
     private float targetZoom;
     private float zoomVelocity;
 
-    private MapDataLoader mapDataLoader;
+    internal MapDataLoader mapDataLoader;
+
+    internal StateMachine<MapInput> stateMachine;
 
     private void Start()
     {
+        stateMachine = new StateMachine<MapInput>(this);
+        stateMachine.AddState(new MapDefaultState());
+        stateMachine.AddState(new MapPlacementState());
+        stateMachine.AddState(new MapUpgradeState());
+        stateMachine.ChangeState<MapDefaultState>();
+
         if (cameraArm != null)
         {
             Vector3 startAngles = cameraArm.transform.eulerAngles;
@@ -75,7 +82,7 @@ public class MapInput : MonoBehaviour
     {
         HandleOrbit();
         HandleZoom();
-        HandlePlacement();
+        stateMachine.Update();
     }
 
     private void HandleOrbit()
@@ -132,50 +139,7 @@ public class MapInput : MonoBehaviour
         camera.fieldOfView = Mathf.Lerp(minFov, maxFov, zoomPercent);
     }
 
-    private void HandlePlacement()
-    {
-        if (RaycastUtility.RaycastFromCameraToMouse(
-            camera, out RaycastHit hit, 100f, sphereColliderLayer
-        ))
-        {
-            Vector3 hitPos = hit.point;
-            FaceData closestFace = mapDataLoader.GetClosestFace(hitPos);
-
-            if (closestFace.typeIndex != (int)FaceType.Placeable)
-            {
-                PlaceInsideSphere(objectToPlace);
-                return;
-            }
-
-            switch ((FaceType)closestFace.typeIndex)
-            {
-                case FaceType.Placeable:
-                    break;
-                case FaceType.Walkable:
-                    break;
-                case FaceType.EnemySpawnPoint:
-                    break;
-                case FaceType.NotAvailable:
-                    break;
-                case FaceType.BaseAccess:
-                    break;
-            }
-
-            PlaceObjectOnFace(objectToPlace, closestFace);
-            
-            // print("typeIndex=" + closestFace.typeIndex);
-
-            if (placeAction.action.WasPressedThisFrame())
-            {
-                closestFace.state.occupied = true;
-            }
-        }
-        else
-        {
-            PlaceInsideSphere(objectToPlace);    
-        }
-    }
-
+    // TODO: Move these in state files
     public void PlaceObjectOnFace(GameObject gameObject, FaceData face)
     {
         gameObject.transform.position = Vector3.Lerp(

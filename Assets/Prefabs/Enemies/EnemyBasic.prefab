@@ -54,7 +54,7 @@ MonoBehaviour:
     state:
       occupied: 0
       wired: 0
-  moveSpeed: 0.2
+  moveSpeed: 0.1
 --- !u!1 &4620692572687133800
 GameObject:
   m_ObjectHideFlags: 0
