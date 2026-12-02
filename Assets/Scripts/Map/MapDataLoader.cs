@@ -1,6 +1,5 @@
 using UnityEngine;
 using System.Collections.Generic;
-using UnityEngine.InputSystem;
 
 #if UNITY_EDITOR
 using UnityEditor;
@@ -94,7 +93,7 @@ public enum FaceType : int
 [ExecuteAlways]
 public class MapDataLoader : MonoBehaviour
 {
-    [Header("Assign Exported JSON")]
+    [Header("Assign Blender Exported JSON")]
     [SerializeField] private TextAsset mapJsonFile;
 
     [Header("Editor Debug")]
@@ -180,7 +179,7 @@ public class MapDataLoader : MonoBehaviour
         }
     }
 
-    public void LoadMap(string jsonText)
+    private void LoadMap(string jsonText)
     {
         CurrentMap = JsonUtility.FromJson<MapData>(jsonText);
 
@@ -243,7 +242,6 @@ public class MapDataLoader : MonoBehaviour
     }
 
 #if UNITY_EDITOR
-    [ContextMenu("Rebuild Debug Nodes")]
     public void GenerateDebugNodes()
     {
         ClearDebugNodes();
@@ -273,7 +271,6 @@ public class MapDataLoader : MonoBehaviour
         }
     }
 
-    [ContextMenu("Clear Debug Nodes")]
     public void ClearDebugNodes()
     {
         if (_debugContainer != null)

@@ -1,3 +1,4 @@
+
 using UnityEngine;
 
 public class MapPlacementState : IState<MapInput>
@@ -5,16 +6,33 @@ public class MapPlacementState : IState<MapInput>
     public GameObject prefabToPlace;
     private GameObject instance = null;
 
+    private Vector3 originalScale;
+    private Vector3 targetScale;
+
+    private const float SCALE_TRANSITION_SPEED = 20f;
+
     bool lastConfirmed = false;
 
     public void Enter(MapInput context)
     {
         lastConfirmed = false;
         instance = GameObject.Instantiate(prefabToPlace);
+
+        originalScale = instance.transform.localScale;
+        targetScale = originalScale;
     }
 
     public void Update(MapInput context)
     {
+        if (instance == null)
+            return;
+
+        instance.transform.localScale = Vector3.Lerp(
+            instance.transform.localScale,
+            targetScale,
+            Time.deltaTime * SCALE_TRANSITION_SPEED
+        );
+
         if (RaycastUtility.RaycastFromCameraToMouse(
             context.camera,
             out RaycastHit hit,
@@ -27,16 +45,19 @@ public class MapPlacementState : IState<MapInput>
 
             if (closestFace.typeIndex != (int)FaceType.Placeable)
             {
-                context.PlaceInsideSphere(instance);
-                return;   
+                targetScale = Vector3.zero;
+                return;
             }
 
-            if (context.placeAction.action.WasPressedThisFrame() 
+            targetScale = originalScale;
+
+            if (context.placeAction.action.WasPressedThisFrame()
                 && !closestFace.state.occupied)
             {
                 context.PlaceObjectOnFaceInstantly(instance, closestFace);
                 closestFace.state.occupied = true;
-                
+                instance.transform.localScale = originalScale;
+
                 lastConfirmed = true;
 
                 // Remove tower cost from currency.
@@ -49,6 +70,10 @@ public class MapPlacementState : IState<MapInput>
             {
                 context.PlaceObjectOnFace(instance, closestFace);
             }
+        }
+        else
+        {
+            targetScale = Vector3.zero;
         }
     }
 

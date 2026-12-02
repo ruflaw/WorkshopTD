@@ -1,4 +1,3 @@
-
 import bpy
 import bmesh
 import json
@@ -7,9 +6,11 @@ import math
 
 from mathutils import Vector
 
-# --------------------------------------------------
-# PREPARATION
-# --------------------------------------------------
+##
+## /!\ This file was mainly made using AI to write logic for
+## both neighbor face discovery & Blender API calls.
+##
+
 
 if bpy.context.object and bpy.context.object.mode != 'OBJECT':
     bpy.ops.object.mode_set(mode='OBJECT')
@@ -34,10 +35,6 @@ bpy.ops.export_scene.fbx(
     bake_space_transform=True
 )
 
-# --------------------------------------------------
-# COORDINATE CONVERSION
-# --------------------------------------------------
-
 def blender_to_unity(v):
     return Vector((v.x, v.z, v.y))
 
@@ -48,11 +45,6 @@ def blender_to_unity_json(v):
         "y": round(v.z, 4),
         "z": round(v.y, 4)
     }
-
-
-# --------------------------------------------------
-# DIRECTION DEFINITIONS
-# --------------------------------------------------
 
 DIRECTIONS = [
     "N",
@@ -72,10 +64,6 @@ DIRECTION_ANGLE = 45.0
 WORLD_UP = Vector((0, 1, 0))
 WORLD_FORWARD = Vector((0, 0, 1))
 
-
-# --------------------------------------------------
-# MESH DATA
-# --------------------------------------------------
 
 bm = bmesh.new()
 bm.from_mesh(obj.data)
@@ -123,11 +111,6 @@ for face in faces:
         vert.index for vert in face.verts
     ]
 
-
-# --------------------------------------------------
-# BUILD VERTEX -> FACES LOOKUP
-# --------------------------------------------------
-
 vertex_faces = {
     vert.index: set()
     for vert in bm.verts
@@ -140,22 +123,15 @@ for face in faces:
         vertex_faces[vert.index].add(face.index)
 
 
-# --------------------------------------------------
-# BUILD FACE NEIGHBOR CANDIDATES
-# --------------------------------------------------
-
+# Build face neighbor candidates
 topological_neighbors = {}
-
 directional_neighbors = {}
 
 for face in faces:
 
     face_id = face.index
 
-    # ----------------------------------------------
     # A. Edge-sharing neighbors
-    # ----------------------------------------------
-
     edge_neighbors = set()
 
     for edge in face.edges:
@@ -170,10 +146,7 @@ for face in faces:
         edge_neighbors
     )
 
-    # ----------------------------------------------
     # B. Vertex-sharing neighbors
-    # ----------------------------------------------
-
     candidates = set()
 
     for vert in face.verts:
@@ -184,10 +157,7 @@ for face in faces:
 
     candidates.discard(face_id)
 
-    # ----------------------------------------------
     # C. Create local tangent coordinate system
-    # ----------------------------------------------
-
     center = face_centers[face_id]
 
     radial = (center - sphere_center).normalized()
@@ -210,10 +180,7 @@ for face in faces:
     # north cross radial gives east.
     east = north.cross(radial).normalized()
 
-    # ----------------------------------------------
     # D. Assign candidates to directional sectors
-    # ----------------------------------------------
-
     best_candidates = {
         direction: None
         for direction in DIRECTIONS
@@ -277,10 +244,7 @@ for face in faces:
 
             best_candidates[direction] = candidate_id
 
-    # ----------------------------------------------
     # E. Store directional neighbors
-    # ----------------------------------------------
-
     directional_neighbors[face_id] = {
         direction: (
             best_candidates[direction]
@@ -291,10 +255,7 @@ for face in faces:
     }
 
 
-# --------------------------------------------------
-# EXPORT FACE DATA
-# --------------------------------------------------
-
+# Export Face Data
 faces_data = []
 
 for face in faces:
@@ -330,10 +291,7 @@ for face in faces:
     })
 
 
-# --------------------------------------------------
-# EXPORT JSON
-# --------------------------------------------------
-
+# Export JSON
 map_payload = {
 
     "meshName": obj.name,
@@ -360,10 +318,7 @@ with open(json_path, "w", encoding="utf-8") as f:
     )
 
 
-# --------------------------------------------------
-# CLEANUP
-# --------------------------------------------------
-
+# Cleanup
 bm.free()
 
 print(
