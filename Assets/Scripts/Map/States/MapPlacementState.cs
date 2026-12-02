@@ -38,6 +38,11 @@ public class MapPlacementState : IState<MapInput>
                 closestFace.state.occupied = true;
                 
                 lastConfirmed = true;
+
+                // Remove tower cost from currency.
+                TowerCost cost = instance.GetComponent<TowerCost>();
+                context.GetComponent<MapCurrencyManager>().Add(-cost.cost);
+
                 context.stateMachine.ChangeState<MapDefaultState>();
             }
             else

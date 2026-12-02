@@ -842,6 +842,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4107208023322470247, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
+      propertyPath: defaultCurrencyAmount
+      value: 500
+      objectReference: {fileID: 0}
     - target: {fileID: 4166065449097635170, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1

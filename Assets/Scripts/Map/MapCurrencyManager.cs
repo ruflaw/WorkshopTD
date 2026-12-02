@@ -5,9 +5,19 @@ using UnityEngine;
 public class MapCurrencyManager : MonoBehaviour
 {
     [SerializeField] private int defaultCurrencyAmount;
+    [SerializeField] private bool infiniteCurrency = false;
 
     private int currentAmount;
-    public int Amount => currentAmount;
+    public int Amount
+    {
+        get
+        {
+            if (infiniteCurrency)
+                return 9_999_999;
+            
+            return currentAmount;
+        }
+    }
 
     public event Action<int> CurrencyChanged;
 

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class MapWaveManager : MonoBehaviour
@@ -139,7 +140,10 @@ public class MapWaveManager : MonoBehaviour
     {
         var spawnerFace = spawner.GetClosestFace();
 
-        foreach (var enemyPrefab in wave.enemiesPrefabs)
+        GameObject[] shuffledArray = (GameObject[])wave.enemiesPrefabs.Clone();
+        shuffledArray.Shuffle();
+
+        foreach (GameObject enemyPrefab in shuffledArray)
         {
             var enemy = Instantiate(enemyPrefab);
             foreach (var component in enemy.GetComponents<IEnemy>())

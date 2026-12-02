@@ -41,13 +41,27 @@ public class MainHUD : MonoBehaviour
 
     private void UpdateCurrencyLabel(int amount)
     {
-        currencyLabel.text = "Currency: " + amount;
+        currencyLabel.text = amount.ToString();
     }
 
     private void OnButtonClick(TowerButton button)
     {
+        if (!button.towerPrefab.TryGetComponent<Tower>(out _))
+        {
+            Debug.LogError("The assigned prefab of the TowerButton pressed doesn't have the Tower component.");
+            return;
+        }
+
+        int towerCost = button.towerPrefab.GetComponent<TowerCost>().cost;
+
+        if (currencyManager.Amount <= towerCost)
+        {
+            // TODO: Handle not enough currency to buy tower.
+            return;
+        }
+
         var state = mapInput.stateMachine.GetState<MapPlacementState>();
-        state.prefabToPlace = button.towerPrefab;        
+        state.prefabToPlace = button.towerPrefab;
         mapInput.stateMachine.ChangeState<MapPlacementState>();
     }
 }
