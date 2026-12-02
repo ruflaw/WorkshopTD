@@ -7,7 +7,32 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 #endif
 
+public enum FaceDirection
+{
+    N,
+    NE,
+    E,
+    SE,
+    S,
+    SW,
+    W,
+    NW
+}
+
 #region JSON Data Models
+[System.Serializable]
+public class FaceNeighbors
+{
+    public int N = -1;
+    public int NE = -1;
+    public int E = -1;
+    public int SE = -1;
+    public int S = -1;
+    public int SW = -1;
+    public int W = -1;
+    public int NW = -1;
+}
+
 [System.Serializable]
 public class MapData
 {
@@ -23,8 +48,30 @@ public class FaceData
     public int typeIndex;
     public Vector3 center;
     public Vector3 normal;
-    public List<int> neighbors;
+
+    public FaceNeighbors neighbors;
+    public List<int> topologicalNeighbors;
+
     public FaceState state;
+
+    public int GetNeighbor(FaceDirection direction)
+    {
+        if (neighbors == null)
+            return -1;
+
+        return direction switch
+        {
+            FaceDirection.N  => neighbors.N,
+            FaceDirection.NE => neighbors.NE,
+            FaceDirection.E  => neighbors.E,
+            FaceDirection.SE => neighbors.SE,
+            FaceDirection.S  => neighbors.S,
+            FaceDirection.SW => neighbors.SW,
+            FaceDirection.W  => neighbors.W,
+            FaceDirection.NW => neighbors.NW,
+            _ => -1
+        };
+    }
 }
 
 [System.Serializable]
@@ -137,9 +184,8 @@ public class MapDataLoader : MonoBehaviour
     {
         CurrentMap = JsonUtility.FromJson<MapData>(jsonText);
 
-        if (FacesById == null)
-            FacesById = new Dictionary<int, FaceData>();
         FacesById.Clear();
+        baseAccessFaces.Clear();
 
         if (CurrentMap == null || CurrentMap.faces == null)
         {
@@ -149,14 +195,25 @@ public class MapDataLoader : MonoBehaviour
 
         foreach (FaceData face in CurrentMap.faces)
         {
-            // Add face to base accesses
+            if (face.neighbors == null)
+                face.neighbors = new FaceNeighbors();
+
+            if (face.topologicalNeighbors == null)
+                face.topologicalNeighbors = new List<int>();
+
+            if (face.state == null)
+                face.state = new FaceState();
+
             if (face.typeIndex == (int)FaceType.BaseAccess)
                 baseAccessFaces.Add(face);
-            
+
             FacesById[face.faceId] = face;
         }
 
-        Debug.Log($"Loaded map {CurrentMap.meshName} with {CurrentMap.faceCount} faces.");
+        Debug.Log(
+            $"Loaded map {CurrentMap.meshName} " +
+            $"with {CurrentMap.faceCount} faces."
+        );
     }
 
     /// <summary>
