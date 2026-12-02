@@ -94,7 +94,7 @@ public class MapWaveManager : MonoBehaviour
         for (int s = 0; s < SPAWNER_COUNT; s++)
         {
             if (spawners[s] != null)
-                spawners[s].waves = spawnerWaves[s].ToArray();
+                spawners[s].waves = spawnerWaves[s].ToArray();  
         }
     }
 
@@ -145,7 +145,7 @@ public class MapWaveManager : MonoBehaviour
 
         foreach (GameObject enemyPrefab in shuffledArray)
         {
-            var enemy = Instantiate(enemyPrefab);
+            var enemy = Instantiate(enemyPrefab, spawner.transform);
             foreach (var component in enemy.GetComponents<IEnemy>())
             {
                 component.Init(dataLoader, spawnerFace);
