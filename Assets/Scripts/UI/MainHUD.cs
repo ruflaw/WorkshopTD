@@ -54,8 +54,9 @@ public class MainHUD : MonoBehaviour
 
         int towerCost = button.towerPrefab.GetComponent<TowerCost>().cost;
 
-        if (currencyManager.Amount <= towerCost)
+        if (currencyManager.Amount < towerCost)
         {
+            Debug.Log("Not enough currency to buy tower!");
             // TODO: Handle not enough currency to buy tower.
             return;
         }

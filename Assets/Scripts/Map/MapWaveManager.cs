@@ -6,19 +6,17 @@ using UnityEngine;
 public class MapWaveManager : MonoBehaviour
 {
     private const int SPAWNER_COUNT = 9;
-    private const int COLUMNS_PER_SPAWNER = 5; // Bas, Vol, Tan, Fas, Tot.
-    private const int FIRST_DATA_ROW = 4;      // Row index for Wave 1
 
     [SerializeField] private WaveSpawner[] spawners = new WaveSpawner[SPAWNER_COUNT];
     [SerializeField] private TextAsset waveData;
     [SerializeField] private float delayBetweenEnemies = 0.1f;
     [SerializeField] private float delayBetweenWaves = 10f;
 
-    [Header("Enemy Prefabs")]
-    [SerializeField] private GameObject basPrefab;
-    [SerializeField] private GameObject volPrefab;
-    [SerializeField] private GameObject tanPrefab;
-    [SerializeField] private GameObject fasPrefab;
+    [Header("Enemy Prefabs (IDs 0 to 3)")]
+    [SerializeField] private GameObject basPrefab; // ID 0
+    [SerializeField] private GameObject volPrefab; // ID 1
+    [SerializeField] private GameObject tanPrefab; // ID 2
+    [SerializeField] private GameObject fasPrefab; // ID 3
 
     private MapDataLoader dataLoader;
     private int maxNumberOfWaves = 0;
@@ -46,6 +44,23 @@ public class MapWaveManager : MonoBehaviour
     {
         string[] lines = waveData.text.Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.RemoveEmptyEntries);
 
+        // Locate the header row ("Vague;S1;S2;...") dynamically
+        int firstDataRow = -1;
+        for (int i = 0; i < lines.Length; i++)
+        {
+            if (lines[i].TrimStart().StartsWith("Vague;", StringComparison.OrdinalIgnoreCase))
+            {
+                firstDataRow = i + 1;
+                break;
+            }
+        }
+
+        if (firstDataRow == -1)
+        {
+            Debug.LogError("Could not find 'Vague;S1...' header row in waveData CSV.");
+            return;
+        }
+
         List<Wave>[] spawnerWaves = new List<Wave>[SPAWNER_COUNT];
         for (int s = 0; s < SPAWNER_COUNT; s++)
         {
@@ -54,36 +69,39 @@ public class MapWaveManager : MonoBehaviour
 
         int validWaveCount = 0;
 
-        for (int row = FIRST_DATA_ROW; row < lines.Length; row++)
+        for (int row = firstDataRow; row < lines.Length; row++)
         {
             string[] cols = lines[row].Split(';');
-            if (cols.Length == 0) continue;
+            if (cols.Length <= 1) continue;
 
-            // Stop parsing when reaching the Total footer row
+            // Stop if a Total footer row is ever present
             if (cols[0].Trim().Equals("Total", StringComparison.OrdinalIgnoreCase))
                 break;
 
-            // Skip empty wave rows (e.g., waves 16-25 where S1's Total column is empty)
-            if (cols.Length <= 5 || string.IsNullOrWhiteSpace(cols[5]))
-                continue;
+            // Check if at least one spawner (cols 1..9) has sequence data for this wave
+            bool hasAnySpawnerData = false;
+            for (int s = 0; s < SPAWNER_COUNT; s++)
+            {
+                int colIndex = s + 1;
+                if (colIndex < cols.Length && !string.IsNullOrWhiteSpace(cols[colIndex]))
+                {
+                    hasAnySpawnerData = true;
+                    break;
+                }
+            }
+
+            // Skip empty wave rows (e.g., Waves 16-25)
+            if (!hasAnySpawnerData) continue;
 
             validWaveCount++;
 
             for (int s = 0; s < SPAWNER_COUNT; s++)
             {
-                int baseCol = 1 + (s * COLUMNS_PER_SPAWNER);
-                int basCount = ParseCount(cols, baseCol);
-                int volCount = ParseCount(cols, baseCol + 1);
-                int tanCount = ParseCount(cols, baseCol + 2);
-                int fasCount = ParseCount(cols, baseCol + 3);
+                int colIndex = s + 1; // S1 is col 1, S2 is col 2, ..., S9 is col 9
+                string sequence = colIndex < cols.Length ? cols[colIndex].Trim() : string.Empty;
 
-                List<GameObject> prefabs = new List<GameObject>();
-                AddPrefabs(prefabs, basPrefab, basCount);
-                AddPrefabs(prefabs, volPrefab, volCount);
-                AddPrefabs(prefabs, tanPrefab, tanCount);
-                AddPrefabs(prefabs, fasPrefab, fasCount);
-
-                Wave wave = new Wave { enemiesPrefabs = prefabs.ToArray() };
+                GameObject[] orderedPrefabs = ParseSequenceToPrefabs(sequence);
+                Wave wave = new Wave { enemiesPrefabs = orderedPrefabs };
                 spawnerWaves[s].Add(wave);
             }
         }
@@ -100,19 +118,44 @@ public class MapWaveManager : MonoBehaviour
         }
     }
 
-    private int ParseCount(string[] cols, int index)
+    private GameObject[] ParseSequenceToPrefabs(string sequence)
     {
-        if (index >= cols.Length) return 0;
-        string val = cols[index].Trim();
-        if (string.IsNullOrEmpty(val) || val == "-") return 0;
-        return int.TryParse(val, out int result) ? result : 0;
+        if (string.IsNullOrWhiteSpace(sequence))
+            return Array.Empty<GameObject>();
+
+        // RemoveEmptyEntries safely ignores trailing dashes (e.g. "0-1-0-")
+        string[] tokens = sequence.Split(new[] { '-' }, StringSplitOptions.RemoveEmptyEntries);
+        List<GameObject> prefabs = new List<GameObject>(tokens.Length);
+
+        foreach (string token in tokens)
+        {
+            if (int.TryParse(token.Trim(), out int enemyId))
+            {
+                GameObject prefab = GetPrefabById(enemyId);
+                if (prefab != null)
+                {
+                    prefabs.Add(prefab);
+                }
+                else
+                {
+                    Debug.LogWarning($"No prefab assigned or unknown enemy ID '{enemyId}' in sequence '{sequence}'.");
+                }
+            }
+        }
+
+        return prefabs.ToArray();
     }
 
-    private void AddPrefabs(List<GameObject> list, GameObject prefab, int count)
+    private GameObject GetPrefabById(int id)
     {
-        if (prefab == null || count <= 0) return;
-        for (int i = 0; i < count; i++)
-            list.Add(prefab);
+        return id switch
+        {
+            0 => basPrefab,
+            1 => volPrefab,
+            2 => tanPrefab,
+            3 => fasPrefab,
+            _ => null
+        };
     }
 
     private IEnumerator StartAllWaves()
@@ -137,7 +180,7 @@ public class MapWaveManager : MonoBehaviour
             if (spawner.waves[waveIndex].enemiesPrefabs == null || spawner.waves[waveIndex].enemiesPrefabs.Length == 0)
                 continue;
 
-            Debug.Log("Starting wave index=" + waveIndex + " on " + spawner.name);
+            Debug.Log($"Starting wave index={waveIndex} on {spawner.name}");
             StartCoroutine(SpawnWaveForSpawner(spawner, spawner.waves[waveIndex]));
         }
     }
@@ -153,15 +196,6 @@ public class MapWaveManager : MonoBehaviour
                 component.Init(dataLoader, spawnerFace);
 
             yield return new WaitForSeconds(delayBetweenEnemies);
-        }
-    }
-
-    private void ShuffleArray<T>(T[] array)
-    {
-        for (int i = array.Length - 1; i > 0; i--)
-        {
-            int j = UnityEngine.Random.Range(0, i + 1);
-            (array[i], array[j]) = (array[j], array[i]);
         }
     }
 }

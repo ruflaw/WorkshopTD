@@ -7,6 +7,8 @@ public class MapCurrencyManager : MonoBehaviour
     [SerializeField] private int defaultCurrencyAmount;
     [SerializeField] private bool infiniteCurrency = false;
 
+    public static MapCurrencyManager current = null;
+
     private int currentAmount;
     public int Amount
     {
@@ -23,6 +25,7 @@ public class MapCurrencyManager : MonoBehaviour
 
     private void Start()
     {
+        current = this;
         Set(defaultCurrencyAmount);
     }
 
