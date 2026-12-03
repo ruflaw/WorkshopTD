@@ -2,9 +2,8 @@ using UnityEngine;
 
 public class WaveSpawner : MonoBehaviour
 {
-    #if UNITY_EDITOR
     [SerializeField] private MapDataLoader dataLoader;
-    #endif
+    
     [HideInInspector] public Wave[] waves;
 
     #if UNITY_EDITOR
@@ -17,6 +16,7 @@ public class WaveSpawner : MonoBehaviour
         Gizmos.DrawWireSphere(GetClosestFace().center, 0.04f);
     }
 
-    public FaceData GetClosestFace() => dataLoader.GetClosestFace(transform.position);
     #endif
+
+    public FaceData GetClosestFace() => dataLoader.GetClosestFace(transform.position);
 }

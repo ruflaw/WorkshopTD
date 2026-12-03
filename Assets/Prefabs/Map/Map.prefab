@@ -850,7 +850,7 @@ MonoBehaviour:
   orbitAction: {fileID: -1571503211467520809, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   zoomAction: {fileID: 4397429144919089724, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   minZoom: 5
-  maxZoom: 1.125
+  maxZoom: 2
   minFov: 35
   maxFov: 60
   zoomSensitivity: 0.25
@@ -892,6 +892,8 @@ MonoBehaviour:
   volPrefab: {fileID: 1859528017594372940, guid: b3d75d27ea32c1e47bca80863fa133d3, type: 3}
   tanPrefab: {fileID: 1859528017594372940, guid: a72d475e0f8c67543bd9bd4abb491877, type: 3}
   fasPrefab: {fileID: 1859528017594372940, guid: 6d2085ca40c929c489e023bdfeaf5aec, type: 3}
+  initialSpawnerDelayRange: {x: 0, y: 1.5}
+  enemySpawnDelayRange: {x: 0.8, y: 1.2}
 --- !u!135 &1639928572222549816
 SphereCollider:
   m_ObjectHideFlags: 0
