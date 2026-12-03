@@ -12,6 +12,7 @@ public class MapWaveManager : MonoBehaviour
     [SerializeField] private WaveSpawner[] spawners = new WaveSpawner[SPAWNER_COUNT];
     [SerializeField] private TextAsset waveData;
     [SerializeField] private float delayBetweenEnemies = 0.1f;
+    [SerializeField] private float delayBetweenWaves = 10f;
 
     [Header("Enemy Prefabs")]
     [SerializeField] private GameObject basPrefab;
@@ -20,20 +21,19 @@ public class MapWaveManager : MonoBehaviour
     [SerializeField] private GameObject fasPrefab;
 
     private MapDataLoader dataLoader;
-    private int currentWave = -1;
+    private int maxNumberOfWaves = 0;
 
     public void Awake()
     {
         dataLoader = GetComponent<MapDataLoader>();
-
         if (waveData != null)
             LoadWaveDataIntoSpawners();
     }
 
     public void Start()
     {
-        currentWave = 13;
-        StartNextWave();
+        if (maxNumberOfWaves > 0)
+            StartCoroutine(StartAllWaves());
     }
 
     private void OnValidate()
@@ -46,17 +46,20 @@ public class MapWaveManager : MonoBehaviour
     {
         string[] lines = waveData.text.Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.RemoveEmptyEntries);
 
-        // Temporary lists to collect waves per spawner before assigning to spawner.waves
         List<Wave>[] spawnerWaves = new List<Wave>[SPAWNER_COUNT];
         for (int s = 0; s < SPAWNER_COUNT; s++)
+        {
             spawnerWaves[s] = new List<Wave>();
+        }
+
+        int validWaveCount = 0;
 
         for (int row = FIRST_DATA_ROW; row < lines.Length; row++)
         {
             string[] cols = lines[row].Split(';');
             if (cols.Length == 0) continue;
 
-            // Stop parsing when reaching the "Total" footer row
+            // Stop parsing when reaching the Total footer row
             if (cols[0].Trim().Equals("Total", StringComparison.OrdinalIgnoreCase))
                 break;
 
@@ -64,10 +67,11 @@ public class MapWaveManager : MonoBehaviour
             if (cols.Length <= 5 || string.IsNullOrWhiteSpace(cols[5]))
                 continue;
 
+            validWaveCount++;
+
             for (int s = 0; s < SPAWNER_COUNT; s++)
             {
                 int baseCol = 1 + (s * COLUMNS_PER_SPAWNER);
-
                 int basCount = ParseCount(cols, baseCol);
                 int volCount = ParseCount(cols, baseCol + 1);
                 int tanCount = ParseCount(cols, baseCol + 2);
@@ -79,79 +83,85 @@ public class MapWaveManager : MonoBehaviour
                 AddPrefabs(prefabs, tanPrefab, tanCount);
                 AddPrefabs(prefabs, fasPrefab, fasCount);
 
-                // Note: If Wave is a class instead of a struct, use `new Wave()`
-                Wave wave = new Wave
-                {
-                    enemiesPrefabs = prefabs.ToArray() 
-                };
-
+                Wave wave = new Wave { enemiesPrefabs = prefabs.ToArray() };
                 spawnerWaves[s].Add(wave);
             }
         }
+
+        maxNumberOfWaves = validWaveCount;
 
         // Assign parsed waves back to each WaveSpawner
         for (int s = 0; s < SPAWNER_COUNT; s++)
         {
             if (spawners[s] != null)
-                spawners[s].waves = spawnerWaves[s].ToArray();  
+            {
+                spawners[s].waves = spawnerWaves[s].ToArray();
+            }
         }
     }
 
     private int ParseCount(string[] cols, int index)
     {
         if (index >= cols.Length) return 0;
-
         string val = cols[index].Trim();
-        if (string.IsNullOrEmpty(val) || val == "-")
-            return 0;
-
+        if (string.IsNullOrEmpty(val) || val == "-") return 0;
         return int.TryParse(val, out int result) ? result : 0;
     }
 
     private void AddPrefabs(List<GameObject> list, GameObject prefab, int count)
     {
         if (prefab == null || count <= 0) return;
-
         for (int i = 0; i < count; i++)
             list.Add(prefab);
     }
 
-    public void StartNextWave()
+    private IEnumerator StartAllWaves()
+    {
+        for (int i = 0; i < maxNumberOfWaves; ++i)
+        {
+            StartWave(i);
+            yield return new WaitForSeconds(delayBetweenWaves);
+        }
+    }
+
+    public void StartWave(int waveIndex)
     {
         if (waveData == null) return;
-        ++currentWave;
 
         foreach (var spawner in spawners)
         {
             if (spawner == null) continue;
-            if (currentWave < 0 || currentWave >= spawner.waves.Length)
-            {
-                Debug.LogError("Cannot spawn a wave with an out of bounds index.");
-                continue;
-            }
+            if (waveIndex < 0 || waveIndex >= spawner.waves.Length) continue;
 
-            // Start an independent coroutine for each spawner so they run at the same time
-            StartCoroutine(SpawnWaveForSpawner(spawner, spawner.waves[currentWave]));
+            // Skip inactive spawners for this wave
+            if (spawner.waves[waveIndex].enemiesPrefabs == null || spawner.waves[waveIndex].enemiesPrefabs.Length == 0)
+                continue;
+
+            Debug.Log("Starting wave index=" + waveIndex + " on " + spawner.name);
+            StartCoroutine(SpawnWaveForSpawner(spawner, spawner.waves[waveIndex]));
         }
     }
 
-    private IEnumerator SpawnWaveForSpawner(WaveSpawner spawner, Wave wave) // Replace 'SpawnerType' with your spawner's actual class name
+    private IEnumerator SpawnWaveForSpawner(WaveSpawner spawner, Wave wave)
     {
         var spawnerFace = spawner.GetClosestFace();
 
-        GameObject[] shuffledArray = (GameObject[])wave.enemiesPrefabs.Clone();
-        shuffledArray.Shuffle();
-
-        foreach (GameObject enemyPrefab in shuffledArray)
+        foreach (GameObject enemyPrefab in wave.enemiesPrefabs)
         {
             var enemy = Instantiate(enemyPrefab, spawner.transform);
             foreach (var component in enemy.GetComponents<IEnemy>())
-            {
                 component.Init(dataLoader, spawnerFace);
-            }
 
-            // Wait before spawning the next enemy in this spawner's list
             yield return new WaitForSeconds(delayBetweenEnemies);
+        }
+    }
+
+    private void ShuffleArray<T>(T[] array)
+    {
+        for (int i = array.Length - 1; i > 0; i--)
+        {
+            int j = UnityEngine.Random.Range(0, i + 1);
+            (array[i], array[j]) = (array[j], array[i]);
         }
     }
 }

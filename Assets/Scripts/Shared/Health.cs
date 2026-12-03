@@ -1,5 +1,4 @@
 using System;
-using System.Reflection.Metadata.Ecma335;
 using UnityEngine;
 
 public class Health : MonoBehaviour
@@ -11,8 +10,11 @@ public class Health : MonoBehaviour
     
     public bool IsAlive => currentHealth != 0f;
 
+    public float CurrentHealthPercent => currentHealth / maxHealth;
+
     public event Action OnDeath;
-    public event Action<float> OnDamageTaken;
+    public event Action<float> OnDamageTaken; // Float is the damage amount
+    public event Action<float> HealthChanged; // Float is the new health value
 
     private float currentHealth;
 
@@ -26,6 +28,8 @@ public class Health : MonoBehaviour
         if (!IsAlive) return;
 
         currentHealth = Mathf.Max(0f, currentHealth - damage);
+        
+        HealthChanged?.Invoke(currentHealth);
         OnDamageTaken?.Invoke(damage);
         
         if (currentHealth == 0f)        

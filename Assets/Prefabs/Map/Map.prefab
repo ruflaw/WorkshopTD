@@ -201,7 +201,7 @@ GameObject:
   - component: {fileID: 4763166339598054744}
   m_Layer: 6
   m_Name: Camera
-  m_TagString: Untagged
+  m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -887,6 +887,7 @@ MonoBehaviour:
   - {fileID: 2320483485759723443}
   waveData: {fileID: 0}
   delayBetweenEnemies: 0.1
+  delayBetweenWaves: 10
   basPrefab: {fileID: 1859528017594372940, guid: 060cd94f387b4ef4996702dd0e086f90, type: 3}
   volPrefab: {fileID: 1859528017594372940, guid: b3d75d27ea32c1e47bca80863fa133d3, type: 3}
   tanPrefab: {fileID: 1859528017594372940, guid: a72d475e0f8c67543bd9bd4abb491877, type: 3}
