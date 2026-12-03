@@ -46,6 +46,8 @@ public class MainHUD : MonoBehaviour
 
     private void OnButtonClick(TowerButton button)
     {
+        if (button == null || button.towerPrefab == null) return;
+        
         if (!button.towerPrefab.TryGetComponent<Tower>(out _))
         {
             Debug.LogError("The assigned prefab of the TowerButton pressed doesn't have the Tower component.");
@@ -63,6 +65,6 @@ public class MainHUD : MonoBehaviour
 
         var state = mapInput.stateMachine.GetState<MapPlacementState>();
         state.prefabToPlace = button.towerPrefab;
-        mapInput.stateMachine.ChangeState<MapPlacementState>();
+        mapInput.stateMachine.ChangeState<MapPlacementState>(true);
     }
 }

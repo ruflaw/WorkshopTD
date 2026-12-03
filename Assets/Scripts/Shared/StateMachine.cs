@@ -36,7 +36,7 @@ public class StateMachine<TContext>
         throw new Exception($"The state {typeof(TState).Name} wasn't registered in the StateMachine.");
     }
 
-    public void ChangeState<TState>() where TState : IState<TContext>
+    public void ChangeState<TState>(bool callEnterExitIfSameState = false) where TState : IState<TContext>
     {
         Type newStateType = typeof(TState);
         
@@ -45,7 +45,8 @@ public class StateMachine<TContext>
             throw new Exception($"The state {newStateType.Name} wasn't registered in the StateMachine.");
         }
 
-        if (CurrentState == newState) return;
+        if (!callEnterExitIfSameState && CurrentState == newState)
+            return;
 
         CurrentState?.Exit(_context);
         CurrentState = newState;

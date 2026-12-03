@@ -17,6 +17,10 @@ public class MapWaveManager : MonoBehaviour
     [SerializeField] private GameObject volPrefab; // ID 1
     [SerializeField] private GameObject tanPrefab; // ID 2
     [SerializeField] private GameObject fasPrefab; // ID 3
+    
+    [Header("Randomization Settings")]
+    [SerializeField] private Vector2 initialSpawnerDelayRange = new Vector2(0f, 1.5f);
+    [SerializeField] private Vector2 enemySpawnDelayRange = new Vector2(0.8f, 1.2f);
 
     private MapDataLoader dataLoader;
     private int maxNumberOfWaves = 0;
@@ -187,6 +191,11 @@ public class MapWaveManager : MonoBehaviour
 
     private IEnumerator SpawnWaveForSpawner(WaveSpawner spawner, Wave wave)
     {
+        // 1. Random initial delay so spawners don't all trigger on the exact same frame
+        float startDelay = UnityEngine.Random.Range(initialSpawnerDelayRange.x, initialSpawnerDelayRange.y);
+        if (startDelay > 0f)
+            yield return new WaitForSeconds(startDelay);
+
         var spawnerFace = spawner.GetClosestFace();
 
         foreach (GameObject enemyPrefab in wave.enemiesPrefabs)
@@ -195,7 +204,10 @@ public class MapWaveManager : MonoBehaviour
             foreach (var component in enemy.GetComponents<IEnemy>())
                 component.Init(dataLoader, spawnerFace);
 
-            yield return new WaitForSeconds(delayBetweenEnemies);
+            // 3. Randomize the interval between individual enemies
+            float nextEnemyDelay = delayBetweenEnemies * UnityEngine.Random.Range(enemySpawnDelayRange.x, enemySpawnDelayRange.y);
+            yield return new WaitForSeconds(nextEnemyDelay);
         }
     }
+
 }

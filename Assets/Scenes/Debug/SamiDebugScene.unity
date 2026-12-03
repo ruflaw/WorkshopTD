@@ -399,7 +399,11 @@ PrefabInstance:
     - target: {fileID: 2027460523889143028, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
       propertyPath: waveData
       value: 
-      objectReference: {fileID: 4900000, guid: bcc6a2b5ed1469341b22d7340cc082a7, type: 3}
+      objectReference: {fileID: 4900000, guid: 08955d02728c62146b51699b77c1daa9, type: 3}
+    - target: {fileID: 2027460523889143028, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
+      propertyPath: delayBetweenWaves
+      value: 15
+      objectReference: {fileID: 0}
     - target: {fileID: 2027460523889143028, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
       propertyPath: delayBetweenEnemies
       value: 0.7

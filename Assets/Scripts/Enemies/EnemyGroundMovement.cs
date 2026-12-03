@@ -35,7 +35,7 @@ public class EnemyGround : MonoBehaviour, IEnemy
 
         UpdateNextNeighborFace();
 
-        transform.position = targetFace.center;
+        transform.position = spawningFace.center;
 
         UpdateRotation(targetFace);
     }
