@@ -90,6 +90,7 @@ faces = list(bm.faces)
 face_centers = {}
 face_normals = {}
 face_vertices = {}
+face_sizes = {}
 
 for face in faces:
 
@@ -180,6 +181,17 @@ for face in faces:
     # north cross radial gives east.
     east = north.cross(radial).normalized()
 
+    # Calculate 2D bounding size (x = east/width, y = north/height) on the tangent plane
+    vert_coords = [blender_to_unity(world_matrix @ v.co) for v in face.verts]
+    east_projections = [(v - center).dot(east) for v in vert_coords]
+    north_projections = [(v - center).dot(north) for v in vert_coords]
+
+    face_sizes[face_id] = Vector((
+        max(east_projections) - min(east_projections),
+        max(north_projections) - min(north_projections)
+    ))
+
+
     # D. Assign candidates to directional sectors
     best_candidates = {
         direction: None
@@ -256,39 +268,35 @@ for face in faces:
 
 
 # Export Face Data
+# Update the Export Face Data loop to include "size"
 faces_data = []
-
 for face in faces:
-
     face_id = face.index
-
     center = face_centers[face_id]
-
     normal = face_normals[face_id]
+    size = face_sizes[face_id]
 
     faces_data.append({
-
         "faceId": face_id,
-
         "typeIndex": face.material_index,
-
         "center": {
             "x": round(center.x, 4),
             "y": round(center.y, 4),
             "z": round(center.z, 4)
         },
-
         "normal": {
             "x": round(normal.x, 4),
             "y": round(normal.y, 4),
             "z": round(normal.z, 4)
         },
-
+        "size": {
+            "x": round(size.x, 4),
+            "y": round(size.y, 4)
+        },
         "neighbors": directional_neighbors[face_id],
-
         "topologicalNeighbors": topological_neighbors[face_id]
-
     })
+
 
 
 # Export JSON

@@ -47,10 +47,9 @@ public class FaceData
     public int typeIndex;
     public Vector3 center;
     public Vector3 normal;
-
+    public Vector2 size;
     public FaceNeighbors neighbors;
     public List<int> topologicalNeighbors;
-
     public FaceState state;
 
     public int GetNeighbor(FaceDirection direction)
