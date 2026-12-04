@@ -14,7 +14,7 @@ public class MapDefaultState : IState<MapInput>
         if (context.ClickedAtPlaceableFace(out var closestFace))
         {
             if (closestFace.state.occupied)
-            {
+            {       
                 
             }
             else

@@ -48,7 +48,6 @@ public class MapInput : MonoBehaviour
     internal StateMachine<MapInput> stateMachine;
 
     internal MapInputCube inputCube;
-    internal MapInputCube placementCube;
 
     private void Start()
     {
@@ -59,14 +58,10 @@ public class MapInput : MonoBehaviour
         stateMachine.AddState(new MapUpgradeState());
         stateMachine.ChangeState<MapDefaultState>();
 
+        // Input & PopupMenu
         inputCube = Instantiate(inputCubePrefab).GetComponent<MapInputCube>();
         inputCube.state = MapInputCube.State.EmptyUnlocked;
-        
-        placementCube = Instantiate(inputCubePrefab).GetComponent<MapInputCube>();
-        placementCube.state = MapInputCube.State.Placement;
-
         placementPopupMenu = Instantiate(placementPopupMenuPrefab).GetComponent<PopupMenu>();
-
 
         if (cameraArm != null)
         {
@@ -139,9 +134,6 @@ public class MapInput : MonoBehaviour
     private void HandleZoom()
     {
         if (camera == null) return;
-
-        if (EventSystem.current.IsPointerOverGameObject())
-            return;
 
         Vector2 zoomInputVec = zoomAction.action.ReadValue<Vector2>();
         float zoomInput = zoomInputVec.y;
