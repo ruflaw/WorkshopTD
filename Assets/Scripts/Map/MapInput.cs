@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -7,6 +6,11 @@ public class MapInput : MonoBehaviour
 {
     [SerializeField] internal GameObject cameraArm;
     [SerializeField] internal Camera camera;
+    
+    [Header("Prefabs")]
+    [SerializeField] private GameObject inputCubePrefab;
+    [SerializeField] private GameObject placementPopupMenuPrefab;
+    internal PopupMenu placementPopupMenu;
 
     [Header("Orbit Actions")]
     [SerializeField] private InputActionReference mousePressOrbitAction;
@@ -43,13 +47,26 @@ public class MapInput : MonoBehaviour
 
     internal StateMachine<MapInput> stateMachine;
 
+    internal MapInputCube inputCube;
+    internal MapInputCube placementCube;
+
     private void Start()
     {
+        // StateMachine
         stateMachine = new StateMachine<MapInput>(this);
         stateMachine.AddState(new MapDefaultState());
         stateMachine.AddState(new MapPlacementState());
         stateMachine.AddState(new MapUpgradeState());
         stateMachine.ChangeState<MapDefaultState>();
+
+        inputCube = Instantiate(inputCubePrefab).GetComponent<MapInputCube>();
+        inputCube.state = MapInputCube.State.EmptyUnlocked;
+        
+        placementCube = Instantiate(inputCubePrefab).GetComponent<MapInputCube>();
+        placementCube.state = MapInputCube.State.Placement;
+
+        placementPopupMenu = Instantiate(placementPopupMenuPrefab).GetComponent<PopupMenu>();
+
 
         if (cameraArm != null)
         {
@@ -60,7 +77,8 @@ public class MapInput : MonoBehaviour
 
         if (camera != null)
         {
-            targetZoom = Mathf.Clamp(Mathf.Abs(camera.transform.localPosition.z), maxZoom, minZoom);
+            targetZoom = Mathf.Clamp(
+                Mathf.Abs(camera.transform.localPosition.z), maxZoom, minZoom);
         }
 
         mapDataLoader = GetComponent<MapDataLoader>();
@@ -93,14 +111,10 @@ public class MapInput : MonoBehaviour
 
         Vector2 rotationDelta = Vector2.zero;
 
-        
-        if (!EventSystem.current.IsPointerOverGameObject())
+        // Mouse Drag Orbit
+        if (mousePressOrbitAction.action.IsPressed() && Mouse.current != null)
         {
-            // Mouse Drag Orbit
-            if (mousePressOrbitAction.action.IsPressed() && Mouse.current != null)
-            {
-                rotationDelta += Mouse.current.delta.ReadValue() * mouseSensitivity;
-            }
+            rotationDelta += Mouse.current.delta.ReadValue() * mouseSensitivity;
         }
 
         // Controller Stick Orbit
@@ -149,21 +163,26 @@ public class MapInput : MonoBehaviour
     }
 
     // TODO: Move these in state files
-    public void PlaceObjectOnFace(GameObject gameObject, FaceData face)
+    public void PlaceObjectOnFace(GameObject gameObject, FaceData face, float verticalOffset = 0f)
     {
+        // Offset the target position outward along the face's normal
+        Vector3 targetPosition = face.center + (face.normal * verticalOffset);
+
         gameObject.transform.position = Vector3.Lerp(
             gameObject.transform.position,
-            face.center,
+            targetPosition,
             Time.deltaTime * objectPlacementLerpSpeed
         );
 
-        Vector3 poleAxis = Vector3.up; 
-        Vector3 tangentNorth = Vector3.ProjectOnPlane(poleAxis, face.normal).normalized;            
+        Vector3 poleAxis = Vector3.up;
+        Vector3 tangentNorth = Vector3.ProjectOnPlane(poleAxis, face.normal).normalized;
+
         if (tangentNorth != Vector3.zero)
         {
             gameObject.transform.rotation = Quaternion.LookRotation(tangentNorth, face.normal);
         }
     }
+
 
     public void PlaceObjectOnFaceInstantly(GameObject gameObject, FaceData face)
     {
@@ -183,5 +202,52 @@ public class MapInput : MonoBehaviour
             Vector3.zero,
             Time.deltaTime * objectPlacementInvalidLerpSpeed
         );
+    }
+
+    public bool ClickedAtPlaceableFace(out FaceData closestFace)
+    {
+        closestFace = null;
+
+        if (RaycastUtility.RaycastFromCameraToMouse(
+            camera,
+            out RaycastHit hit,
+            Mathf.Infinity,
+            sphereColliderLayer
+        ))
+        {
+            Vector3 hitPos = hit.point;
+            FaceData closest = mapDataLoader.GetClosestFace(hitPos);
+            
+            if (closest == null || closest.typeIndex != (int)FaceType.Placeable)
+            {
+                inputCube.targetScale = Vector3.zero;
+                return false;
+            }
+
+            inputCube.targetScale = new Vector3(
+                closest.size.x,
+                0.01f,
+                closest.size.y
+            );
+
+            PlaceObjectOnFace(
+                inputCube.gameObject, closest, 0.005f);
+            
+            if (EventSystem.current.IsPointerOverGameObject())
+                return false;
+            
+            if (placeAction.action.WasPressedThisFrame())
+            {
+                closestFace = closest;
+                return true;
+            }
+
+            return false;
+        }
+        else
+        {
+            inputCube.targetScale = Vector3.zero;
+            return false;
+        }
     }
 }

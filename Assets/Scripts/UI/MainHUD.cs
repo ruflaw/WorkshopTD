@@ -46,34 +46,34 @@ public class MainHUD : MonoBehaviour
 
     private void OnButtonClick(TowerButton button)
     {
-        if (button == null || button.towerPrefab == null) return;
+        // if (button == null || button.towerPrefab == null) return;
         
-        if (!button.towerPrefab.TryGetComponent<Tower>(out _))
-        {
-            Debug.LogError("The assigned prefab of the TowerButton pressed doesn't have the Tower component.");
-            return;
-        }
+        // if (!button.towerPrefab.TryGetComponent<Tower>(out _))
+        // {
+        //     Debug.LogError("The assigned prefab of the TowerButton pressed doesn't have the Tower component.");
+        //     return;
+        // }
 
-        int towerCost = button.towerPrefab.GetComponent<TowerCost>().cost;
+        // int towerCost = button.towerPrefab.GetComponent<TowerCost>().cost;
 
-        if (currencyManager.Amount < towerCost)
-        {
-            Debug.Log("Not enough currency to buy tower!");
-            // TODO: Handle not enough currency to buy tower.
-            return;
-        }
+        // if (currencyManager.Amount < towerCost)
+        // {
+        //     Debug.Log("Not enough currency to buy tower!");
+        //     // TODO: Handle not enough currency to buy tower.
+        //     return;
+        // }
 
-        var state = mapInput.stateMachine.GetState<MapPlacementState>();
-        if (mapInput.stateMachine.CurrentState is MapPlacementState)
-        {
-            if (state.prefabToPlace == button.towerPrefab)
-            {
-                mapInput.stateMachine.ChangeState<MapDefaultState>();
-                return;
-            }
-        }
+        // var state = mapInput.stateMachine.GetState<MapPlacementState>();
+        // if (mapInput.stateMachine.CurrentState is MapPlacementState)
+        // {
+        //     if (state.prefabToPlace == button.towerPrefab)
+        //     {
+        //         mapInput.stateMachine.ChangeState<MapDefaultState>();
+        //         return;
+        //     }
+        // }
 
-        state.prefabToPlace = button.towerPrefab;
-        mapInput.stateMachine.ChangeState<MapPlacementState>(true);
+        // state.prefabToPlace = button.towerPrefab;
+        // mapInput.stateMachine.ChangeState<MapPlacementState>(true);
     }
 }

@@ -1,0 +1,50 @@
+using UnityEngine;
+using System.Collections.Generic;
+
+public class MapInputCube : MonoBehaviour
+{
+    public enum State
+    {
+        EmptyUnlocked,
+        EmptyLocked,
+        Placement,
+        Occupied,
+    }
+
+    [SerializeField] private Dictionary<State, Material> materialDictionary;
+
+    public const float SCALE_TRANSITION_SPEED = 20f;
+
+    private MeshRenderer meshRenderer;
+
+    public Vector3 targetScale = Vector3.zero;
+
+    private State _state;
+    public State state
+    {
+        get => _state;
+        set
+        {
+            _state = value;
+            if (!didStart) return;
+
+            if (materialDictionary.TryGetValue(value, out var mat))
+                meshRenderer.material = mat;
+        }
+    }
+
+    public void Awake()
+    {
+        transform.localScale = targetScale;        
+        meshRenderer = GetComponent<MeshRenderer>();
+    }
+
+    public void Update()
+    {
+        transform.localScale = Vector3.Lerp(
+            transform.localScale,
+            targetScale,
+            Time.deltaTime * SCALE_TRANSITION_SPEED
+        );
+    }
+}

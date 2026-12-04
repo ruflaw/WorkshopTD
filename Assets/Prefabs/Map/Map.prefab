@@ -830,6 +830,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapDataLoader
   mapJsonFile: {fileID: 4900000, guid: 872901d0268ce684a85f0d42bd2cf500, type: 3}
+  defaultFacePopupMenuPrefab: {fileID: 6596795117464980327, guid: fd9471dd41e21d6458a499f97def9f26, type: 3}
   showDebugNodes: 1
   allowInPrefabIsolationMode: 0
 --- !u!114 &1297751055144866763
@@ -846,6 +847,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MapInput
   cameraArm: {fileID: 4261085407419628277}
   camera: {fileID: 8403384040014539875}
+  inputCubePrefab: {fileID: 1805202710221245857, guid: 4f359174adacaad438c1b1cd2fd3b88e, type: 3}
+  placementPopupMenuPrefab: {fileID: 6596795117464980327, guid: fd9471dd41e21d6458a499f97def9f26, type: 3}
   mousePressOrbitAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   orbitAction: {fileID: -1571503211467520809, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   zoomAction: {fileID: 4397429144919089724, guid: 052faaac586de48259a63d0c4782560b, type: 3}
