@@ -6,6 +6,7 @@ public class EnemyGround : MonoBehaviour, IEnemy
     [HideInInspector] public FaceData targetFace = null;
 
     [SerializeField] private float moveSpeed = 0.5f;
+    [SerializeField] private float turnSpeed = 10f; // Added for smooth turning
 
     private MapDataLoader dataLoader;
 
@@ -30,20 +31,17 @@ public class EnemyGround : MonoBehaviour, IEnemy
 
         visitedFaces.Clear();
         lastVisitedFace = -1;
-
         visitedFaces.Add(targetFace.faceId);
 
         UpdateNextNeighborFace();
 
         transform.position = spawningFace.center;
-
-        UpdateRotation(targetFace);
+        SnapRotationToTarget();
     }
 
     private void Update()
     {
-        if (targetFace == null || dataLoader == null)
-            return;
+        if (targetFace == null || dataLoader == null) return;
 
         transform.position = Vector3.MoveTowards(
             transform.position,
@@ -61,43 +59,27 @@ public class EnemyGround : MonoBehaviour, IEnemy
 
     private void UpdateNextNeighborFace()
     {
-        if (targetFace == null || targetFace.neighbors == null)
-            return;
-
-        if (targetFace.typeIndex == (int)FaceType.BaseAccess)
-            return;
-
-        FaceData previousFace = targetFace;
+        if (targetFace == null || targetFace.neighbors == null) return;
+        if (targetFace.typeIndex == (int)FaceType.BaseAccess) return;
 
         lastVisitedFace = targetFace.faceId;
 
-        // Search in the predefined directional order.
         foreach (FaceDirection direction in Directions)
         {
             int neighborId = targetFace.GetNeighbor(direction);
+            if (neighborId == -1) continue;
 
-            if (neighborId == -1)
-                continue;
+            if (visitedFaces.Contains(neighborId)) continue;
 
-            // Avoid revisiting faces.
-            if (visitedFaces.Contains(neighborId))
-                continue;
+            if (!dataLoader.FacesById.TryGetValue(neighborId, out FaceData nextFace)) continue;
 
-            if (!dataLoader.FacesById.TryGetValue(
-                neighborId, out FaceData nextFace))
-                continue;
-
-            // BaseAccess has priority over ordinary movement.
-            // Fortunately always upwards from the current face so this works just fine.
             if (nextFace.typeIndex == (int)FaceType.BaseAccess)
             {
                 MoveToFace(nextFace);
                 return;
             }
 
-            // Only walkable faces can be traversed.
-            if (nextFace.typeIndex != (int)FaceType.Walkable)
-                continue;
+            if (nextFace.typeIndex != (int)FaceType.Walkable) continue;
 
             MoveToFace(nextFace);
             return;
@@ -112,19 +94,28 @@ public class EnemyGround : MonoBehaviour, IEnemy
 
     private void UpdateMovementRotation()
     {
-        if (lastVisitedFace == -1)
-            return;
+        if (lastVisitedFace == -1) return;
+        if (!dataLoader.FacesById.TryGetValue(lastVisitedFace, out FaceData previousFace)) return;
 
-        if (!dataLoader.FacesById.TryGetValue(
-            lastVisitedFace, out FaceData previousFace))
-            return;
+        Vector3 startForward;
+        Vector3 targetForward;
 
-        Vector3 tangentNorth = GetTangentNorth(targetFace);
-        Vector3 previousTangentNorth = GetTangentNorth(previousFace);
+        // If heading to BaseAccess, aim upwards along the surface instead of along the path
+        if (targetFace.typeIndex == (int)FaceType.BaseAccess)
+        {
+            startForward = GetUpwardForward(previousFace);
+            targetForward = GetUpwardForward(targetFace);
+        }
+        else
+        {
+            Vector3 moveDirection = targetFace.center - previousFace.center;
+            if (moveDirection.sqrMagnitude < 0.0001f) return;
 
-        if (tangentNorth == Vector3.zero ||
-            previousTangentNorth == Vector3.zero)
-            return;
+            startForward = Vector3.ProjectOnPlane(moveDirection, previousFace.normal).normalized;
+            targetForward = Vector3.ProjectOnPlane(moveDirection, targetFace.normal).normalized;
+        }
+
+        if (startForward == Vector3.zero || targetForward == Vector3.zero) return;
 
         float percentPosition = Mathf.Clamp01(
             MathUtility.GetPercentageBetween(
@@ -134,51 +125,42 @@ public class EnemyGround : MonoBehaviour, IEnemy
             )
         );
 
-        Quaternion startRotation = Quaternion.LookRotation(
-            previousTangentNorth,
-            previousFace.normal
-        );
+        Quaternion startRotation = Quaternion.LookRotation(startForward, previousFace.normal);
+        Quaternion targetRotation = Quaternion.LookRotation(targetForward, targetFace.normal);
+        Quaternion desiredRotation = Quaternion.Slerp(startRotation, targetRotation, percentPosition);
 
-        Quaternion targetRotation = Quaternion.LookRotation(
-            tangentNorth,
-            targetFace.normal
-        );
-
-        transform.rotation = Quaternion.Slerp(
-            startRotation,
-            targetRotation,
-            percentPosition
-        );
-    }
-    
-    private void UpdateRotation(FaceData face)
-    {
-        Vector3 tangentNorth = GetTangentNorth(face);
-
-        if (tangentNorth == Vector3.zero)
-            return;
-
-        transform.rotation = Quaternion.LookRotation(
-            tangentNorth,
-            face.normal
-        );
+        transform.rotation = Quaternion.Slerp(transform.rotation, desiredRotation, turnSpeed * Time.deltaTime);
     }
 
-    private Vector3 GetTangentNorth(FaceData face)
+    private void SnapRotationToTarget()
     {
-        Vector3 tangentNorth = Vector3.ProjectOnPlane(
-            Vector3.up,
-            face.normal
-        ).normalized;
+        Vector3 forward;
 
-        if (tangentNorth.sqrMagnitude < 0.001f)
+        if (targetFace.typeIndex == (int)FaceType.BaseAccess)
         {
-            tangentNorth = Vector3.ProjectOnPlane(
-                Vector3.forward,
-                face.normal
-            ).normalized;
+            forward = GetUpwardForward(targetFace);
+        }
+        else
+        {
+            Vector3 moveDirection = targetFace.center - transform.position;
+            forward = Vector3.ProjectOnPlane(moveDirection, targetFace.normal).normalized;
         }
 
-        return tangentNorth;
+        if (forward == Vector3.zero)
+        {
+            forward = Vector3.ProjectOnPlane(Vector3.forward, targetFace.normal).normalized;
+        }
+
+        transform.rotation = Quaternion.LookRotation(forward, targetFace.normal);
+    }
+
+    private Vector3 GetUpwardForward(FaceData face)
+    {
+        Vector3 upward = Vector3.ProjectOnPlane(Vector3.up, face.normal).normalized;
+        if (upward.sqrMagnitude < 0.001f)
+        {
+            upward = Vector3.ProjectOnPlane(Vector3.forward, face.normal).normalized;
+        }
+        return upward;
     }
 }
