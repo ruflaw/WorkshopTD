@@ -64,6 +64,15 @@ public class MainHUD : MonoBehaviour
         }
 
         var state = mapInput.stateMachine.GetState<MapPlacementState>();
+        if (mapInput.stateMachine.CurrentState is MapPlacementState)
+        {
+            if (state.prefabToPlace == button.towerPrefab)
+            {
+                mapInput.stateMachine.ChangeState<MapDefaultState>();
+                return;
+            }
+        }
+
         state.prefabToPlace = button.towerPrefab;
         mapInput.stateMachine.ChangeState<MapPlacementState>(true);
     }
