@@ -15,7 +15,16 @@ public class ShortcutButton : MonoBehaviour
         if (spawnAction != null && spawnAction.action != null)
         {
             string buttonName = spawnAction.action.GetBindingDisplayString();
-            shortcutText.text = buttonName;
+            string prefabName = "";
+            #if UNITY_EDITOR
+            if (prefabToSpawn != null)
+            {
+                var cost = prefabToSpawn.GetComponent<TowerCost>().cost;
+                prefabName = prefabToSpawn.name + " " + cost + "$ ";
+            }
+            #endif
+
+            shortcutText.text = prefabName + "(" + buttonName + ")";
         }
     }
 }
