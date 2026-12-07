@@ -9,6 +9,11 @@ public class MapWaveManager : MonoBehaviour
 
     [SerializeField] private WaveSpawner[] spawners = new WaveSpawner[SPAWNER_COUNT];
     [SerializeField] private TextAsset waveData;
+    
+    [Header("Wave Settings")]
+    [Tooltip("1-based wave number to start on (e.g., 1 = first wave, 5 = fifth wave).")]
+    [Min(1)]
+    [SerializeField] private int startingWave = 1;
     [SerializeField] private float delayBetweenEnemies = 0.1f;
     [SerializeField] private float delayBetweenWaves = 10f;
 
@@ -17,7 +22,7 @@ public class MapWaveManager : MonoBehaviour
     [SerializeField] private GameObject volPrefab; // ID 1
     [SerializeField] private GameObject tanPrefab; // ID 2
     [SerializeField] private GameObject fasPrefab; // ID 3
-    
+
     [Header("Randomization Settings")]
     [SerializeField] private Vector2 initialSpawnerDelayRange = new Vector2(0f, 1.5f);
     [SerializeField] private Vector2 enemySpawnDelayRange = new Vector2(0.8f, 1.2f);
@@ -42,6 +47,10 @@ public class MapWaveManager : MonoBehaviour
     {
         if (spawners == null || spawners.Length != SPAWNER_COUNT)
             Array.Resize(ref spawners, SPAWNER_COUNT);
+
+        // Ensure startingWave never drops below 1 in the Inspector
+        if (startingWave < 1)
+            startingWave = 1;
     }
 
     private void LoadWaveDataIntoSpawners()
@@ -61,7 +70,7 @@ public class MapWaveManager : MonoBehaviour
 
         if (firstDataRow == -1)
         {
-            Debug.LogError("Could not find 'Vague;S1...' header row in waveData CSV.");
+            Debug.LogError("Could not find Vague;S1... header row in waveData CSV.");
             return;
         }
 
@@ -95,7 +104,8 @@ public class MapWaveManager : MonoBehaviour
             }
 
             // Skip empty wave rows (e.g., Waves 16-25)
-            if (!hasAnySpawnerData) continue;
+            if (!hasAnySpawnerData)
+                continue;
 
             validWaveCount++;
 
@@ -103,8 +113,8 @@ public class MapWaveManager : MonoBehaviour
             {
                 int colIndex = s + 1; // S1 is col 1, S2 is col 2, ..., S9 is col 9
                 string sequence = colIndex < cols.Length ? cols[colIndex].Trim() : string.Empty;
-
                 GameObject[] orderedPrefabs = ParseSequenceToPrefabs(sequence);
+
                 Wave wave = new Wave { enemiesPrefabs = orderedPrefabs };
                 spawnerWaves[s].Add(wave);
             }
@@ -142,7 +152,7 @@ public class MapWaveManager : MonoBehaviour
                 }
                 else
                 {
-                    Debug.LogWarning($"No prefab assigned or unknown enemy ID '{enemyId}' in sequence '{sequence}'.");
+                    Debug.LogWarning($"No prefab assigned or unknown enemy ID {enemyId} in sequence '{sequence}'.");
                 }
             }
         }
@@ -164,7 +174,15 @@ public class MapWaveManager : MonoBehaviour
 
     private IEnumerator StartAllWaves()
     {
-        for (int i = 0; i < maxNumberOfWaves; ++i)
+        // Convert 1-based Inspector input to 0-based array index and clamp within valid bounds
+        int startIndex = Mathf.Clamp(startingWave - 1, 0, maxNumberOfWaves - 1);
+
+        if (startingWave > maxNumberOfWaves)
+        {
+            Debug.LogWarning($"Starting wave ({startingWave}) exceeds total loaded waves ({maxNumberOfWaves}). Clamping to wave {maxNumberOfWaves}.");
+        }
+
+        for (int i = startIndex; i < maxNumberOfWaves; ++i)
         {
             StartWave(i);
             yield return new WaitForSeconds(delayBetweenWaves);
@@ -184,7 +202,7 @@ public class MapWaveManager : MonoBehaviour
             if (spawner.waves[waveIndex].enemiesPrefabs == null || spawner.waves[waveIndex].enemiesPrefabs.Length == 0)
                 continue;
 
-            Debug.Log($"Starting wave index={waveIndex} on {spawner.name}");
+            Debug.Log($"Starting wave {waveIndex + 1} (index={waveIndex}) on {spawner.name}");
             StartCoroutine(SpawnWaveForSpawner(spawner, spawner.waves[waveIndex]));
         }
     }
@@ -209,5 +227,4 @@ public class MapWaveManager : MonoBehaviour
             yield return new WaitForSeconds(nextEnemyDelay);
         }
     }
-
 }

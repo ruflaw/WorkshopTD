@@ -16,7 +16,20 @@ public class Health : MonoBehaviour
     public event Action<float> OnDamageTaken; // Float is the damage amount
     public event Action<float> HealthChanged; // Float is the new health value
 
-    private float currentHealth;
+    private float _currentHealth;
+
+    public float currentHealth
+    {
+        get => _currentHealth;
+        set
+        {
+            _currentHealth = Mathf.Clamp(value, 0f, maxHealth);
+            HealthChanged?.Invoke(_currentHealth);
+            
+            if (_currentHealth == 0f)        
+                OnDeath?.Invoke();
+        }
+    }
 
     public void Start()
     {
@@ -27,12 +40,12 @@ public class Health : MonoBehaviour
     {
         if (!IsAlive) return;
 
-        currentHealth = Mathf.Max(0f, currentHealth - damage);
-        
-        HealthChanged?.Invoke(currentHealth);
+        currentHealth -= damage;
         OnDamageTaken?.Invoke(damage);
-        
-        if (currentHealth == 0f)        
-            OnDeath?.Invoke();
+    }
+
+    public void Kill()
+    {
+        TakeDamage(99999999999);
     }
 }

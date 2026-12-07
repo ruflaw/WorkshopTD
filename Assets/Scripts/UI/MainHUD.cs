@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class MainHUD : MonoBehaviour
 {
@@ -53,24 +52,20 @@ public class MainHUD : MonoBehaviour
 
             if (button.spawnAction.action.WasPressedThisFrame())
             {
-
                 var spawnedInstance = Instantiate(button.prefabToSpawn);
                 int cost = spawnedInstance.GetComponent<TowerCost>().cost;
                 
-                if (cost >= currencyManager.Amount)
+                if (cost > currencyManager.Amount || button.facePlaceable && aimedFace.state.occupiedBy != null)
+                {
+                    Destroy(spawnedInstance);
                     break;
+                }
 
                 currencyManager.Add(-cost);
-
                 if (button.facePlaceable)
                 {
-                    if (aimedFace.state.occupiedBy != null)
-                    {
-                        
-                    }
-
-                    mapInput.PlaceObjectOnFaceInstantly(spawnedInstance, aimedFace);           
-
+                    aimedFace.state.occupiedBy = spawnedInstance;
+                    mapInput.PlaceObjectOnFaceInstantly(spawnedInstance, aimedFace);
                 }
                 else
                 {

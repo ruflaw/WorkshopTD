@@ -192,6 +192,7 @@ GameObject:
   - component: {fileID: 965055539560716286}
   - component: {fileID: 2584526441902792259}
   - component: {fileID: 3697154052791444899}
+  - component: {fileID: 1890849442612379754}
   m_Layer: 0
   m_Name: EnemyBasic
   m_TagString: Untagged
@@ -234,6 +235,7 @@ MonoBehaviour:
     typeIndex: 0
     center: {x: 0, y: 0, z: 0}
     normal: {x: 0, y: 0, z: 0}
+    size: {x: 0, y: 0}
     neighbors:
       N: -1
       NE: -1
@@ -245,9 +247,10 @@ MonoBehaviour:
       NW: -1
     topologicalNeighbors: 
     state:
-      occupied: 0
+      occupiedBy: {fileID: 0}
       wired: 0
   moveSpeed: 0.1
+  turnSpeed: 10
 --- !u!114 &965055539560716286
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -286,6 +289,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CurrencyOnDeath
   amountToDrop: 100
+--- !u!114 &1890849442612379754
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1859528017594372940}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 718fd829c8bd1b243832edb1942e0482, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DamageMapOnDeath
+  damage: 10
 --- !u!1 &4620692572687133800
 GameObject:
   m_ObjectHideFlags: 0

@@ -9,19 +9,16 @@ public class EnemyGround : MonoBehaviour, IEnemy
     [SerializeField] private float turnSpeed = 10f; // Added for smooth turning
 
     private MapDataLoader dataLoader;
-
     private int lastVisitedFace = -1;
-
     private HashSet<int> visitedFaces = new HashSet<int>();
 
-    // Preferred movement directions.
-    // N -> NE -> E -> SE -> S -> SW -> W -> NW
+    // Priority order: North -> East -> West -> South
     private static readonly FaceDirection[] Directions =
     {
         FaceDirection.N,
         FaceDirection.E,
-        FaceDirection.S,
         FaceDirection.W,
+        FaceDirection.S,
     };
 
     public void Init(MapDataLoader dataLoader, FaceData spawningFace)
@@ -49,6 +46,13 @@ public class EnemyGround : MonoBehaviour, IEnemy
             moveSpeed * Time.deltaTime
         );
 
+        // Destroy & damages map if reached the target on BaseAccess face.
+        if (transform.position == targetFace.center && targetFace.typeIndex == (int)FaceType.BaseAccess)
+        {
+            GetComponent<DamageMapOnDeath>().enabled = true;
+            GetComponent<Health>().Kill();
+        }
+
         UpdateMovementRotation();
 
         if (transform.position == targetFace.center)
@@ -69,6 +73,7 @@ public class EnemyGround : MonoBehaviour, IEnemy
             int neighborId = targetFace.GetNeighbor(direction);
             if (neighborId == -1) continue;
 
+            // Skip already visited faces
             if (visitedFaces.Contains(neighborId)) continue;
 
             if (!dataLoader.FacesById.TryGetValue(neighborId, out FaceData nextFace)) continue;

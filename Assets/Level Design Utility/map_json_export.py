@@ -179,7 +179,8 @@ for face in faces:
 
     # Unity handedness:
     # north cross radial gives east.
-    east = north.cross(radial).normalized()
+    # east = north.cross(radial).normalized()
+    east = radial.cross(north).normalized()
 
     # Calculate 2D bounding size (x = east/width, y = north/height) on the tangent plane
     vert_coords = [blender_to_unity(world_matrix @ v.co) for v in face.verts]
