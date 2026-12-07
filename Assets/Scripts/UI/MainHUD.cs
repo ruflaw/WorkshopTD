@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -5,12 +6,12 @@ using UnityEngine.UI;
 public class MainHUD : MonoBehaviour
 {
     [SerializeField] private MapCurrencyManager currencyManager;
-    [SerializeField] private GameObject towerButtonsContainer;
 
     [Header("Labels")]
     [SerializeField] private TextMeshProUGUI currencyLabel;
 
     private MapInput mapInput;
+    [SerializeField ]private List<ShortcutButton> shortcutButtons;
 
     public void Awake()
     {
@@ -18,15 +19,9 @@ public class MainHUD : MonoBehaviour
         mapInput = currencyManager.gameObject.GetComponent<MapInput>();
     }
 
-    public void Start()
+    private void Start()
     {
         UpdateCurrencyLabel(currencyManager.Amount);
-
-        foreach (var towerButton in GetComponentsInChildren<TowerButton>())
-        {
-            towerButton.GetComponent<Button>().onClick.AddListener(
-                () => OnButtonClick(towerButton));
-        }
     }
 
     public void OnEnable()
@@ -39,12 +34,59 @@ public class MainHUD : MonoBehaviour
         currencyManager.CurrencyChanged -= UpdateCurrencyLabel;
     }
 
+    private void Update()
+    {
+        FaceData aimedFace = mapInput.CurrentAimedFace;
+        if (aimedFace == null) return;
+        if (aimedFace.typeIndex != (int)FaceType.Placeable) return;
+
+        foreach (var button in shortcutButtons)
+        {
+            if (!button.enabled)
+                continue;
+
+            if (button.prefabToSpawn == null)
+            {
+                Debug.LogWarning("ShortcutButton doesn't have a prefab to spawn assigned.");
+                continue;
+            }
+
+            if (button.spawnAction.action.WasPressedThisFrame())
+            {
+
+                var spawnedInstance = Instantiate(button.prefabToSpawn);
+                int cost = spawnedInstance.GetComponent<TowerCost>().cost;
+                
+                if (cost >= currencyManager.Amount)
+                    break;
+
+                currencyManager.Add(-cost);
+
+                if (button.facePlaceable)
+                {
+                    if (aimedFace.state.occupiedBy != null)
+                    {
+                        
+                    }
+
+                    mapInput.PlaceObjectOnFaceInstantly(spawnedInstance, aimedFace);           
+
+                }
+                else
+                {
+                    
+                }
+                break;
+            }
+        }
+    }
+
     private void UpdateCurrencyLabel(int amount)
     {
         currencyLabel.text = amount.ToString();
     }
 
-    private void OnButtonClick(TowerButton button)
+    private void OnButtonClick(int button)
     {
         // if (button == null || button.towerPrefab == null) return;
         

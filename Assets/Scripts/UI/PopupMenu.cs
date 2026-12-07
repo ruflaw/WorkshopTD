@@ -9,6 +9,7 @@ public class PopupMenu : MonoBehaviour
     [HideInInspector] public bool visible = false;
 
     private const float POPUP_TRANSLATION_SPEED = 600f;
+    private const float SCALE_TRANSITION_SPEED = 20f;
 
     private void Start()
     {
@@ -20,14 +21,14 @@ public class PopupMenu : MonoBehaviour
         rootRectTransform.localScale = Vector3.MoveTowards(
             rootRectTransform.localScale,
             visible ? Vector3.one : Vector3.zero,
-            MapDefaultState.SCALE_TRANSITION_SPEED * Time.deltaTime
+            SCALE_TRANSITION_SPEED * Time.deltaTime
         );
 
         Vector3 screenPos = Camera.main.WorldToScreenPoint(target3DPosition);  
         rootRectTransform.position = Vector3.Lerp(
             rootRectTransform.position,
             screenPos + screenOffset,
-            MapDefaultState.SCALE_TRANSITION_SPEED * 1.5f * Time.deltaTime
+            SCALE_TRANSITION_SPEED * 1.5f * Time.deltaTime
         );
     }
 }

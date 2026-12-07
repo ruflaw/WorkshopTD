@@ -16,7 +16,7 @@ public class MapFaceNode : MonoBehaviour
         switch ((FaceType)data.typeIndex)
         {
             case FaceType.Placeable:
-                baseColor = data.state.occupied ? Color.orange : Color.white;
+                baseColor = (data.state.occupiedBy != null) ? Color.orange : Color.white;
                 break;
 
             case FaceType.Walkable:

@@ -75,7 +75,7 @@ public class FaceData
 [System.Serializable]
 public class FaceState
 {
-    public bool occupied = false;
+    public GameObject occupiedBy = null;
     public bool wired = false;
 }
 

@@ -45,19 +45,13 @@ public class MapInput : MonoBehaviour
 
     internal MapDataLoader mapDataLoader;
 
-    internal StateMachine<MapInput> stateMachine;
-
     internal MapInputCube inputCube;
+
+    private FaceData currentAimedFace = null;
+    public FaceData CurrentAimedFace => currentAimedFace;
 
     private void Start()
     {
-        // StateMachine
-        stateMachine = new StateMachine<MapInput>(this);
-        stateMachine.AddState(new MapDefaultState());
-        stateMachine.AddState(new MapPlacementState());
-        stateMachine.AddState(new MapUpgradeState());
-        stateMachine.ChangeState<MapDefaultState>();
-
         // Input & PopupMenu
         inputCube = Instantiate(inputCubePrefab).GetComponent<MapInputCube>();
         inputCube.state = MapInputCube.State.EmptyUnlocked;
@@ -97,7 +91,7 @@ public class MapInput : MonoBehaviour
     {
         HandleOrbit();
         HandleZoom();
-        stateMachine.Update();
+        HandleFaceSelection();        
     }
 
     private void HandleOrbit()
@@ -154,6 +148,45 @@ public class MapInput : MonoBehaviour
         camera.fieldOfView = Mathf.Lerp(minFov, maxFov, zoomPercent);
     }
 
+    private void HandleFaceSelection()
+    {
+        currentAimedFace = null;
+
+        if (RaycastUtility.RaycastFromCameraToMouse(
+            camera,
+            out RaycastHit hit,
+            Mathf.Infinity,
+            sphereColliderLayer
+        ))
+        {
+            Vector3 hitPos = hit.point;
+            FaceData closest = mapDataLoader.GetClosestFace(hitPos);
+            
+            if (closest == null || closest.typeIndex != (int)FaceType.Placeable)
+            {
+                inputCube.targetScale = Vector3.zero;
+                return;
+            }
+
+            currentAimedFace = closest;
+            inputCube.targetScale = new Vector3(
+                closest.size.x,
+                0.01f,
+                closest.size.y
+            );
+
+            PlaceObjectOnFace( inputCube.gameObject, closest, 0.005f);
+            
+            // if (EventSystem.current.IsPointerOverGameObject())
+            //     return;
+            
+        }
+        else
+        {
+            inputCube.targetScale = Vector3.zero;
+        }
+    }
+
     // TODO: Move these in state files
     public void PlaceObjectOnFace(GameObject gameObject, FaceData face, float verticalOffset = 0f)
     {
@@ -194,52 +227,5 @@ public class MapInput : MonoBehaviour
             Vector3.zero,
             Time.deltaTime * objectPlacementInvalidLerpSpeed
         );
-    }
-
-    public bool ClickedAtPlaceableFace(out FaceData closestFace)
-    {
-        closestFace = null;
-
-        if (RaycastUtility.RaycastFromCameraToMouse(
-            camera,
-            out RaycastHit hit,
-            Mathf.Infinity,
-            sphereColliderLayer
-        ))
-        {
-            Vector3 hitPos = hit.point;
-            FaceData closest = mapDataLoader.GetClosestFace(hitPos);
-            
-            if (closest == null || closest.typeIndex != (int)FaceType.Placeable)
-            {
-                inputCube.targetScale = Vector3.zero;
-                return false;
-            }
-
-            inputCube.targetScale = new Vector3(
-                closest.size.x,
-                0.01f,
-                closest.size.y
-            );
-
-            PlaceObjectOnFace(
-                inputCube.gameObject, closest, 0.005f);
-            
-            if (EventSystem.current.IsPointerOverGameObject())
-                return false;
-            
-            if (placeAction.action.WasPressedThisFrame())
-            {
-                closestFace = closest;
-                return true;
-            }
-
-            return false;
-        }
-        else
-        {
-            inputCube.targetScale = Vector3.zero;
-            return false;
-        }
     }
 }
