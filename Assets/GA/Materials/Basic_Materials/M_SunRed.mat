@@ -7,7 +7,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: M_Test 1
+  m_Name: M_SunRed
   m_Shader: {fileID: -6465566751694194690, guid: 4c61b721ba772074ea3ffe347a42dc63, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -73,7 +73,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Sun_Texture:
-        m_Texture: {fileID: 2800000, guid: 00644b1918cc9294687ce942a8b40a2f, type: 3}
+        m_Texture: {fileID: 2800000, guid: feed1eeb37e1c824cab0d107950c0c78, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - unity_Lightmaps:
@@ -132,11 +132,11 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
-    - _Base_Color: {r: 0.8349056, g: 0.8742138, b: 1, a: 1}
+    - _Base_Color: {r: 1, g: 0.5841443, b: 0.2028302, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0.6886792, g: 0.24363652, b: 0.24363652, a: 1}
     - _Emissive_Color: {r: 0.27843142, g: 0.4998158, b: 1, a: 1}
-    - _Frenel_Color: {r: 0.1745283, g: 0.5297948, b: 1, a: 1}
+    - _Frenel_Color: {r: 1, g: 0.2711608, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

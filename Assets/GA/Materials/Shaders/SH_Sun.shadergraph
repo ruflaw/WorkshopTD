@@ -4491,8 +4491,8 @@
     "m_ObjectId": "b5a469f03cf24fb896f11c8382e011b0",
     "m_Title": "Base Color",
     "m_Position": {
-        "x": -4344.00048828125,
-        "y": 425.9998779296875
+        "x": -4343.99951171875,
+        "y": 426.00006103515625
     }
 }
 
@@ -4579,8 +4579,8 @@
     "m_ObjectId": "b9f2713bc4344a4d841c986391218cba",
     "m_Title": "Vertex Position",
     "m_Position": {
-        "x": -2060.000244140625,
-        "y": -582.0
+        "x": -2060.0,
+        "y": -581.9999389648438
     }
 }
 
@@ -5339,7 +5339,7 @@
     "m_AlphaMode": 0,
     "m_RenderFace": 2,
     "m_AlphaClip": true,
-    "m_CastShadows": true,
+    "m_CastShadows": false,
     "m_ReceiveShadows": true,
     "m_DisableTint": false,
     "m_Sort3DAs2DCompatible": false,
@@ -5586,8 +5586,8 @@
     "m_ObjectId": "ef97f27e930443d7952910c6c41809b8",
     "m_Title": "emissive",
     "m_Position": {
-        "x": -1894.00048828125,
-        "y": 827.9995727539063
+        "x": -1894.0,
+        "y": 828.0000610351563
     }
 }
 
