@@ -91,8 +91,11 @@ public class MapInput : MonoBehaviour
         HandleFaceSelection();        
     }
 
+    private bool currentlyOrbitingCam = false;
+
     private void HandleOrbit()
     {
+        currentlyOrbitingCam = false;
         if (cameraArm == null) return;
 
         Vector2 rotationDelta = Vector2.zero;
@@ -100,6 +103,7 @@ public class MapInput : MonoBehaviour
         // Mouse Drag Orbit
         if (mousePressOrbitAction.action.IsPressed() && Mouse.current != null)
         {
+            currentlyOrbitingCam = true;
             rotationDelta += Mouse.current.delta.ReadValue() * mouseSensitivity;
         }
 
@@ -107,6 +111,7 @@ public class MapInput : MonoBehaviour
         Vector2 stickInput = orbitAction.action.ReadValue<Vector2>();
         if (stickInput.sqrMagnitude > 0.001f)
         {
+            currentlyOrbitingCam = true;
             rotationDelta += stickInput * (controllerSensitivity * Time.deltaTime);
         }
 
@@ -148,6 +153,12 @@ public class MapInput : MonoBehaviour
     private void HandleFaceSelection()
     {
         currentAimedFace = null;
+
+        if (currentlyOrbitingCam)
+        {
+            inputCube.targetScale = Vector3.zero;
+            return;
+        }
 
         if (RaycastUtility.RaycastFromCameraToMouse(
             camera,

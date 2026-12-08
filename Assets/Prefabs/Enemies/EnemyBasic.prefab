@@ -248,7 +248,6 @@ MonoBehaviour:
     topologicalNeighbors: 
     state:
       occupiedBy: {fileID: 0}
-      wired: 0
   moveSpeed: 0.1
   turnSpeed: 10
 --- !u!114 &965055539560716286
@@ -288,7 +287,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39f05660146b83b44b6cfbeafb2ac2d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CurrencyOnDeath
-  amountToDrop: 100
+  amountToDrop: 30
 --- !u!114 &1890849442612379754
 MonoBehaviour:
   m_ObjectHideFlags: 0

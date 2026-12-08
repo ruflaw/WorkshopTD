@@ -9,13 +9,16 @@ public class MainHUD : MonoBehaviour
     [Header("Labels")]
     [SerializeField] private TextMeshProUGUI currencyLabel;
 
+    [SerializeField] private List<ShortcutButton> shortcutButtons;
+
     private MapInput mapInput;
-    [SerializeField ]private List<ShortcutButton> shortcutButtons;
+    private MapDataLoader dataLoader;
 
     public void Awake()
     {
         // ugly ahh dependency but works.
         mapInput = currencyManager.gameObject.GetComponent<MapInput>();
+        dataLoader = currencyManager.gameObject.GetComponent<MapDataLoader>();
     }
 
     private void Start()
@@ -61,7 +64,6 @@ public class MainHUD : MonoBehaviour
                     break;
                 }
 
-                currencyManager.Add(-cost);
                 if (button.facePlaceable)
                 {
                     if (!aimedFace.state.wired)
@@ -70,12 +72,57 @@ public class MainHUD : MonoBehaviour
                         continue;
                     }
 
+                    // ------ 3X3 Expansion
+                    //if (spawnedInstance.TryGetComponent<ExpansionTower>(out _))
+                    //{
+                    //    foreach (FaceDirection direction in System.Enum.GetValues(typeof(FaceDirection)))
+                    //    {
+                    //        int neighborId = aimedFace.GetNeighbor(direction);
+
+                    //        if (neighborId == -1)
+                    //            continue;
+
+                    //        if (dataLoader.FacesById.TryGetValue(neighborId, out FaceData neighbor))
+                    //        {
+                    //            neighbor.state.wired = true;
+                    //        }
+                    //    }
+                    //}
+
+                    // ------ 5X5 Expansion
+                    if (spawnedInstance.TryGetComponent<ExpansionTower>(out _))
+                    {
+                        foreach (FaceDirection direction in System.Enum.GetValues(typeof(FaceDirection)))
+                        {
+                            int neighborId = aimedFace.GetNeighbor(direction);
+
+                            if (!dataLoader.FacesById.TryGetValue(neighborId, out FaceData neighbor))
+                                continue;
+
+                            neighbor.state.wired = true;
+
+                            foreach (FaceDirection subDirection in System.Enum.GetValues(typeof(FaceDirection)))
+                            {
+                                int subNeighborId = neighbor.GetNeighbor(subDirection);
+
+                                if (dataLoader.FacesById.TryGetValue(subNeighborId, out FaceData subNeighbor))
+                                {
+                                    subNeighbor.state.wired = true;
+                                }
+                            }
+                        }
+
+                        aimedFace.state.wired = true;
+                    }
+
+                    currencyManager.Add(-cost);
                     aimedFace.state.occupiedBy = spawnedInstance;
+                    aimedFace.state.RefreshVisual();
                     mapInput.PlaceObjectOnFaceInstantly(spawnedInstance, aimedFace);
                 }
                 else
                 {
-                    
+                    //currencyManager.Add(-cost);
                 }
                 break;
             }

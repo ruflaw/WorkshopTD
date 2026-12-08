@@ -76,7 +76,42 @@ public class FaceData
 public class FaceState
 {
     public GameObject occupiedBy = null;
-    public bool wired = false;
+
+    private bool _wired = false;
+
+    private MapFaceVisual _visualInstance;
+
+    public MapFaceVisual VisualInstance
+    {
+        get => _visualInstance;
+        set
+        {
+            _visualInstance = value;
+            RefreshVisual();
+        }
+    }
+
+    public bool wired
+    {
+        get => _wired;
+        set
+        {
+            if (_wired == value)
+                return;
+
+            _wired = value;
+
+            RefreshVisual();
+        }
+    }
+
+    public void RefreshVisual()
+    {
+        if (_visualInstance != null)
+        {
+            _visualInstance.SetWired(_wired, occupiedBy);
+        }
+    }
 }
 
 public enum FaceType : int
@@ -102,6 +137,12 @@ public class MapDataLoader : MonoBehaviour
     [Header("Editor Debug")]
     [SerializeField] private bool showDebugNodes = true;
     [SerializeField] private bool allowInPrefabIsolationMode = false;
+
+    [Header("Face Visuals")]
+    [SerializeField] private GameObject faceVisualPrefab;
+    [SerializeField] private float faceVisualOffset = 0.01f;
+
+    private Transform _faceVisualContainer;
 
     // Fast O(1) lookup by face ID for pathfinding and gameplay
     public Dictionary<int, FaceData> FacesById { get; private set; } = new Dictionary<int, FaceData>();
@@ -153,7 +194,8 @@ public class MapDataLoader : MonoBehaviour
 
     private void RefreshEditorNodes()
     {
-        if (this == null) return;
+        if (this == null || !isActiveAndEnabled)
+            return;
 
         if (!IsValidTargetForDebugNodes())
         {
@@ -161,7 +203,11 @@ public class MapDataLoader : MonoBehaviour
             return;
         }
 
-        TryLoadMap();
+        // Do not reload an existing runtime map.
+        if (!Application.IsPlaying(gameObject) || CurrentMap == null)
+        {
+            TryLoadMap();
+        }
 
         if (showDebugNodes)
             GenerateDebugNodes();
@@ -184,6 +230,8 @@ public class MapDataLoader : MonoBehaviour
 
     private void LoadMap(string jsonText)
     {
+        ClearFaceVisuals();
+
         CurrentMap = JsonUtility.FromJson<MapData>(jsonText);
 
         FacesById.Clear();
@@ -213,6 +261,9 @@ public class MapDataLoader : MonoBehaviour
         }
 
         InitializeWiredRows();
+
+        if (Application.IsPlaying(gameObject))
+            GenerateFaceVisuals();
 
         Debug.Log(
             $"Loaded map {CurrentMap.meshName} " +
@@ -246,6 +297,95 @@ public class MapDataLoader : MonoBehaviour
             // Wire only the first N rows.
             face.state.wired = currentRow < initialWiredRows;
         }
+    }
+
+    private void GenerateFaceVisuals()
+    {
+        ClearFaceVisuals();
+
+        if (faceVisualPrefab == null)
+        {
+            Debug.LogError("Face Visual Prefab is not assigned!", this);
+            return;
+        }
+
+        if (CurrentMap == null || CurrentMap.faces == null)
+        {
+            Debug.LogError("No map data available!", this);
+            return;
+        }
+
+        _faceVisualContainer =
+            new GameObject("FaceVisuals").transform;
+
+        if (!Application.IsPlaying(gameObject))
+        {
+            _faceVisualContainer.gameObject.hideFlags =
+                HideFlags.DontSave;
+        }
+
+        _faceVisualContainer.SetParent(transform, false);
+
+        foreach (FaceData face in CurrentMap.faces)
+        {
+            if (face.typeIndex != (int)FaceType.Placeable) continue;
+
+            MapFaceVisual visual = Instantiate(
+                faceVisualPrefab,
+                _faceVisualContainer
+            ).GetComponent<MapFaceVisual>();
+
+            visual.gameObject.name = $"FaceVisual_{face.faceId}";
+
+            Vector3 normal = face.normal.normalized;
+
+            visual.transform.localPosition =
+                face.center + normal * faceVisualOffset;
+
+            visual.transform.localRotation =
+                normal != Vector3.zero
+                    ? Quaternion.LookRotation(normal)
+                    : Quaternion.identity;
+
+            visual.SetSize(face.size);
+
+            visual.gameObject.SetActive(true);
+
+            face.state.VisualInstance = visual;
+        }
+
+        Debug.Log(
+            $"Generated {_faceVisualContainer.childCount} face visuals.",
+            this
+        );
+    }
+
+    private void ClearFaceVisuals()
+    {
+        // Clear the references stored in the face states.
+        if (CurrentMap != null && CurrentMap.faces != null)
+        {
+            foreach (FaceData face in CurrentMap.faces)
+            {
+                if (face.state != null)
+                    face.state.VisualInstance = null;
+            }
+        }
+
+        if (_faceVisualContainer == null)
+            return;
+
+        if (Application.IsPlaying(gameObject))
+        {
+            _faceVisualContainer.gameObject.SetActive(false);
+            Destroy(_faceVisualContainer.gameObject);
+        }
+        else
+        {
+            DestroyImmediate(_faceVisualContainer.gameObject);
+        }
+
+        _faceVisualContainer = null;
     }
 
     /// <summary>

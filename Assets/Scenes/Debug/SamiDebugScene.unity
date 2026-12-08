@@ -23,10 +23,10 @@ RenderSettings:
   m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
-  m_AmbientIntensity: 1
+  m_AmbientIntensity: 1.5
   m_AmbientMode: 0
   m_SubtractiveShadowColor: {r: 0.09202553, g: 0.31695944, b: 0.8867924, a: 1}
-  m_SkyboxMaterial: {fileID: -2226237095849138613, guid: 24fcd23f9fcb1574b8fb8e5f9997caa8, type: 3}
+  m_SkyboxMaterial: {fileID: 2100000, guid: d25b640a891009141b0d0fbc94b14b65, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -1273,6 +1273,10 @@ PrefabInstance:
       propertyPath: showDebugNodes
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7915570590576958144, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
+      propertyPath: faceVisualPrefab
+      value: 
+      objectReference: {fileID: 4336771827254730210, guid: 250a1d28bef89a8448f4bee4d423f29c, type: 3}
     - target: {fileID: 7915570590576958144, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
       propertyPath: initialWiredRows
       value: 6
