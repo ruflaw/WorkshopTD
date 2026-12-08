@@ -64,6 +64,12 @@ public class MainHUD : MonoBehaviour
                 currencyManager.Add(-cost);
                 if (button.facePlaceable)
                 {
+                    if (!aimedFace.state.wired)
+                    {
+                        Destroy(spawnedInstance);
+                        continue;
+                    }
+
                     aimedFace.state.occupiedBy = spawnedInstance;
                     mapInput.PlaceObjectOnFaceInstantly(spawnedInstance, aimedFace);
                 }

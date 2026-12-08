@@ -95,6 +95,10 @@ public class MapDataLoader : MonoBehaviour
     [Header("Assign Blender Exported JSON")]
     [SerializeField] private TextAsset mapJsonFile;
 
+    [Header("Initial Wiring")]
+    [SerializeField, Min(0)] private int initialWiredRows = 3;
+    [SerializeField, Min(0.0001f)] private float rowTolerance = 0.01f;
+
     [Header("Editor Debug")]
     [SerializeField] private bool showDebugNodes = true;
     [SerializeField] private bool allowInPrefabIsolationMode = false;
@@ -208,10 +212,40 @@ public class MapDataLoader : MonoBehaviour
             FacesById[face.faceId] = face;
         }
 
+        InitializeWiredRows();
+
         Debug.Log(
             $"Loaded map {CurrentMap.meshName} " +
             $"with {CurrentMap.faceCount} faces."
         );
+    }
+
+    private void InitializeWiredRows()
+    {
+        if (CurrentMap == null || CurrentMap.faces == null)
+            return;
+
+        // Create a sorted copy without modifying the original face list.
+        List<FaceData> sortedFaces = new List<FaceData>(CurrentMap.faces);
+
+        // Sort from North to South.
+        sortedFaces.Sort((a, b) => b.center.y.CompareTo(a.center.y));
+
+        int currentRow = -1;
+        float currentRowY = float.PositiveInfinity;
+
+        foreach (FaceData face in sortedFaces)
+        {
+            // Detect the beginning of a new row.
+            if (Mathf.Abs(face.center.y - currentRowY) > rowTolerance)
+            {
+                currentRow++;
+                currentRowY = face.center.y;
+            }
+
+            // Wire only the first N rows.
+            face.state.wired = currentRow < initialWiredRows;
+        }
     }
 
     /// <summary>

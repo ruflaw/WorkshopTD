@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class TowerShoot : MonoBehaviour
+public class Shoot : MonoBehaviour
 {
     public float damage = 10f;
     public float fireRate = 0.5f;

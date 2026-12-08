@@ -7,7 +7,6 @@ public class MapInputCube : MonoBehaviour
     {
         EmptyUnlocked,
         EmptyLocked,
-        Placement,
         Occupied,
     }
 
@@ -26,10 +25,13 @@ public class MapInputCube : MonoBehaviour
         set
         {
             _state = value;
-            if (!didStart) return;
+            if (!didAwake) return;
 
             if (materialDictionary.TryGetValue(value, out var mat))
+            {
+                //print("Material found broski");
                 meshRenderer.material = mat;
+            }
         }
     }
 

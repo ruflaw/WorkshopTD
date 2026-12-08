@@ -51,6 +51,7 @@ public class EnemyGround : MonoBehaviour, IEnemy
         {
             GetComponent<DamageMapOnDeath>().enabled = true;
             GetComponent<Health>().Kill();
+            return;
         }
 
         UpdateMovementRotation();

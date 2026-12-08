@@ -9,8 +9,6 @@ public class MapInput : MonoBehaviour
     
     [Header("Prefabs")]
     [SerializeField] private GameObject inputCubePrefab;
-    [SerializeField] private GameObject placementPopupMenuPrefab;
-    internal PopupMenu placementPopupMenu;
 
     [Header("Orbit Actions")]
     [SerializeField] private InputActionReference mousePressOrbitAction;
@@ -55,8 +53,7 @@ public class MapInput : MonoBehaviour
         // Input & PopupMenu
         inputCube = Instantiate(inputCubePrefab).GetComponent<MapInputCube>();
         inputCube.state = MapInputCube.State.EmptyUnlocked;
-        placementPopupMenu = Instantiate(placementPopupMenuPrefab).GetComponent<PopupMenu>();
-
+        
         if (cameraArm != null)
         {
             Vector3 startAngles = cameraArm.transform.eulerAngles;
@@ -176,10 +173,23 @@ public class MapInput : MonoBehaviour
             );
 
             PlaceObjectOnFace( inputCube.gameObject, closest, 0.005f);
-            
-            // if (EventSystem.current.IsPointerOverGameObject())
-            //     return;
-            
+
+            // Change color of the input cube based on whether the face is wired yet or not.
+            if (currentAimedFace.state.wired)
+            {
+                if (currentAimedFace.state.occupiedBy != null)
+                {
+                    inputCube.state = MapInputCube.State.Occupied;
+                }
+                else
+                {
+                    inputCube.state = MapInputCube.State.EmptyUnlocked;
+                }
+            }
+            else
+            {
+                inputCube.state = MapInputCube.State.EmptyLocked;
+            }
         }
         else
         {

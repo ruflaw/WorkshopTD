@@ -106,9 +106,8 @@ MonoBehaviour:
   materialDictionary:
   - key: 0
     value: {fileID: 2100000, guid: 4cf64b326b92b0d45b31eb19967113e1, type: 2}
+  - key: 2
+    value: {fileID: 2100000, guid: 26fb5cd6eaf806940a15642391de30e8, type: 2}
   - key: 1
     value: {fileID: 2100000, guid: dbd27b45b6476b64f81b54cd8bfe2991, type: 2}
-  - key: 3
-    value: {fileID: 2100000, guid: 26fb5cd6eaf806940a15642391de30e8, type: 2}
-  - key: 2
-    value: {fileID: 2100000, guid: bc1afa9c0229e51459cfd90deeb020f6, type: 2}
+  targetScale: {x: 0, y: 0, z: 0}

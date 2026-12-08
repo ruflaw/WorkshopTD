@@ -1,7 +1,7 @@
 using UnityEngine;
 
-[RequireComponent(typeof(TowerShoot))]
-public class Tower2 : MonoBehaviour
+[RequireComponent(typeof(Shoot))]
+public class ShootTower : MonoBehaviour
 {
     [SerializeField] private HurtboxDetector detector;
     [SerializeField] private GameObject projectilePrefab;
@@ -9,11 +9,11 @@ public class Tower2 : MonoBehaviour
 
     [SerializeField] private GameObject muzzleObject;
 
-    private TowerShoot shoot;
+    private Shoot shoot;
 
     private void Awake()
     {
-        shoot = GetComponent<TowerShoot>();
+        shoot = GetComponent<Shoot>();
     }
 
     private void Update()

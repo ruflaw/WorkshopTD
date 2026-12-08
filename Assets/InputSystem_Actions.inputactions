@@ -67,6 +67,16 @@
                     "priority": 0
                 },
                 {
+                    "name": "Tower3",
+                    "type": "Button",
+                    "id": "ad7dc4f4-319b-4ebd-8fe4-7295dd61511f",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
                     "name": "Power1",
                     "type": "Button",
                     "id": "fd580514-c54d-4a27-9bbf-f942c16386fd",
@@ -102,7 +112,7 @@
                 {
                     "name": "",
                     "id": "c8f0eb9c-1f5a-4195-bb2a-d6072815d1d0",
-                    "path": "<Gamepad>/rightStick",
+                    "path": "<Gamepad>/leftStick",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -114,6 +124,17 @@
                     "name": "",
                     "id": "bacb9a5e-2d46-485f-9bad-7e97c9ecd52d",
                     "path": "<Mouse>/scroll",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ZoomAction",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "36b40475-73d3-4d3a-a861-33e71460835d",
+                    "path": "<Gamepad>/rightStick",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -184,6 +205,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Power2",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "b029d12c-493e-451e-860b-2c9c34c82828",
+                    "path": "<Keyboard>/3",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Tower3",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
