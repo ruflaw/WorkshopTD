@@ -20,7 +20,7 @@ public class MapInput : MonoBehaviour
     [SerializeField] private float minZoom = 10.5f; // Furthest distance
     [SerializeField] private float maxZoom = 1.5f;  // Closest distance
     [SerializeField] private float minFov = 40f; // FOV when fully zoomed in (at maxZoom)
-[SerializeField] private float maxFov = 60f; // FOV when fully zoomed out (at minZoom)
+    [SerializeField] private float maxFov = 60f; // FOV when fully zoomed out (at minZoom)
     [SerializeField] private float zoomSensitivity = 0.02f;
 
     [Header("Object Placement")]
@@ -179,6 +179,7 @@ public class MapInput : MonoBehaviour
         {
             Vector3 hitPos = hit.point;
             FaceData closest = mapDataLoader.GetClosestFace(hitPos);
+            currentAimedFace = closest;
             
             if (closest == null || closest.typeIndex != (int)FaceType.Placeable)
             {
@@ -187,7 +188,6 @@ public class MapInput : MonoBehaviour
                 return;
             }
 
-            currentAimedFace = closest;
             inputCube.targetScale = new Vector3(
                 closest.size.x,
                 0.01f,
@@ -205,7 +205,7 @@ public class MapInput : MonoBehaviour
                 {
                     if (currentAimedFace.state.occupiedBy.TryGetComponent<TowerUpgrade>(out var towerUpgrade))
                     {
-                        var cost = towerUpgrade.upgradedPrefab.GetComponent<TowerCost>().cost;
+                        var cost = towerUpgrade.upgradedPrefab.GetComponent<Cost>().cost;
                         if (cost > currencyManager.Amount)
                         {                       
                             inputCube.state = MapInputCube.State.OccupiedCannotUpgrade;
@@ -238,11 +238,6 @@ public class MapInput : MonoBehaviour
             upgradePopupMenu.visible = false;
             inputCube.targetScale = Vector3.zero;
         }
-    }
-
-    private void HandleUpgradeVisuals()
-    {
-        
     }
 
     // TODO: Move these in state files

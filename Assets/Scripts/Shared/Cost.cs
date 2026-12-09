@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class TowerCost : MonoBehaviour
+public class Cost : MonoBehaviour
 {
     public int cost = 25;
 }

@@ -1427,24 +1427,35 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8041867946645673854, guid: db59b7ab2ff9928408cc78a4ae86c8a2, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8041867946645673854, guid: db59b7ab2ff9928408cc78a4ae86c8a2, type: 3}
       propertyPath: spawnAction
       value: 
       objectReference: {fileID: -522476696358792570, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    - target: {fileID: 8041867946645673854, guid: db59b7ab2ff9928408cc78a4ae86c8a2, type: 3}
+      propertyPath: facePlaceable
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8041867946645673854, guid: db59b7ab2ff9928408cc78a4ae86c8a2, type: 3}
+      propertyPath: prefabToSpawn
+      value: 
+      objectReference: {fileID: 2872333913747041806, guid: 1459834ce619e93458a7b5c448de444a, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1484442761981749825, guid: db59b7ab2ff9928408cc78a4ae86c8a2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7494658424340204785}
   m_SourcePrefab: {fileID: 100100000, guid: db59b7ab2ff9928408cc78a4ae86c8a2, type: 3}
 --- !u!114 &1115714177947499499 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8041867946645673854, guid: db59b7ab2ff9928408cc78a4ae86c8a2, type: 3}
   m_PrefabInstance: {fileID: 6981041664471542933}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 0
+  m_GameObject: {fileID: 8392573060663035604}
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62284a14f5f8bcd4ba64174dd97e5b02, type: 3}
   m_Name: 
@@ -1454,3 +1465,21 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2796766638478567438, guid: db59b7ab2ff9928408cc78a4ae86c8a2, type: 3}
   m_PrefabInstance: {fileID: 6981041664471542933}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &8392573060663035604 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1484442761981749825, guid: db59b7ab2ff9928408cc78a4ae86c8a2, type: 3}
+  m_PrefabInstance: {fileID: 6981041664471542933}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7494658424340204785
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8392573060663035604}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d157a09ed4009b041a5961f565cfb069, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CooldownButton
+  cooldownDuration: 10

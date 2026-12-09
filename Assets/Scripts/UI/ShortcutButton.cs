@@ -19,7 +19,7 @@ public class ShortcutButton : MonoBehaviour
             #if UNITY_EDITOR
             if (prefabToSpawn != null)
             {
-                var cost = prefabToSpawn.GetComponent<TowerCost>().cost;
+                var cost = prefabToSpawn.GetComponent<Cost>().cost;
                 prefabName = prefabToSpawn.name + " " + cost + "$ ";
             }
             #endif

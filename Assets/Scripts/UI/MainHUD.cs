@@ -42,7 +42,6 @@ public class MainHUD : MonoBehaviour
     {
         FaceData aimedFace = mapInput.CurrentAimedFace;
         if (aimedFace == null) return;
-        if (aimedFace.typeIndex != (int)FaceType.Placeable) return;
 
         // Placement
         foreach (var button in shortcutButtons)
@@ -58,8 +57,21 @@ public class MainHUD : MonoBehaviour
 
             if (button.spawnAction.action.WasPressedThisFrame())
             {
+                // Handle CooldownButtons not run any logic at all.
+                if (button.TryGetComponent<CooldownButton>(out var cooldownButton))
+                {
+                    if (cooldownButton.CooldownStarted && !cooldownButton.CooldownFinished)
+                        continue;
+                    
+                    cooldownButton.StartCooldown();
+                }
+
+                if (aimedFace.typeIndex != (int)FaceType.Placeable &&
+                    button.facePlaceable) return;
+
+                // Technically, both Powers & Towers have a cost, but powers cost is set to zero
                 var spawnedInstance = Instantiate(button.prefabToSpawn);
-                int cost = spawnedInstance.GetComponent<TowerCost>().cost;
+                int cost = spawnedInstance.GetComponent<Cost>().cost;
                 
                 if (cost > currencyManager.Amount || button.facePlaceable && aimedFace.state.occupiedBy != null)
                 {
@@ -127,7 +139,7 @@ public class MainHUD : MonoBehaviour
                 }
                 else
                 {
-                    //currencyManager.Add(-cost);
+                    
                 }
                 break;
             }
@@ -141,7 +153,7 @@ public class MainHUD : MonoBehaviour
                 GameObject tower = aimedFace.state.occupiedBy;
                 if (tower.TryGetComponent<TowerUpgrade>(out var towerUpgrade))
                 {
-                    var cost = towerUpgrade.upgradedPrefab.GetComponent<TowerCost>().cost;
+                    var cost = towerUpgrade.upgradedPrefab.GetComponent<Cost>().cost;
                     if (cost > currencyManager.Amount)
                         return;
                     

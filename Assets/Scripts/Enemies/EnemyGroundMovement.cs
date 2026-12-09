@@ -4,7 +4,6 @@ using System.Collections.Generic;
 public class EnemyGround : MonoBehaviour, IEnemy
 {
     [HideInInspector] public FaceData targetFace = null;
-
     [SerializeField] private float moveSpeed = 0.5f;
     [SerializeField] private float turnSpeed = 10f; // Added for smooth turning
 

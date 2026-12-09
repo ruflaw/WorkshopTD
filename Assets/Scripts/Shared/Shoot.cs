@@ -21,6 +21,6 @@ public class Shoot : MonoBehaviour
 
     public void ConfirmShoot()
     {
-        fireTimer = fireRate;
+        fireTimer = fireRate / FastenerPower.CurrentFactor;
     }
 }
