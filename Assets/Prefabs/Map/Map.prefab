@@ -165,7 +165,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 71d33b5023f2241429762959ecff0fc7, type: 2}
+  - {fileID: 2100000, guid: 18a17d9c4ea792043bc88400a5311048, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1071,7 +1071,7 @@ MonoBehaviour:
   mapJsonFile: {fileID: 4900000, guid: 872901d0268ce684a85f0d42bd2cf500, type: 3}
   initialWiredRows: 3
   rowTolerance: 0.01
-  showDebugNodes: 1
+  showDebugNodes: 0
   allowInPrefabIsolationMode: 0
   faceVisualPrefab: {fileID: 0}
   faceVisualOffset: 0
