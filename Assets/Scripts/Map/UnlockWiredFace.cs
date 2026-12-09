@@ -5,38 +5,64 @@ public class UnlockWiredFace : MonoBehaviour
     [SerializeField] private MeshRenderer meshRenderer;
     [SerializeField] private float growLerpSpeed = 5f;
 
-    private Material mat;
-    private float targetAlpha = 1f;
+    // Cache property ID as an integer instead of looking up strings every frame
+    private static readonly int GlobalAlphaId = Shader.PropertyToID("_GlobalAlpha");
+
+    private MaterialPropertyBlock propBlock;
     private float currentAlpha = 0f;
+    private bool isGrowing = true;
+
+    void Awake()
+    {
+        propBlock = new MaterialPropertyBlock();
+    }
 
     void Start()
     {
         transform.localScale = Vector3.zero;
-        mat = meshRenderer.material;
+        ApplyAlpha(0f);
     }
 
     void Update()
     {
-        if (Vector3.Distance(transform.localScale, Vector3.one) >= 0.01f)
-        {
-            transform.localScale = Vector3.Lerp(
-                transform.localScale,
-                Vector3.one,
-                growLerpSpeed * Time.deltaTime
-            );
+        // Frame-rate independent smoothing factor
+        float t = 1f - Mathf.Exp(-growLerpSpeed * Time.deltaTime);
 
-            targetAlpha = 1f;
+        if (isGrowing)
+        {
+            // Compare squared distance to avoid a square root calculation
+            if ((transform.localScale - Vector3.one).sqrMagnitude >= 0.0001f)
+            {
+                transform.localScale = Vector3.Lerp(transform.localScale, Vector3.one, t);
+                currentAlpha = Mathf.Lerp(currentAlpha, 1f, t);
+            }
+            else
+            {
+                transform.localScale = Vector3.one;
+                isGrowing = false;
+            }
         }
         else
         {
-            targetAlpha = 0f;
+            currentAlpha = Mathf.Lerp(currentAlpha, 0f, t);
+
+            // Stop running Update once the fade-out completes
+            if (currentAlpha <= 0.001f)
+            {
+                currentAlpha = 0f;
+                ApplyAlpha(0f);
+                enabled = false;
+                return;
+            }
         }
 
-        currentAlpha = Mathf.Lerp(
-            currentAlpha,
-            targetAlpha,
-            growLerpSpeed * Time.deltaTime
-        );
-        mat.SetFloat("_GlobalAlpha", currentAlpha);
+        ApplyAlpha(currentAlpha);
+    }
+
+    private void ApplyAlpha(float alpha)
+    {
+        meshRenderer.GetPropertyBlock(propBlock);
+        propBlock.SetFloat(GlobalAlphaId, alpha);
+        meshRenderer.SetPropertyBlock(propBlock);
     }
 }
