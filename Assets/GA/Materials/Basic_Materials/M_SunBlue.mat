@@ -101,8 +101,9 @@ Material:
     - _Displacement_speed: 0.01
     - _DstBlend: 0
     - _DstBlendAlpha: 0
-    - _Emissive_Intensity: 500
+    - _Emissive_Intensity: 2
     - _EnvironmentReflections: 1
+    - _Frenel_Intensity: 100
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
@@ -127,10 +128,11 @@ Material:
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
-    - _Base_Color: {r: 0.504717, g: 0.831021, b: 1, a: 1}
+    - _Base_Color: {r: 0.13679248, g: 0.7054135, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _Frenel_Color: {r: 0.11792451, g: 0.31855366, b: 1, a: 1}
+    - _Emissive_Color: {r: 0.21226418, g: 0.57086045, b: 1, a: 1}
+    - _Frenel_Color: {r: 0.10849059, g: 0.31132096, b: 1, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

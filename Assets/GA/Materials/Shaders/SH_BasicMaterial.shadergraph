@@ -456,10 +456,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -335.0,
-            "y": 396.0,
+            "x": -568.0000610351563,
+            "y": 384.0000305175781,
             "width": 208.0,
-            "height": 302.0
+            "height": 301.9999694824219
         }
     },
     "m_Slots": [
@@ -732,8 +732,8 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -602.0,
-            "y": 461.0,
+            "x": -835.0000610351563,
+            "y": 449.0000305175781,
             "width": 168.0,
             "height": 34.0
         }
@@ -978,10 +978,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -589.0,
-            "y": 409.0,
+            "x": -822.0000610351563,
+            "y": 397.0,
             "width": 154.0,
-            "height": 34.0
+            "height": 34.000030517578125
         }
     },
     "m_Slots": [
