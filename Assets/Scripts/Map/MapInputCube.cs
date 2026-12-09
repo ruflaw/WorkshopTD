@@ -7,7 +7,9 @@ public class MapInputCube : MonoBehaviour
     {
         EmptyUnlocked,
         EmptyLocked,
-        Occupied,
+        OccupiedCanUpgrade,
+        OccupiedCannotUpgrade,
+        OccupiedMaxUpgrade,
     }
 
     [SerializeField] private Dictionary<State, Material> materialDictionary;

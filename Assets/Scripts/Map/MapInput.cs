@@ -6,6 +6,7 @@ public class MapInput : MonoBehaviour
 {
     [SerializeField] internal GameObject cameraArm;
     [SerializeField] internal Camera camera;
+    [SerializeField] private PopupMenu upgradePopupMenu;
     
     [Header("Prefabs")]
     [SerializeField] private GameObject inputCubePrefab;
@@ -42,6 +43,7 @@ public class MapInput : MonoBehaviour
     private float zoomVelocity;
 
     internal MapDataLoader mapDataLoader;
+    internal MapCurrencyManager currencyManager;
 
     internal MapInputCube inputCube;
 
@@ -68,6 +70,7 @@ public class MapInput : MonoBehaviour
         }
 
         mapDataLoader = GetComponent<MapDataLoader>();
+        currencyManager = GetComponent<MapCurrencyManager>();
         
         Vector3 localPos = camera.transform.localPosition;
         localPos.z = -targetZoom;
@@ -94,7 +97,7 @@ public class MapInput : MonoBehaviour
     {
         HandleOrbit();
         // HandleZoom();
-        HandleFaceSelection();        
+        HandleFaceSelection();
     }
 
     private bool currentlyOrbitingCam = false;
@@ -163,6 +166,7 @@ public class MapInput : MonoBehaviour
         if (currentlyOrbitingCam)
         {
             inputCube.targetScale = Vector3.zero;
+            upgradePopupMenu.visible = false;
             return;
         }
 
@@ -178,6 +182,7 @@ public class MapInput : MonoBehaviour
             
             if (closest == null || closest.typeIndex != (int)FaceType.Placeable)
             {
+                upgradePopupMenu.visible = false;
                 inputCube.targetScale = Vector3.zero;
                 return;
             }
@@ -189,14 +194,34 @@ public class MapInput : MonoBehaviour
                 closest.size.y
             );
 
-            PlaceObjectOnFace( inputCube.gameObject, closest, 0.005f);
+            PlaceObjectOnFace(inputCube.gameObject, closest, 0.005f);
+            upgradePopupMenu.visible = false;
 
-            // Change color of the input cube based on whether the face is wired yet or not.
+            // Change color of the input cube based on whether the face is wired yet or not/upgradable or not.
+            // For upgrade validation, see MainHUD
             if (currentAimedFace.state.wired)
             {
                 if (currentAimedFace.state.occupiedBy != null)
                 {
-                    inputCube.state = MapInputCube.State.Occupied;
+                    if (currentAimedFace.state.occupiedBy.TryGetComponent<TowerUpgrade>(out var towerUpgrade))
+                    {
+                        var cost = towerUpgrade.upgradedPrefab.GetComponent<TowerCost>().cost;
+                        if (cost > currencyManager.Amount)
+                        {                       
+                            inputCube.state = MapInputCube.State.OccupiedCannotUpgrade;
+                            return;
+                        }
+                        
+                        // Show Upgrade State & Popup Menu with said cost.
+                        inputCube.state = MapInputCube.State.OccupiedCanUpgrade;
+                        upgradePopupMenu.visible = true;
+                        upgradePopupMenu.target3DPosition = currentAimedFace.center;
+                        upgradePopupMenu.SetText("Upgrade (E) " + cost);
+                    }
+                    else
+                    {
+                        inputCube.state = MapInputCube.State.OccupiedMaxUpgrade;
+                    }
                 }
                 else
                 {
@@ -210,8 +235,14 @@ public class MapInput : MonoBehaviour
         }
         else
         {
+            upgradePopupMenu.visible = false;
             inputCube.targetScale = Vector3.zero;
         }
+    }
+
+    private void HandleUpgradeVisuals()
+    {
+        
     }
 
     // TODO: Move these in state files

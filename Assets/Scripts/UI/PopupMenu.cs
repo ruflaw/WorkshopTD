@@ -1,9 +1,11 @@
+using TMPro;
 using UnityEngine;
 
 public class PopupMenu : MonoBehaviour
 {
     [SerializeField] private RectTransform rootRectTransform;
     [SerializeField] private Vector3 screenOffset = new Vector3(0f, 70f, 0f);
+    [SerializeField] private TextMeshProUGUI tmp;
 
     [HideInInspector] public Vector3 target3DPosition;
     [HideInInspector] public bool visible = false;
@@ -14,6 +16,11 @@ public class PopupMenu : MonoBehaviour
     private void Start()
     {
         rootRectTransform.localScale = visible ? Vector3.one : Vector3.zero;
+    }
+
+    public void SetText(string txt)
+    {
+        tmp.text = txt;
     }
 
     private void Update()

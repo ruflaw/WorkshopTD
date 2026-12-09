@@ -1,10 +1,12 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class MainHUD : MonoBehaviour
 {
     [SerializeField] private MapCurrencyManager currencyManager;
+    [SerializeField] private InputActionReference upgradeAction;
 
     [Header("Labels")]
     [SerializeField] private TextMeshProUGUI currencyLabel;
@@ -42,6 +44,7 @@ public class MainHUD : MonoBehaviour
         if (aimedFace == null) return;
         if (aimedFace.typeIndex != (int)FaceType.Placeable) return;
 
+        // Placement
         foreach (var button in shortcutButtons)
         {
             if (!button.enabled)
@@ -71,6 +74,8 @@ public class MainHUD : MonoBehaviour
                         Destroy(spawnedInstance);
                         continue;
                     }
+
+                    // -------------- EXPANSION IS HARDCODED
 
                     // ------ 3X3 Expansion
                     //if (spawnedInstance.TryGetComponent<ExpansionTower>(out _))
@@ -127,43 +132,32 @@ public class MainHUD : MonoBehaviour
                 break;
             }
         }
+
+        // Upgrade Validation
+        if (upgradeAction.action.WasPressedThisFrame())
+        {
+            if (aimedFace.state.occupiedBy != null)
+            {
+                GameObject tower = aimedFace.state.occupiedBy;
+                if (tower.TryGetComponent<TowerUpgrade>(out var towerUpgrade))
+                {
+                    var cost = towerUpgrade.upgradedPrefab.GetComponent<TowerCost>().cost;
+                    if (cost > currencyManager.Amount)
+                        return;
+                    
+                    currencyManager.Add(-cost);
+                    Destroy(tower);
+                    var upgradedTowerInstance = Instantiate(towerUpgrade.upgradedPrefab);
+
+                    aimedFace.state.occupiedBy = upgradedTowerInstance;
+                    mapInput.PlaceObjectOnFaceInstantly(upgradedTowerInstance, aimedFace);
+                }
+            }
+        }
     }
 
     private void UpdateCurrencyLabel(int amount)
     {
         currencyLabel.text = amount.ToString();
-    }
-
-    private void OnButtonClick(int button)
-    {
-        // if (button == null || button.towerPrefab == null) return;
-        
-        // if (!button.towerPrefab.TryGetComponent<Tower>(out _))
-        // {
-        //     Debug.LogError("The assigned prefab of the TowerButton pressed doesn't have the Tower component.");
-        //     return;
-        // }
-
-        // int towerCost = button.towerPrefab.GetComponent<TowerCost>().cost;
-
-        // if (currencyManager.Amount < towerCost)
-        // {
-        //     Debug.Log("Not enough currency to buy tower!");
-        //     // TODO: Handle not enough currency to buy tower.
-        //     return;
-        // }
-
-        // var state = mapInput.stateMachine.GetState<MapPlacementState>();
-        // if (mapInput.stateMachine.CurrentState is MapPlacementState)
-        // {
-        //     if (state.prefabToPlace == button.towerPrefab)
-        //     {
-        //         mapInput.stateMachine.ChangeState<MapDefaultState>();
-        //         return;
-        //     }
-        // }
-
-        // state.prefabToPlace = button.towerPrefab;
-        // mapInput.stateMachine.ChangeState<MapPlacementState>(true);
     }
 }

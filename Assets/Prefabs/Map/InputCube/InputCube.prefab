@@ -110,4 +110,8 @@ MonoBehaviour:
     value: {fileID: 2100000, guid: 26fb5cd6eaf806940a15642391de30e8, type: 2}
   - key: 1
     value: {fileID: 2100000, guid: dbd27b45b6476b64f81b54cd8bfe2991, type: 2}
+  - key: 3
+    value: {fileID: 2100000, guid: dbd27b45b6476b64f81b54cd8bfe2991, type: 2}
+  - key: 4
+    value: {fileID: 2100000, guid: 197d26572f173a349abd6d7032702c18, type: 2}
   targetScale: {x: 0, y: 0, z: 0}

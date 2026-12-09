@@ -137,6 +137,7 @@ GameObject:
   - component: {fileID: 7950521085024074681}
   - component: {fileID: 7345582565530949172}
   - component: {fileID: 7211264661002357471}
+  - component: {fileID: 8716445129064377863}
   m_Layer: 0
   m_Name: ShootTower_1
   m_TagString: Untagged
@@ -279,6 +280,19 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &8716445129064377863
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4124440360880084051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99f16c6370831c64f8e48f3ebc33e6a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TowerUpgrade
+  upgradedPrefab: {fileID: 4124440360880084051, guid: a38de1ebcba3000499fed515131c82ae, type: 3}
 --- !u!1 &4128688232764863566
 GameObject:
   m_ObjectHideFlags: 0
