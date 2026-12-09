@@ -68,6 +68,12 @@ public class MapInput : MonoBehaviour
         }
 
         mapDataLoader = GetComponent<MapDataLoader>();
+        
+        Vector3 localPos = camera.transform.localPosition;
+        localPos.z = -targetZoom;
+        camera.transform.localPosition = localPos;
+
+        camera.fieldOfView = minFov;
     }
 
     private void OnEnable()
@@ -87,7 +93,7 @@ public class MapInput : MonoBehaviour
     public void Update()
     {
         HandleOrbit();
-        HandleZoom();
+        // HandleZoom();
         HandleFaceSelection();        
     }
 

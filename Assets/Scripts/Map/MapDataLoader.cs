@@ -410,8 +410,11 @@ public class MapDataLoader : MonoBehaviour
 
     private void OnDrawGizmos()
     {
-        Gizmos.color = Color.black;
-        Gizmos.DrawSphere(transform.position, .5f);
+        if (showDebugNodes)
+        {
+            Gizmos.color = Color.black;
+            Gizmos.DrawSphere(transform.position, .5f);
+        }
     }
 
 #if UNITY_EDITOR
