@@ -87,60 +87,18 @@ public class MainHUD : MonoBehaviour
                         continue;
                     }
 
-                    // -------------- EXPANSION IS HARDCODED
-
-                    // ------ 3X3 Expansion
-                    //if (spawnedInstance.TryGetComponent<ExpansionTower>(out _))
-                    //{
-                    //    foreach (FaceDirection direction in System.Enum.GetValues(typeof(FaceDirection)))
-                    //    {
-                    //        int neighborId = aimedFace.GetNeighbor(direction);
-
-                    //        if (neighborId == -1)
-                    //            continue;
-
-                    //        if (dataLoader.FacesById.TryGetValue(neighborId, out FaceData neighbor))
-                    //        {
-                    //            neighbor.state.wired = true;
-                    //        }
-                    //    }
-                    //}
-
-                    // ------ 5X5 Expansion
-                    if (spawnedInstance.TryGetComponent<ExpansionTower>(out _))
-                    {
-                        foreach (FaceDirection direction in System.Enum.GetValues(typeof(FaceDirection)))
-                        {
-                            int neighborId = aimedFace.GetNeighbor(direction);
-
-                            if (!dataLoader.FacesById.TryGetValue(neighborId, out FaceData neighbor))
-                                continue;
-
-                            neighbor.state.wired = true;
-
-                            foreach (FaceDirection subDirection in System.Enum.GetValues(typeof(FaceDirection)))
-                            {
-                                int subNeighborId = neighbor.GetNeighbor(subDirection);
-
-                                if (dataLoader.FacesById.TryGetValue(subNeighborId, out FaceData subNeighbor))
-                                {
-                                    subNeighbor.state.wired = true;
-                                }
-                            }
-                        }
-
-                        aimedFace.state.wired = true;
-                    }
-
                     currencyManager.Add(-cost);
                     aimedFace.state.occupiedBy = spawnedInstance;
-                    aimedFace.state.RefreshVisual();
                     mapInput.PlaceObjectOnFaceInstantly(spawnedInstance, aimedFace);
                 }
                 else
                 {
                     
                 }
+                
+                foreach (var component in spawnedInstance.GetComponents<ITower>())
+                    component.Initialize(aimedFace, dataLoader);
+                
                 break;
             }
         }
