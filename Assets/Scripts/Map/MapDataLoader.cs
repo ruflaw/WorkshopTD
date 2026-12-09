@@ -95,12 +95,11 @@ public class FaceState
     {
         get => _wired;
         set
-        {
+        {   
             if (_wired == value)
                 return;
 
             _wired = value;
-
             RefreshVisual();
         }
     }

@@ -9,6 +9,11 @@ public class MapFaceVisual : MonoBehaviour
     [SerializeField] private GameObject wiredVFX;
     [SerializeField] private GameObject unwiredVFX;
 
+    [Header("Prefabs")]
+    [SerializeField] private GameObject unlockVFXPrefab;
+
+    private bool wasWired = false;
+
     public void SetSize(Vector2 size)
     {
         if (visualRoot != null)
@@ -26,8 +31,12 @@ public class MapFaceVisual : MonoBehaviour
         if (occupiedBy != null)
         {
             Destroy(this.gameObject);
-            //wiredVFX.SetActive(false);
-            //unwiredVFX.SetActive(false);
+            return;
+        }
+
+        if (!wasWired && wired)
+        {
+            var unlockVFX = Instantiate(unlockVFXPrefab, visualRoot);
         }
 
         if (wiredVFX != null)
@@ -35,5 +44,7 @@ public class MapFaceVisual : MonoBehaviour
 
         if (unwiredVFX != null)
             unwiredVFX.SetActive(!wired);
+        
+        wasWired = wired;
     }
 }

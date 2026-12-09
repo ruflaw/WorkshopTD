@@ -1,9 +1,9 @@
-
 Shader "Custom/HoloSquare"
 {
     Properties
     {
         [HDR] _Color ("Hologram Color", Color) = (0, 0.8, 1, 1)
+        _GlobalAlpha ("Global Alpha", Range(0, 1)) = 1.0
 
         // Shape
         _Radius ("Square Size", Range(0.01, 0.5)) = 0.4
@@ -11,8 +11,8 @@ Shader "Custom/HoloSquare"
         _Rotation ("Rotation", Range(0, 360)) = 0
 
         // Emission
-        _RingEmission ("Border Emission", Range(0, 20)) = 5
-        _FillEmission ("Fill Emission", Range(0, 20)) = 1
+        _RingEmission ("Border Emission", Range(0, 200)) = 5
+        _FillEmission ("Fill Emission", Range(0, 200)) = 1
 
         // Alpha wave
         _MinAlpha ("Minimum Fill Alpha", Range(0, 1)) = 0.05
@@ -70,6 +70,7 @@ Shader "Custom/HoloSquare"
             };
 
             float4 _Color;
+            float _GlobalAlpha;
 
             float _Radius;
             float _Thickness;
@@ -170,17 +171,13 @@ Shader "Custom/HoloSquare"
                 // TRAVELING ALPHA WAVE
                 // -------------------------
 
-                float height =
-                    i.worldPos.y - _SphereCenter.y;
+                float height = i.worldPos.y - _SphereCenter.y;
 
                 float normalizedHeight = saturate(
-                    height / max(_SphereDiameter, 0.0001)
-                    + 0.5
+                    height / max(_SphereDiameter, 0.0001) + 0.5
                 );
 
-                float phase =
-                    normalizedHeight * _WaveCount
-                    + _Time.y * _WaveSpeed;
+                float phase = normalizedHeight * _WaveCount + _Time.y * _WaveSpeed;
 
                 float wave = sin(phase * TAU) * 0.5 + 0.5;
 
@@ -199,26 +196,24 @@ Shader "Custom/HoloSquare"
                 float fillAlpha = fill * pulse;
 
                 float alpha = saturate(
-                    ringAlpha + fillAlpha
+                    (ringAlpha + fillAlpha) * _GlobalAlpha
                 );
 
                 // -------------------------
                 // HDR EMISSION
                 // -------------------------
 
-                float3 ringColor =
-                    _Color.rgb * _RingEmission;
-
-                float3 fillColor =
-                    _Color.rgb * _FillEmission;
+                float3 ringColor = _Color.rgb * (_RingEmission * _GlobalAlpha);
+                float3 fillColor = _Color.rgb * (_FillEmission * _GlobalAlpha);
 
                 // Alpha-weighted color for normal blending.
+                // Note: uses unscaled alpha sum for weighting so color ratios stay intact.
+                float baseAlpha = saturate(ringAlpha + fillAlpha);
                 float3 color = (
                     ringColor * ringAlpha +
                     fillColor * fillAlpha
-                ) / max(alpha, 0.0001);
+                ) / max(baseAlpha, 0.0001);
 
-                // return float4(float3(1.0, 0.0, 0.0), 1.0);
                 return float4(color, alpha);
             }
 

@@ -80,6 +80,7 @@ MonoBehaviour:
   visualRoot: {fileID: 2592385378072481501}
   wiredVFX: {fileID: 6040618962095274958}
   unwiredVFX: {fileID: 3930942131396815493}
+  unlockVFXPrefab: {fileID: 1729634434715093454, guid: f6d951afaaa0c0741bae54db5d3ec8f4, type: 3}
 --- !u!1 &6040618962095274958
 GameObject:
   m_ObjectHideFlags: 0
