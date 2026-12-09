@@ -1375,10 +1375,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -1050.000244140625,
-            "y": 1364.0001220703125,
-            "width": 207.9998779296875,
-            "height": 326.0
+            "x": -938.9999389648438,
+            "y": 1369.0,
+            "width": 208.0,
+            "height": 326.0001220703125
         }
     },
     "m_Slots": [
@@ -1496,7 +1496,7 @@
     "m_Type": "UnityEditor.ShaderGraph.Vector1MaterialSlot",
     "m_ObjectId": "277d2b8c3a5a4cd7b2f03c7a3715db46",
     "m_Id": 0,
-    "m_DisplayName": "Emissive Intensity",
+    "m_DisplayName": "Frenel Intensity",
     "m_SlotType": 1,
     "m_Hidden": false,
     "m_HideConnector": false,
@@ -2914,10 +2914,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -1048.0003662109375,
-            "y": 981.0000610351563,
-            "width": 208.00018310546875,
-            "height": 302.00006103515625
+            "x": -936.9998779296875,
+            "y": 986.0,
+            "width": 208.0,
+            "height": 302.0
         }
     },
     "m_Slots": [
@@ -2998,10 +2998,10 @@
     "promotedFromAssetID": "",
     "promotedFromCategoryName": "",
     "promotedOrdering": -1,
-    "m_Name": "Emissive Intensity",
+    "m_Name": "Frenel Intensity",
     "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "Emissive Intensity",
-    "m_DefaultReferenceName": "_Emissive_Intensity",
+    "m_RefNameGeneratedByDisplayName": "Frenel Intensity",
+    "m_DefaultReferenceName": "_Frenel_Intensity",
     "m_OverrideReferenceName": "",
     "m_GeneratePropertyBlock": true,
     "m_UseCustomSlotLabel": false,
@@ -3014,7 +3014,7 @@
     "m_Hidden": false,
     "m_PerRendererData": false,
     "m_customAttributes": [],
-    "m_Value": 1.0,
+    "m_Value": 10.0,
     "m_FloatType": 0,
     "m_LiteralFloatMode": false,
     "m_RangeValues": {
@@ -3246,10 +3246,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -1358.0003662109375,
-            "y": 1337.0,
+            "x": -1247.0,
+            "y": 1342.0001220703125,
             "width": 124.0,
-            "height": 173.000244140625
+            "height": 173.0
         }
     },
     "m_Slots": [
@@ -3574,9 +3574,9 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -736.0001220703125,
-            "y": 1082.0001220703125,
-            "width": 207.99981689453125,
+            "x": -625.0,
+            "y": 1087.0001220703125,
+            "width": 208.0,
             "height": 302.0
         }
     },
@@ -3853,10 +3853,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -1395.00048828125,
-            "y": 887.0001220703125,
-            "width": 208.0001220703125,
-            "height": 301.9998779296875
+            "x": -1284.0,
+            "y": 892.0000610351563,
+            "width": 208.0,
+            "height": 301.99993896484375
         }
     },
     "m_Slots": [
@@ -3938,10 +3938,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -1635.0003662109375,
-            "y": 1296.000244140625,
+            "x": -1524.0,
+            "y": 1301.0001220703125,
             "width": 141.0001220703125,
-            "height": 34.0
+            "height": 33.9998779296875
         }
     },
     "m_Slots": [
@@ -4331,10 +4331,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -1336.000244140625,
-            "y": 1254.0001220703125,
-            "width": 167.9998779296875,
-            "height": 34.0
+            "x": -1224.9998779296875,
+            "y": 1259.0,
+            "width": 154.9998779296875,
+            "height": 34.0001220703125
         }
     },
     "m_Slots": [
@@ -5130,10 +5130,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -1869.0003662109375,
-            "y": 889.0001220703125,
+            "x": -1757.9998779296875,
+            "y": 894.0000610351563,
             "width": 208.0,
-            "height": 326.0001220703125
+            "height": 326.00006103515625
         }
     },
     "m_Slots": [
@@ -5586,8 +5586,8 @@
     "m_ObjectId": "ef97f27e930443d7952910c6c41809b8",
     "m_Title": "emissive",
     "m_Position": {
-        "x": -1893.9998779296875,
-        "y": 828.0
+        "x": -1783.0,
+        "y": 833.0
     }
 }
 
