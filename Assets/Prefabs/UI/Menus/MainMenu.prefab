@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 5891145629445564971}
   - component: {fileID: 6339099658070122499}
   m_Layer: 0
-  m_Name: Button (1)
+  m_Name: OptionsButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -475,6 +475,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6965440067956468367}
+  - component: {fileID: 3353157675875615046}
   m_Layer: 0
   m_Name: MainMenu
   m_TagString: Untagged
@@ -498,6 +499,18 @@ Transform:
   - {fileID: 1871744453809398317}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3353157675875615046
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5386971622192198119}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 645a7843b5cc17c45970aa192acf94fa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MainMenu
 --- !u!1 &5647570764138130341
 GameObject:
   m_ObjectHideFlags: 0
@@ -648,7 +661,7 @@ GameObject:
   - component: {fileID: 6803681945135936350}
   - component: {fileID: 4945014864093097606}
   m_Layer: 0
-  m_Name: Button
+  m_Name: StartButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -755,7 +768,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 6803681945135936350}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3353157675875615046}
+        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
+        m_MethodName: OnStartButtonPressed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &8885254241905060822
 GameObject:
   m_ObjectHideFlags: 0
@@ -769,7 +794,7 @@ GameObject:
   - component: {fileID: 823916726040911601}
   - component: {fileID: 8126531075822759661}
   m_Layer: 0
-  m_Name: Button (2)
+  m_Name: QuitButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -876,7 +901,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 823916726040911601}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 3353157675875615046}
+        m_TargetAssemblyTypeName: MainMenu, Assembly-CSharp
+        m_MethodName: OnQuitButtonPressed
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!1 &8941005154454487540
 GameObject:
   m_ObjectHideFlags: 0
