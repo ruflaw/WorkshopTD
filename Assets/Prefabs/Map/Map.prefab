@@ -1118,7 +1118,6 @@ GameObject:
   - component: {fileID: 1639928572222549816}
   - component: {fileID: 4107208023322470247}
   - component: {fileID: 8394833115175510923}
-  - component: {fileID: 1686695352798419966}
   m_Layer: 6
   m_Name: Map
   m_TagString: Map
@@ -1166,6 +1165,7 @@ MonoBehaviour:
   showDebugNodes: 0
   allowInPrefabIsolationMode: 0
   faceVisualPrefab: {fileID: 4336771827254730210, guid: 250a1d28bef89a8448f4bee4d423f29c, type: 3}
+  enemyIndicatorPrefab: {fileID: 0}
   faceVisualOffset: 0
 --- !u!114 &1297751055144866763
 MonoBehaviour:
@@ -1183,7 +1183,6 @@ MonoBehaviour:
   camera: {fileID: 8403384040014539875}
   upgradePopupMenu: {fileID: 6960115913469942815}
   inputCubePrefab: {fileID: 1805202710221245857, guid: 4f359174adacaad438c1b1cd2fd3b88e, type: 3}
-  enemyIndicatorPrefab: {fileID: 196536179304651300, guid: 12d8b24df169261469c3252c494b45da, type: 3}
   mousePressOrbitAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   orbitAction: {fileID: -1571503211467520809, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   zoomAction: {fileID: 4397429144919089724, guid: 052faaac586de48259a63d0c4782560b, type: 3}
@@ -1280,20 +1279,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 200
---- !u!114 &1686695352798419966
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9068039089757636985}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5546c1837aecc0a459acb108c6da9119, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HealthBar
-  health: {fileID: 8394833115175510923}
-  healthFillRect: {fileID: 3345038563784522318}
 --- !u!1001 &437135047785244852
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1633,6 +1618,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7223749476721803903, guid: 70bf61e745e72c548964f76e59c241c6, type: 3}
+      propertyPath: health
+      value: 
+      objectReference: {fileID: 8394833115175510923}
     - target: {fileID: 8243249536308227424, guid: 70bf61e745e72c548964f76e59c241c6, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1685,10 +1674,5 @@ PrefabInstance:
 --- !u!4 &2753313083116718852 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4932035514751621316, guid: 70bf61e745e72c548964f76e59c241c6, type: 3}
-  m_PrefabInstance: {fileID: 7081813116907557824}
-  m_PrefabAsset: {fileID: 0}
---- !u!224 &3345038563784522318 stripped
-RectTransform:
-  m_CorrespondingSourceObject: {fileID: 5488851500977482126, guid: 70bf61e745e72c548964f76e59c241c6, type: 3}
   m_PrefabInstance: {fileID: 7081813116907557824}
   m_PrefabAsset: {fileID: 0}

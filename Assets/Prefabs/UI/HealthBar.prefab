@@ -286,6 +286,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HealthBar
   health: {fileID: 0}
   healthFillRect: {fileID: 5942699981005560695}
+  canvasGroup: {fileID: 5464819575594719562}
+  visibleDuration: 2
+  fadeDuration: 0.25
 --- !u!1 &8377773236077424955
 GameObject:
   m_ObjectHideFlags: 0
@@ -298,13 +301,14 @@ GameObject:
   - component: {fileID: 1806716884848650207}
   - component: {fileID: 5970051802905417362}
   - component: {fileID: 7367507876471685670}
+  - component: {fileID: 5464819575594719562}
   m_Layer: 0
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &4551961811458028662
 RectTransform:
   m_ObjectHideFlags: 0
@@ -390,3 +394,15 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!225 &5464819575594719562
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8377773236077424955}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 0
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0

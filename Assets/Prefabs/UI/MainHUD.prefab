@@ -56,6 +56,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4932035514751621316}
   - component: {fileID: 8330058461876716497}
+  - component: {fileID: 7223749476721803903}
   m_Layer: 0
   m_Name: MainHUD
   m_TagString: Untagged
@@ -102,6 +103,24 @@ MonoBehaviour:
   - {fileID: 4264785693005959696}
   - {fileID: 1107505125815034720}
   targetAlpha: 0
+--- !u!114 &7223749476721803903
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1041684615430537725}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5546c1837aecc0a459acb108c6da9119, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HealthBar
+  health: {fileID: 0}
+  healthFillRect: {fileID: 5488851500977482126}
+  fadeEnabled: 1
+  canvasGroup: {fileID: 0}
+  visibleDuration: 2
+  fadeDuration: 0.25
 --- !u!1 &1867216815624088416
 GameObject:
   m_ObjectHideFlags: 0
