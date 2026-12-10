@@ -138,6 +138,8 @@ public class MainHUD : MonoBehaviour
                 }
             }
         }
+
+        aimedFace.state.RefreshVisual();
     }
 
     private void UpdateCurrencyLabel(int amount)

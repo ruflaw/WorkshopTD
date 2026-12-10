@@ -42,7 +42,6 @@ public class ExpansionTower : MonoBehaviour, ITower
             }
         }
 
-        face.state.wired = true; 
-        face.state.RefreshVisual();
+        face.state.wired = true;
     }
 }

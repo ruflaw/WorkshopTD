@@ -6,7 +6,7 @@ public class EnemyGround : MonoBehaviour, IEnemy
     [HideInInspector] public FaceData targetFace = null;
     [SerializeField] private float moveSpeed = 0.5f;
     [SerializeField] private float turnSpeed = 10f; // Added for smooth turning
-
+    
     private MapDataLoader dataLoader;
     private int lastVisitedFace = -1;
     private HashSet<int> visitedFaces = new HashSet<int>();
@@ -59,6 +59,10 @@ public class EnemyGround : MonoBehaviour, IEnemy
         {
             UpdateNextNeighborFace();
         }
+
+        // Continuously update targetFace indicator
+        if (targetFace.state.EnemyIndicatorInstance != null)
+            targetFace.state.EnemyIndicatorInstance.SetType(EnemyIndicator.Type.Enemy);
     }
 
     private void UpdateNextNeighborFace()
@@ -95,9 +99,6 @@ public class EnemyGround : MonoBehaviour, IEnemy
     {
         targetFace = nextFace;    
         visitedFaces.Add(targetFace.faceId);
-
-        if (nextFace.state.EnemyIndicatorInstance != null)
-            nextFace.state.EnemyIndicatorInstance.SetType(EnemyIndicator.Type.Enemy);
     }
 
     private void UpdateMovementRotation()

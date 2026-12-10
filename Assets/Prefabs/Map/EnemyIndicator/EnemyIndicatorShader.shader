@@ -50,7 +50,7 @@ Shader "Custom/EnemyIndicator"
             float4 frag(v2f i) : SV_Target
             {
                 float3 finalColor = _Color.rgb * _Emission;
-                return float4(finalColor, _Color.a);
+                return float4(finalColor, _Emission <= 1.0 ? 0.6 : _Color.a);
             }
 
             ENDCG

@@ -115,6 +115,7 @@ Material:
     - _FillEmission: 6
     - _FillOpacity: 0.15
     - _FlipbookMode: 0
+    - _GlobalAlpha: 1
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
@@ -132,7 +133,7 @@ Material:
     - _QueueOffset: 0
     - _Radius: 0.5
     - _ReceiveShadows: 1
-    - _RingEmission: 100
+    - _RingEmission: 200
     - _Rotation: 0
     - _SampleGI: 0
     - _ScanDensity: 80

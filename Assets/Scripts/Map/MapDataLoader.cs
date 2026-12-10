@@ -406,6 +406,7 @@ public class MapDataLoader : MonoBehaviour
                 inst.transform.localScale = new Vector3(face.size.x, 0.1f, face.size.y);
 
                 face.state.EnemyIndicatorInstance = inst.GetComponent<EnemyIndicator>();
+                face.state.EnemyIndicatorInstance.SetupForFace(face, FacesById);
             }
         }
 
