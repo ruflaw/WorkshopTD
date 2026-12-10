@@ -75,6 +75,21 @@ public class FaceData
 [System.Serializable]
 public class FaceState
 {
+    private bool _active = false;
+    public bool active
+    {
+        get => _active;
+        set
+        {
+            _active = value;
+            if (_visualInstance != null)
+            {
+                _visualInstance.SetAllVFXVisible(value);
+                RefreshVisual();
+            }
+        }
+    }
+    
     public GameObject occupiedBy = null;
 
     private bool _wired = false;
@@ -270,6 +285,17 @@ public class MapDataLoader : MonoBehaviour
         );
     }
 
+    public void SetAllFacesActive(bool enabled)
+    {
+        if (CurrentMap == null || CurrentMap.faces == null)
+            return;
+        
+        foreach (FaceData face in CurrentMap.faces)
+        {
+            face.state.active = enabled;
+        }
+    }
+
     private void InitializeWiredRows()
     {
         if (CurrentMap == null || CurrentMap.faces == null)
@@ -298,6 +324,9 @@ public class MapDataLoader : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// All faces start non visible by default.
+    /// </summary>
     private void GenerateFaceVisuals()
     {
         ClearFaceVisuals();
@@ -351,6 +380,7 @@ public class MapDataLoader : MonoBehaviour
             visual.gameObject.SetActive(true);
 
             face.state.VisualInstance = visual;
+            face.state.active = false;
         }
 
         Debug.Log(

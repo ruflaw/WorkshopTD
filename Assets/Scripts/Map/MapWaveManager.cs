@@ -37,10 +37,15 @@ public class MapWaveManager : MonoBehaviour
             LoadWaveDataIntoSpawners();
     }
 
-    public void Start()
+    // public void Start()
+    // {
+    //     StartAllWaves();
+    // }
+
+    public void StartAllWaves()
     {
         if (maxNumberOfWaves > 0)
-            StartCoroutine(StartAllWaves());
+            StartCoroutine(StartAllWavesCoroutine());
     }
 
     private void OnValidate()
@@ -172,7 +177,7 @@ public class MapWaveManager : MonoBehaviour
         };
     }
 
-    private IEnumerator StartAllWaves()
+    private IEnumerator StartAllWavesCoroutine()
     {
         // Convert 1-based Inspector input to 0-based array index and clamp within valid bounds
         int startIndex = Mathf.Clamp(startingWave - 1, 0, maxNumberOfWaves - 1);

@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 public class MapInput : MonoBehaviour
@@ -180,8 +179,11 @@ public class MapInput : MonoBehaviour
             Vector3 hitPos = hit.point;
             FaceData closest = mapDataLoader.GetClosestFace(hitPos);
             currentAimedFace = closest;
+
+            static bool NonPlaceableFace(FaceData f) => f.typeIndex != (int)FaceType.Placeable;
+            static bool FaceInactive(FaceData f) => !f.state.active;
             
-            if (closest == null || closest.typeIndex != (int)FaceType.Placeable)
+            if (closest != null || NonPlaceableFace(closest) || FaceInactive(closest))
             {
                 upgradePopupMenu.visible = false;
                 inputCube.targetScale = Vector3.zero;
