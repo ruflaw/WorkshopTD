@@ -556,7 +556,7 @@ PrefabInstance:
     - target: {fileID: 2027460523889143028, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
       propertyPath: waveData
       value: 
-      objectReference: {fileID: 4900000, guid: 08955d02728c62146b51699b77c1daa9, type: 3}
+      objectReference: {fileID: 4900000, guid: f0b21d9116edbde42a8ac4012b949f97, type: 3}
     - target: {fileID: 2027460523889143028, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
       propertyPath: delayBetweenWaves
       value: 15

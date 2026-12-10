@@ -49,6 +49,7 @@ MonoBehaviour:
   - enemiesPrefabs:
     - {fileID: 1859528017594372940, guid: 060cd94f387b4ef4996702dd0e086f90, type: 3}
     - {fileID: 1859528017594372940, guid: b3d75d27ea32c1e47bca80863fa133d3, type: 3}
+    spawnDelays: []
 --- !u!1 &773879850431906115
 GameObject:
   m_ObjectHideFlags: 0
@@ -98,6 +99,7 @@ MonoBehaviour:
   - enemiesPrefabs:
     - {fileID: 1859528017594372940, guid: 060cd94f387b4ef4996702dd0e086f90, type: 3}
     - {fileID: 1859528017594372940, guid: b3d75d27ea32c1e47bca80863fa133d3, type: 3}
+    spawnDelays: []
 --- !u!1 &1017965586490571040
 GameObject:
   m_ObjectHideFlags: 0
@@ -378,6 +380,7 @@ MonoBehaviour:
   - enemiesPrefabs:
     - {fileID: 1859528017594372940, guid: 060cd94f387b4ef4996702dd0e086f90, type: 3}
     - {fileID: 1859528017594372940, guid: b3d75d27ea32c1e47bca80863fa133d3, type: 3}
+    spawnDelays: []
 --- !u!1 &1571292608352254291
 GameObject:
   m_ObjectHideFlags: 0
@@ -654,6 +657,7 @@ MonoBehaviour:
   - enemiesPrefabs:
     - {fileID: 1859528017594372940, guid: 060cd94f387b4ef4996702dd0e086f90, type: 3}
     - {fileID: 1859528017594372940, guid: b3d75d27ea32c1e47bca80863fa133d3, type: 3}
+    spawnDelays: []
 --- !u!1 &4161924544319928504
 GameObject:
   m_ObjectHideFlags: 0
@@ -703,6 +707,7 @@ MonoBehaviour:
   - enemiesPrefabs:
     - {fileID: 1859528017594372940, guid: 060cd94f387b4ef4996702dd0e086f90, type: 3}
     - {fileID: 1859528017594372940, guid: b3d75d27ea32c1e47bca80863fa133d3, type: 3}
+    spawnDelays: []
 --- !u!1 &4186687680540559399
 GameObject:
   m_ObjectHideFlags: 0
@@ -752,6 +757,7 @@ MonoBehaviour:
   - enemiesPrefabs:
     - {fileID: 1859528017594372940, guid: 060cd94f387b4ef4996702dd0e086f90, type: 3}
     - {fileID: 1859528017594372940, guid: b3d75d27ea32c1e47bca80863fa133d3, type: 3}
+    spawnDelays: []
 --- !u!1 &4261085407419628277
 GameObject:
   m_ObjectHideFlags: 0
@@ -834,6 +840,7 @@ MonoBehaviour:
   - enemiesPrefabs:
     - {fileID: 1859528017594372940, guid: 060cd94f387b4ef4996702dd0e086f90, type: 3}
     - {fileID: 1859528017594372940, guid: b3d75d27ea32c1e47bca80863fa133d3, type: 3}
+    spawnDelays: []
 --- !u!1 &5033917635028597940
 GameObject:
   m_ObjectHideFlags: 0
@@ -918,6 +925,7 @@ MonoBehaviour:
   - enemiesPrefabs:
     - {fileID: 1859528017594372940, guid: 060cd94f387b4ef4996702dd0e086f90, type: 3}
     - {fileID: 1859528017594372940, guid: b3d75d27ea32c1e47bca80863fa133d3, type: 3}
+    spawnDelays: []
 --- !u!1 &5613169522639429569
 GameObject:
   m_ObjectHideFlags: 0
@@ -967,6 +975,7 @@ MonoBehaviour:
   - enemiesPrefabs:
     - {fileID: 1859528017594372940, guid: 060cd94f387b4ef4996702dd0e086f90, type: 3}
     - {fileID: 1859528017594372940, guid: b3d75d27ea32c1e47bca80863fa133d3, type: 3}
+    spawnDelays: []
 --- !u!1 &7215764096058614911
 GameObject:
   m_ObjectHideFlags: 0
@@ -1153,6 +1162,7 @@ MonoBehaviour:
   mapJsonFile: {fileID: 4900000, guid: 872901d0268ce684a85f0d42bd2cf500, type: 3}
   initialWiredRows: 3
   rowTolerance: 0.01
+  facesStartActive: 0
   showDebugNodes: 0
   allowInPrefabIsolationMode: 0
   faceVisualPrefab: {fileID: 4336771827254730210, guid: 250a1d28bef89a8448f4bee4d423f29c, type: 3}
@@ -1212,16 +1222,16 @@ MonoBehaviour:
   - {fileID: 2898595380094383413}
   - {fileID: 5963755161976999840}
   - {fileID: 2320483485759723443}
-  waveData: {fileID: 0}
+  waveData: {fileID: 4900000, guid: f0b21d9116edbde42a8ac4012b949f97, type: 3}
+  startAllWavesOnStart: 0
   startingWave: 1
-  delayBetweenEnemies: 0.1
   delayBetweenWaves: 10
+  waitForSpawnEnd: 1
+  delayIsBeforeEnemy: 1
   basPrefab: {fileID: 1859528017594372940, guid: 060cd94f387b4ef4996702dd0e086f90, type: 3}
   volPrefab: {fileID: 1859528017594372940, guid: b3d75d27ea32c1e47bca80863fa133d3, type: 3}
   tanPrefab: {fileID: 1859528017594372940, guid: a72d475e0f8c67543bd9bd4abb491877, type: 3}
   fasPrefab: {fileID: 1859528017594372940, guid: 6d2085ca40c929c489e023bdfeaf5aec, type: 3}
-  initialSpawnerDelayRange: {x: 0, y: 1.5}
-  enemySpawnDelayRange: {x: 0.8, y: 1.2}
 --- !u!135 &1639928572222549816
 SphereCollider:
   m_ObjectHideFlags: 0
