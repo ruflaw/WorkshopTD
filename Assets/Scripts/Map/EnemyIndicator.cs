@@ -71,7 +71,7 @@ public class EnemyIndicator : MonoBehaviour
             ? fencesParentObject.GetComponentsInChildren<MeshRenderer>(true)
             : Array.Empty<MeshRenderer>();
 
-        SetType(Type.Inactive);
+        SetType(Type.Active);
 
         currentColor = targetColor;
         currentEmission = targetEmission;
