@@ -32,7 +32,7 @@ public class MapCurrencyManager : MonoBehaviour
     private void Set(int amount)
     {
         currentAmount = amount;
-        CurrencyChanged?.Invoke(currentAmount);
+        CurrencyChanged?.Invoke(Amount);
     }
 
     public void Add(int amount)

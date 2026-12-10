@@ -181,9 +181,17 @@ public class MapDataLoader : MonoBehaviour
     private void Start()
     {
         SetAllFacesActive(facesStartActive);
+
+        int ctx = 0;
+        foreach (var face in CurrentMap.faces)
+        {
+            if (face.typeIndex == (int)FaceType.Placeable)
+                ctx++;
+        }
+        print("Placement Face Count: " + ctx);
     }
 
-#if UNITY_EDITOR
+    #if UNITY_EDITOR
     private void OnEnable()
     {
         // Refresh nodes both in Edit Mode and when entering Play Mode in the Editor
