@@ -783,7 +783,7 @@ Transform:
   m_GameObject: {fileID: 4261085407419628277}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.05, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1227,7 +1227,6 @@ MonoBehaviour:
   startingWave: 1
   delayBetweenWaves: 10
   waitForSpawnEnd: 1
-  delayIsBeforeEnemy: 1
   basPrefab: {fileID: 1859528017594372940, guid: 060cd94f387b4ef4996702dd0e086f90, type: 3}
   volPrefab: {fileID: 1859528017594372940, guid: b3d75d27ea32c1e47bca80863fa133d3, type: 3}
   tanPrefab: {fileID: 1859528017594372940, guid: a72d475e0f8c67543bd9bd4abb491877, type: 3}
