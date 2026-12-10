@@ -93,6 +93,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MainHUD
   currencyManager: {fileID: 0}
   upgradeAction: {fileID: -5182485778416590135, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  alphaLerpSpeed: 10
   currencyLabel: {fileID: 1902499197403276490}
   canvasGroup: {fileID: 5560004342129806116}
   shortcutButtons:
@@ -100,6 +101,7 @@ MonoBehaviour:
   - {fileID: 6301956772598729541}
   - {fileID: 4264785693005959696}
   - {fileID: 1107505125815034720}
+  targetAlpha: 0
 --- !u!1 &1867216815624088416
 GameObject:
   m_ObjectHideFlags: 0

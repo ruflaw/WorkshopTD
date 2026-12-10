@@ -2,21 +2,15 @@ using UnityEngine;
 
 public class MainMenu : MonoBehaviour
 {
-    [SerializeField] private GameObject map;
-
-    private MapDataLoader dataLoader;
-    private MapWaveManager waveManager;
-
-    private void Start()
-    {
-        dataLoader = map.GetComponent<MapDataLoader>();
-        waveManager = map.GetComponent<MapWaveManager>();
-    }
+    [SerializeField] private MapDataLoader dataLoader;
+    [SerializeField] private MapWaveManager waveManager;
+    [SerializeField] private MainHUD mainHud;
 
     public void OnStartButtonPressed()
     {
         dataLoader.SetAllFacesActive(true);
         waveManager.StartAllWaves();
+        mainHud.targetAlpha = 1f;
         Destroy(this.gameObject);
     }
 
