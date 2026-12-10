@@ -8,13 +8,19 @@ public class MainHUD : MonoBehaviour
     [SerializeField] private MapCurrencyManager currencyManager;
     [SerializeField] private InputActionReference upgradeAction;
 
-    [Header("Labels")]
+    [Header("Visuals")]
+    [SerializeField] private float alphaLerpSpeed = 20f;
+
+    [Header("Objects")]
     [SerializeField] private TextMeshProUGUI currencyLabel;
+    [SerializeField] private CanvasGroup canvasGroup;
 
     [SerializeField] private List<ShortcutButton> shortcutButtons;
 
     private MapInput mapInput;
     private MapDataLoader dataLoader;
+
+    public float targetAlpha = 0f;
 
     public void Awake()
     {
@@ -25,6 +31,7 @@ public class MainHUD : MonoBehaviour
 
     private void Start()
     {
+        canvasGroup.alpha = 0f;
         UpdateCurrencyLabel(currencyManager.Amount);
     }
 
@@ -40,8 +47,15 @@ public class MainHUD : MonoBehaviour
 
     private void Update()
     {
+        // HUD Visuals
+        canvasGroup.alpha = Mathf.Lerp(
+            canvasGroup.alpha,
+            targetAlpha,
+            alphaLerpSpeed * Time.deltaTime
+        );
+
         FaceData aimedFace = mapInput.CurrentAimedFace;
-        if (aimedFace == null) return;
+        if (aimedFace == null || aimedFace.Inactive()) return;
 
         // Placement
         foreach (var button in shortcutButtons)

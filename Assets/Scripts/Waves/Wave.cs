@@ -5,4 +5,5 @@ using System;
 public class Wave
 {
     public GameObject[] enemiesPrefabs;
+    public float[] spawnDelays;
 }

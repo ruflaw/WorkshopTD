@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using UnityEngine;
 
 public class MapWaveManager : MonoBehaviour
@@ -62,12 +63,28 @@ public class MapWaveManager : MonoBehaviour
     {
         string[] lines = waveData.text.Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.RemoveEmptyEntries);
 
-        // Locate the header row ("Vague;S1;S2;...") dynamically
+        // Locate the header row ("Vague;S1;S2;...") dynamically and detect delimiter
         int firstDataRow = -1;
+        char delimiter = ';';
+
         for (int i = 0; i < lines.Length; i++)
         {
-            if (lines[i].TrimStart().StartsWith("Vague;", StringComparison.OrdinalIgnoreCase))
+            string trimmed = lines[i].TrimStart();
+            if (trimmed.StartsWith("Vague;", StringComparison.OrdinalIgnoreCase))
             {
+                delimiter = ';';
+                firstDataRow = i + 1;
+                break;
+            }
+            if (trimmed.StartsWith("Vague,", StringComparison.OrdinalIgnoreCase))
+            {
+                delimiter = ',';
+                firstDataRow = i + 1;
+                break;
+            }
+            if (trimmed.StartsWith("Vague\t", StringComparison.OrdinalIgnoreCase))
+            {
+                delimiter = '\t';
                 firstDataRow = i + 1;
                 break;
             }
@@ -75,7 +92,7 @@ public class MapWaveManager : MonoBehaviour
 
         if (firstDataRow == -1)
         {
-            Debug.LogError("Could not find Vague;S1... header row in waveData CSV.");
+            Debug.LogError("Could not find 'Vague;S1...' header row in waveData CSV.");
             return;
         }
 
@@ -89,14 +106,14 @@ public class MapWaveManager : MonoBehaviour
 
         for (int row = firstDataRow; row < lines.Length; row++)
         {
-            string[] cols = lines[row].Split(';');
+            string[] cols = lines[row].Split(delimiter);
             if (cols.Length <= 1) continue;
 
             // Stop if a Total footer row is ever present
-            if (cols[0].Trim().Equals("Total", StringComparison.OrdinalIgnoreCase))
-                break;
+            if (cols[0].Trim().Equals("Total", StringComparison.OrdinalIgnoreCase)) break;
 
             // Check if at least one spawner (cols 1..9) has sequence data for this wave
+            // Note: Cols 10..18 are "Contrôle" ("OK") and Cols 19..27 are "Suggestion groupée", which are ignored
             bool hasAnySpawnerData = false;
             for (int s = 0; s < SPAWNER_COUNT; s++)
             {
@@ -109,8 +126,7 @@ public class MapWaveManager : MonoBehaviour
             }
 
             // Skip empty wave rows (e.g., Waves 16-25)
-            if (!hasAnySpawnerData)
-                continue;
+            if (!hasAnySpawnerData) continue;
 
             validWaveCount++;
 
@@ -118,9 +134,15 @@ public class MapWaveManager : MonoBehaviour
             {
                 int colIndex = s + 1; // S1 is col 1, S2 is col 2, ..., S9 is col 9
                 string sequence = colIndex < cols.Length ? cols[colIndex].Trim() : string.Empty;
-                GameObject[] orderedPrefabs = ParseSequenceToPrefabs(sequence);
 
-                Wave wave = new Wave { enemiesPrefabs = orderedPrefabs };
+                ParseSequenceToWaveData(sequence, out GameObject[] orderedPrefabs, out float[] spawnDelays);
+
+                Wave wave = new Wave
+                {
+                    enemiesPrefabs = orderedPrefabs,
+                    spawnDelays = spawnDelays // <-- Update this field name if your Wave class uses a different name
+                };
+
                 spawnerWaves[s].Add(wave);
             }
         }
@@ -137,32 +159,65 @@ public class MapWaveManager : MonoBehaviour
         }
     }
 
-    private GameObject[] ParseSequenceToPrefabs(string sequence)
+    private void ParseSequenceToWaveData(string sequence, out GameObject[] prefabs, out float[] delays)
     {
         if (string.IsNullOrWhiteSpace(sequence))
-            return Array.Empty<GameObject>();
-
-        // RemoveEmptyEntries safely ignores trailing dashes (e.g. "0-1-0-")
-        string[] tokens = sequence.Split(new[] { '-' }, StringSplitOptions.RemoveEmptyEntries);
-        List<GameObject> prefabs = new List<GameObject>(tokens.Length);
-
-        foreach (string token in tokens)
         {
-            if (int.TryParse(token.Trim(), out int enemyId))
+            prefabs = Array.Empty<GameObject>();
+            delays = Array.Empty<float>();
+            return;
+        }
+
+        // Split entries by '|' (RemoveEmptyEntries safely ignores the trailing '|')
+        string[] entries = sequence.Split(new[] { '|' }, StringSplitOptions.RemoveEmptyEntries);
+
+        List<GameObject> prefabList = new List<GameObject>(entries.Length);
+        List<float> delayList = new List<float>(entries.Length);
+
+        foreach (string entry in entries)
+        {
+            string trimmedEntry = entry.Trim();
+            if (string.IsNullOrEmpty(trimmedEntry)) continue;
+
+            // Expected format: "ID-délai" (e.g., "0-1" or "3-0.5")
+            string[] parts = trimmedEntry.Split('-');
+
+            if (int.TryParse(parts[0].Trim(), out int enemyId))
             {
                 GameObject prefab = GetPrefabById(enemyId);
                 if (prefab != null)
                 {
-                    prefabs.Add(prefab);
+                    float delay = 0f;
+                    if (parts.Length > 1)
+                    {
+                        // Normalize comma to dot just in case, then parse with InvariantCulture
+                        string delayStr = parts[1].Trim().Replace(',', '.');
+                        if (!float.TryParse(delayStr, NumberStyles.Float, CultureInfo.InvariantCulture, out delay))
+                        {
+                            Debug.LogWarning($"Invalid delay '{parts[1]}' in entry '{trimmedEntry}' (sequence: '{sequence}'). Defaulting to 0s.");
+                        }
+                    }
+                    else
+                    {
+                        Debug.LogWarning($"Missing delay in entry '{trimmedEntry}' (sequence: '{sequence}'). Defaulting to 0s.");
+                    }
+
+                    prefabList.Add(prefab);
+                    delayList.Add(delay);
                 }
                 else
                 {
                     Debug.LogWarning($"No prefab assigned or unknown enemy ID {enemyId} in sequence '{sequence}'.");
                 }
             }
+            else
+            {
+                Debug.LogWarning($"Invalid enemy ID '{parts[0]}' in entry '{trimmedEntry}' (sequence: '{sequence}').");
+            }
         }
 
-        return prefabs.ToArray();
+        prefabs = prefabList.ToArray();
+        delays = delayList.ToArray();
     }
 
     private GameObject GetPrefabById(int id)

@@ -70,6 +70,9 @@ public class FaceData
             _ => -1
         };
     }
+
+    public bool NonPlaceable() => typeIndex != (int)FaceType.Placeable;
+    public bool Inactive() => !state.active;
 }
 
 [System.Serializable]

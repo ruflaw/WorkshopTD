@@ -94,6 +94,7 @@ MonoBehaviour:
   currencyManager: {fileID: 0}
   upgradeAction: {fileID: -5182485778416590135, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   currencyLabel: {fileID: 1902499197403276490}
+  canvasGroup: {fileID: 5560004342129806116}
   shortcutButtons:
   - {fileID: 1115714177947499499}
   - {fileID: 6301956772598729541}
