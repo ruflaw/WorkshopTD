@@ -103,7 +103,7 @@ public class MainHUD : MonoBehaviour
 
                     currencyManager.Add(-cost);
                     aimedFace.state.occupiedBy = spawnedInstance;
-                    mapInput.PlaceObjectOnFaceInstantly(spawnedInstance, aimedFace);
+                    MapInput.PlaceObjectOnFaceInstantly(spawnedInstance, aimedFace);
                 }
                 else
                 {
@@ -134,7 +134,7 @@ public class MainHUD : MonoBehaviour
                     var upgradedTowerInstance = Instantiate(towerUpgrade.upgradedPrefab);
 
                     aimedFace.state.occupiedBy = upgradedTowerInstance;
-                    mapInput.PlaceObjectOnFaceInstantly(upgradedTowerInstance, aimedFace);
+                    MapInput.PlaceObjectOnFaceInstantly(upgradedTowerInstance, aimedFace);
                 }
             }
         }

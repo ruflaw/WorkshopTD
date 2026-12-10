@@ -1183,6 +1183,7 @@ MonoBehaviour:
   camera: {fileID: 8403384040014539875}
   upgradePopupMenu: {fileID: 6960115913469942815}
   inputCubePrefab: {fileID: 1805202710221245857, guid: 4f359174adacaad438c1b1cd2fd3b88e, type: 3}
+  enemyIndicatorPrefab: {fileID: 196536179304651300, guid: 12d8b24df169261469c3252c494b45da, type: 3}
   mousePressOrbitAction: {fileID: -1680190386980627800, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   orbitAction: {fileID: -1571503211467520809, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   zoomAction: {fileID: 4397429144919089724, guid: 052faaac586de48259a63d0c4782560b, type: 3}

@@ -115,6 +115,7 @@ Material:
     - _FillEmission: 1
     - _FillOpacity: 0.15
     - _FlipbookMode: 0
+    - _GlobalAlpha: 1
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0

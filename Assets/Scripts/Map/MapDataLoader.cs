@@ -109,6 +109,17 @@ public class FaceState
         }
     }
 
+    private EnemyIndicator _enemyIndicatorInstance;
+    public EnemyIndicator EnemyIndicatorInstance
+    {
+        get => _enemyIndicatorInstance;
+        set
+        {
+            _enemyIndicatorInstance = value;
+        }
+    }
+    
+
     public bool wired
     {
         get => _wired;
@@ -158,6 +169,7 @@ public class MapDataLoader : MonoBehaviour
 
     [Header("Face Visuals")]
     [SerializeField] private GameObject faceVisualPrefab;
+    [SerializeField] private GameObject enemyIndicatorPrefab;
     [SerializeField] private float faceVisualOffset = 0.01f;
 
     private Transform _faceVisualContainer;
@@ -181,14 +193,6 @@ public class MapDataLoader : MonoBehaviour
     private void Start()
     {
         SetAllFacesActive(facesStartActive);
-
-        int ctx = 0;
-        foreach (var face in CurrentMap.faces)
-        {
-            if (face.typeIndex == (int)FaceType.Placeable)
-                ctx++;
-        }
-        print("Placement Face Count: " + ctx);
     }
 
     #if UNITY_EDITOR
@@ -340,6 +344,7 @@ public class MapDataLoader : MonoBehaviour
             face.state.wired = currentRow < initialWiredRows;
         }
     }
+    
 
     /// <summary>
     /// All faces start non visible by default.
@@ -360,50 +365,51 @@ public class MapDataLoader : MonoBehaviour
             return;
         }
 
-        _faceVisualContainer =
-            new GameObject("FaceVisuals").transform;
-
+        _faceVisualContainer = new GameObject("FaceVisuals").transform;
         if (!Application.IsPlaying(gameObject))
         {
-            _faceVisualContainer.gameObject.hideFlags =
-                HideFlags.DontSave;
+            _faceVisualContainer.gameObject.hideFlags = HideFlags.DontSave;
         }
-
         _faceVisualContainer.SetParent(transform, false);
 
         foreach (FaceData face in CurrentMap.faces)
         {
-            if (face.typeIndex != (int)FaceType.Placeable) continue;
+            if (face.typeIndex == (int)FaceType.Placeable)
+            {
+                MapFaceVisual visual = Instantiate(
+                    faceVisualPrefab,
+                    _faceVisualContainer
+                ).GetComponent<MapFaceVisual>();
 
-            MapFaceVisual visual = Instantiate(
-                faceVisualPrefab,
-                _faceVisualContainer
-            ).GetComponent<MapFaceVisual>();
+                visual.gameObject.name = $"FaceVisual_{face.faceId}";
 
-            visual.gameObject.name = $"FaceVisual_{face.faceId}";
-
-            Vector3 normal = face.normal.normalized;
-
-            visual.transform.localPosition =
-                face.center + normal * faceVisualOffset;
-
-            visual.transform.localRotation =
-                normal != Vector3.zero
+                Vector3 normal = face.normal.normalized;
+                visual.transform.localPosition = face.center + normal * faceVisualOffset;
+                visual.transform.localRotation = normal != Vector3.zero
                     ? Quaternion.LookRotation(normal)
                     : Quaternion.identity;
 
-            visual.SetSize(face.size);
+                visual.SetSize(face.size);
+                visual.gameObject.SetActive(true);
 
-            visual.gameObject.SetActive(true);
+                face.state.VisualInstance = visual;
+                face.state.active = false;
+            }
+            else if (face.typeIndex == (int)FaceType.Walkable)
+            {
+                if (enemyIndicatorPrefab == null) continue;
 
-            face.state.VisualInstance = visual;
-            face.state.active = false;
+                GameObject inst = Instantiate(enemyIndicatorPrefab, _faceVisualContainer);
+                inst.name = $"EnemyIndicator_{face.faceId}";
+
+                MapInput.PlaceObjectOnFaceInstantly(inst, face);
+                inst.transform.localScale = new Vector3(face.size.x, 0.1f, face.size.y);
+
+                face.state.EnemyIndicatorInstance = inst.GetComponent<EnemyIndicator>();
+            }
         }
 
-        Debug.Log(
-            $"Generated {_faceVisualContainer.childCount} face visuals.",
-            this
-        );
+        Debug.Log($"Generated {_faceVisualContainer.childCount} face visuals.", this);
     }
 
     private void ClearFaceVisuals()
@@ -414,12 +420,14 @@ public class MapDataLoader : MonoBehaviour
             foreach (FaceData face in CurrentMap.faces)
             {
                 if (face.state != null)
+                {
                     face.state.VisualInstance = null;
+                    face.state.EnemyIndicatorInstance = null;
+                }
             }
         }
 
-        if (_faceVisualContainer == null)
-            return;
+        if (_faceVisualContainer == null) return;
 
         if (Application.IsPlaying(gameObject))
         {
@@ -433,6 +441,7 @@ public class MapDataLoader : MonoBehaviour
 
         _faceVisualContainer = null;
     }
+
 
     /// <summary>
     /// Helper to find the closest face to a raycast hit point on the mesh.

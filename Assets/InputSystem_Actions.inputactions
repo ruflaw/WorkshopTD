@@ -37,16 +37,6 @@
                     "priority": 0
                 },
                 {
-                    "name": "PlaceObject",
-                    "type": "Button",
-                    "id": "d5981700-df64-4fc6-8c84-3bf464a33a64",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
                     "name": "Tower1",
                     "type": "Button",
                     "id": "6b4cbf0d-2f9f-4313-a841-fe60d46e0aeb",
@@ -149,28 +139,6 @@
                     "processors": "",
                     "groups": "",
                     "action": "ZoomAction",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "76d16fdf-31fc-4bac-be0b-44cc8973bb1e",
-                    "path": "<Mouse>/leftButton",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "PlaceObject",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "5a8fcdb3-00fc-4230-bb60-6940fbc2191f",
-                    "path": "<Gamepad>/buttonSouth",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "PlaceObject",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

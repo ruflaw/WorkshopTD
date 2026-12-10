@@ -1217,6 +1217,10 @@ PrefabInstance:
       propertyPath: initialWiredRows
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 7915570590576958144, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
+      propertyPath: enemyIndicatorPrefab
+      value: 
+      objectReference: {fileID: 196536179304651300, guid: 12d8b24df169261469c3252c494b45da, type: 3}
     - target: {fileID: 8043924072238689383, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

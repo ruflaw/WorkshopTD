@@ -93,8 +93,11 @@ public class EnemyGround : MonoBehaviour, IEnemy
 
     private void MoveToFace(FaceData nextFace)
     {
-        targetFace = nextFace;
+        targetFace = nextFace;    
         visitedFaces.Add(targetFace.faceId);
+
+        if (nextFace.state.EnemyIndicatorInstance != null)
+            nextFace.state.EnemyIndicatorInstance.SetType(EnemyIndicator.Type.Enemy);
     }
 
     private void UpdateMovementRotation()

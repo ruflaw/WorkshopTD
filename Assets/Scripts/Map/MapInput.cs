@@ -51,6 +51,8 @@ public class MapInput : MonoBehaviour
 
     private void Start()
     {
+        mapDataLoader = GetComponent<MapDataLoader>();
+        currencyManager = GetComponent<MapCurrencyManager>();
         // Input & PopupMenu
         inputCube = Instantiate(inputCubePrefab).GetComponent<MapInputCube>();
         inputCube.state = MapInputCube.State.EmptyUnlocked;
@@ -68,9 +70,6 @@ public class MapInput : MonoBehaviour
                 Mathf.Abs(camera.transform.localPosition.z), maxZoom, minZoom);
         }
 
-        mapDataLoader = GetComponent<MapDataLoader>();
-        currencyManager = GetComponent<MapCurrencyManager>();
-        
         Vector3 localPos = camera.transform.localPosition;
         localPos.z = -targetZoom;
         camera.transform.localPosition = localPos;
@@ -261,7 +260,7 @@ public class MapInput : MonoBehaviour
     }
 
 
-    public void PlaceObjectOnFaceInstantly(GameObject gameObject, FaceData face)
+    static public void PlaceObjectOnFaceInstantly(GameObject gameObject, FaceData face)
     {
         gameObject.transform.position = face.center;
         Vector3 poleAxis = Vector3.up; 
