@@ -62,7 +62,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Galaxy:
-        m_Texture: {fileID: 8900000, guid: 7aa7ac44768e68f4b98345d62c64b36f, type: 3}
+        m_Texture: {fileID: 8900000, guid: ed444c628ce2c2c4a991949b41fcaf8c, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
@@ -86,7 +86,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Stars:
-        m_Texture: {fileID: 8900000, guid: 7aa7ac44768e68f4b98345d62c64b36f, type: 3}
+        m_Texture: {fileID: 8900000, guid: def2a9a5a506e98459e8a09ce1144766, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - unity_Lightmaps:
@@ -144,9 +144,9 @@ Material:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
-    - _Galaxy_Color: {r: 0.18823531, g: 0.21176472, b: 0.32156864, a: 1}
+    - _Galaxy_Color: {r: 0.560155, g: 0.5512638, b: 0.7169812, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
     - _StarsOffset: {r: 0, g: 0, b: 0, a: 0}
-    - _Stars_Color: {r: 0.41960785, g: 0.8862745, b: 1, a: 1}
+    - _Stars_Color: {r: 0.6839622, g: 0.8453096, b: 1, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
