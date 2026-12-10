@@ -180,7 +180,7 @@ public class MapInput : MonoBehaviour
             FaceData closest = mapDataLoader.GetClosestFace(hitPos);
             currentAimedFace = closest;
             
-            if (closest != null || closest.Inactive() || closest.NonPlaceable())
+            if (closest == null || closest.Inactive() || closest.NonPlaceable())
             {
                 upgradePopupMenu.visible = false;
                 inputCube.targetScale = Vector3.zero;

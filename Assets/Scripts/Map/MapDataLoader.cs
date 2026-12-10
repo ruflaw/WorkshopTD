@@ -152,6 +152,7 @@ public class MapDataLoader : MonoBehaviour
     [SerializeField, Min(0.0001f)] private float rowTolerance = 0.01f;
 
     [Header("Editor Debug")]
+    [SerializeField] private bool facesStartActive = false;
     [SerializeField] private bool showDebugNodes = true;
     [SerializeField] private bool allowInPrefabIsolationMode = false;
 
@@ -175,6 +176,11 @@ public class MapDataLoader : MonoBehaviour
     private void Awake()
     {
         TryLoadMap();
+    }
+
+    private void Start()
+    {
+        SetAllFacesActive(facesStartActive);
     }
 
 #if UNITY_EDITOR

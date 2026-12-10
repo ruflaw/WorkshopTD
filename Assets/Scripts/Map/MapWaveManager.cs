@@ -12,6 +12,7 @@ public class MapWaveManager : MonoBehaviour
     [SerializeField] private TextAsset waveData;
     
     [Header("Wave Settings")]
+    [SerializeField] private bool startAllWavesOnStart = false;
     [Tooltip("1-based wave number to start on (e.g., 1 = first wave, 5 = fifth wave).")]
     [Min(1)]
     [SerializeField] private int startingWave = 1;
@@ -38,10 +39,11 @@ public class MapWaveManager : MonoBehaviour
             LoadWaveDataIntoSpawners();
     }
 
-    // public void Start()
-    // {
-    //     StartAllWaves();
-    // }
+    public void Start()
+    {
+        if (startAllWavesOnStart)
+            StartAllWaves();
+    }
 
     public void StartAllWaves()
     {
