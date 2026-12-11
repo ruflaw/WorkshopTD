@@ -86,11 +86,11 @@ MonoBehaviour:
     color: {r: 0.22745098, g: 0.48915035, b: 0.58431375, a: 1}
     emissionIntensity: 0.5
   activeState:
-    color: {r: 0, g: 0.5000001, b: 1, a: 1}
-    emissionIntensity: 15
+    color: {r: 0, g: 0.3513453, b: 1, a: 1}
+    emissionIntensity: 5
   enemyState:
-    color: {r: 1, g: 0.25, b: 0, a: 1}
-    emissionIntensity: 15
+    color: {r: 1, g: 0.14508255, b: 0, a: 1}
+    emissionIntensity: 10
   transitionSpeed: 20
   enemyResetDelay: 2.5
 --- !u!1001 &3488291409230469921
