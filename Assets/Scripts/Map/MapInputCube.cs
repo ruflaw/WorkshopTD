@@ -37,18 +37,18 @@ public class MapInputCube : MonoBehaviour
         }
     }
 
-    public void Awake()
+    private void Awake()
     {
         transform.localScale = targetScale;        
         meshRenderer = GetComponent<MeshRenderer>();
     }
 
-    public void Update()
+    private void Update()
     {
         transform.localScale = Vector3.Lerp(
             transform.localScale,
             targetScale,
-            Time.deltaTime * SCALE_TRANSITION_SPEED
+            Time.unscaledDeltaTime * SCALE_TRANSITION_SPEED
         );
     }
 }

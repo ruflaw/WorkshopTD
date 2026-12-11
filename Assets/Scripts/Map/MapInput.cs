@@ -107,6 +107,8 @@ public class MapInput : MonoBehaviour
 
         Vector2 rotationDelta = Vector2.zero;
 
+        float dt = Time.unscaledDeltaTime;
+
         // Mouse Drag Orbit
         if (mousePressOrbitAction.action.IsPressed() && Mouse.current != null)
         {
@@ -119,7 +121,7 @@ public class MapInput : MonoBehaviour
         if (stickInput.sqrMagnitude > 0.001f)
         {
             currentlyOrbitingCam = true;
-            rotationDelta += stickInput * (baseControllerSensitivity * Time.deltaTime);
+            rotationDelta += stickInput * (baseControllerSensitivity * dt);
         }
 
         // Smooth rotation
@@ -127,7 +129,7 @@ public class MapInput : MonoBehaviour
         targetPitch = Mathf.Clamp(
             targetPitch - rotationDelta.y, -90f, 90f);
 
-        float t = 1f - Mathf.Exp(-Time.deltaTime / Mathf.Max(0.0001f, smoothTime));
+        float t = 1f - Mathf.Exp(-dt / Mathf.Max(0.0001f, smoothTime));
         currentYaw = Mathf.Lerp(currentYaw, targetYaw, t);
         currentPitch = Mathf.Lerp(currentPitch, targetPitch, t);
 
@@ -192,7 +194,7 @@ public class MapInput : MonoBehaviour
                 closest.size.y
             );
 
-            PlaceObjectOnFace(inputCube.gameObject, closest, 0.005f);
+            PlaceObjectOnFace(Time.unscaledDeltaTime, inputCube.gameObject, closest, 0.005f);
             upgradePopupMenu.visible = false;
 
             // Change color of the input cube based on whether the face is wired yet or not/upgradable or not.
@@ -248,8 +250,8 @@ public class MapInput : MonoBehaviour
             Mathf.DeltaAngle(0f, angles.x);
     }
 
-    // TODO: Move these in state files
-    public void PlaceObjectOnFace(GameObject gameObject, FaceData face, float verticalOffset = 0f)
+
+    public void PlaceObjectOnFace(float dt, GameObject gameObject, FaceData face, float verticalOffset = 0f)
     {
         // Offset the target position outward along the face's normal
         Vector3 targetPosition = face.center + (face.normal * verticalOffset);
@@ -257,7 +259,7 @@ public class MapInput : MonoBehaviour
         gameObject.transform.position = Vector3.Lerp(
             gameObject.transform.position,
             targetPosition,
-            Time.deltaTime * objectPlacementLerpSpeed
+            dt * objectPlacementLerpSpeed
         );
 
         Vector3 poleAxis = Vector3.up;

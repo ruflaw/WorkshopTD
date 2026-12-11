@@ -1197,8 +1197,8 @@ MonoBehaviour:
     m_Bits: 64
   objectPlacementLerpSpeed: 30
   objectPlacementInvalidLerpSpeed: 0.7
-  mouseSensitivity: 0.2
-  controllerSensitivity: 120
+  baseMouseSensitivity: 0.2
+  baseControllerSensitivity: 120
   smoothTime: 0.12
 --- !u!114 &2027460523889143028
 MonoBehaviour:
@@ -1341,7 +1341,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6596795117464980327, guid: fd9471dd41e21d6458a499f97def9f26, type: 3}
       propertyPath: m_Name
-      value: PopupMenu
+      value: UpgradePopupMenu
       objectReference: {fileID: 0}
     - target: {fileID: 6596795117464980327, guid: fd9471dd41e21d6458a499f97def9f26, type: 3}
       propertyPath: m_IsActive
