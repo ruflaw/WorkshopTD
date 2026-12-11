@@ -8,12 +8,10 @@ public class MainHUD : MonoBehaviour
     [SerializeField] private MapCurrencyManager currencyManager;
     [SerializeField] private InputActionReference upgradeAction;
 
-    [Header("Visuals")]
-    [SerializeField] private float alphaLerpSpeed = 20f;
-
     [Header("Objects")]
     [SerializeField] private TextMeshProUGUI currencyLabel;
     [SerializeField] private CanvasGroup canvasGroup;
+    [SerializeField] internal CanvasGroupFader canvasGroupFader;
 
     [SerializeField] private List<ShortcutButton> shortcutButtons;
 
@@ -47,13 +45,6 @@ public class MainHUD : MonoBehaviour
 
     private void Update()
     {
-        // HUD Visuals
-        canvasGroup.alpha = Mathf.Lerp(
-            canvasGroup.alpha,
-            targetAlpha,
-            alphaLerpSpeed * Time.deltaTime
-        );
-
         FaceData aimedFace = mapInput.CurrentAimedFace;
         if (aimedFace == null || aimedFace.Inactive()) return;
 

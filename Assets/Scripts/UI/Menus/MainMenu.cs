@@ -7,6 +7,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private MapWaveManager waveManager;
     [SerializeField] private MainHUD mainHud;
     [SerializeField] private CanvasGroup mainMenuCanvasGroup;
+    [SerializeField] private CanvasGroupFader mainMenuCanvasGroupFader;
 
     private MapInput mapInput;
     private Transform cameraArm;
@@ -18,7 +19,6 @@ public class MainMenu : MonoBehaviour
     [Header("Animation")]
     [SerializeField] private float slowRotateSpeed = 10f;
     [SerializeField] private float slowPitchSpeed = 5f;
-    [SerializeField] private float mainMenuFadeSpeed = 15f;
 
     [Header("Start Rotation")]
     [Min(0.01f)]
@@ -37,8 +37,6 @@ public class MainMenu : MonoBehaviour
 
     private float idleYaw;
     private float idlePitch;
-
-
 
     private void Awake()
     {
@@ -72,12 +70,6 @@ public class MainMenu : MonoBehaviour
 
     private void UpdateStartAnimation()
     {
-        mainMenuCanvasGroup.alpha = Mathf.Lerp(
-            mainMenuCanvasGroup.alpha,
-            0f,
-            mainMenuFadeSpeed * Time.deltaTime
-        );
-
         rotationElapsed += Time.deltaTime;
 
         float t = Mathf.Clamp01(
@@ -108,6 +100,10 @@ public class MainMenu : MonoBehaviour
             return;
         }
 
+        mainMenuCanvasGroupFader.FadeOut();
+        mainMenuCanvasGroup.interactable = false;
+        mainMenuCanvasGroup.blocksRaycasts = false;
+
         Vector3 direction =
             waveManager.FirstSpawner.position - cameraArm.position;
 
@@ -132,15 +128,14 @@ public class MainMenu : MonoBehaviour
 
         rotationElapsed = 0f;
         animationStarted = true;
-
-        mainMenuCanvasGroup.interactable = false;
-        mainMenuCanvasGroup.blocksRaycasts = false;
     }
 
     public void StartGame()
     {
         mapInput.SyncCameraRotation();
         mapInput.enabled = true;
+
+        mainHud.canvasGroupFader.FadeIn();
 
         dataLoader.SetAllFacesActive(true);
         waveManager.StartAllWaves();

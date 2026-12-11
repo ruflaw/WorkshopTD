@@ -94,9 +94,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MainHUD
   currencyManager: {fileID: 0}
   upgradeAction: {fileID: -5182485778416590135, guid: 052faaac586de48259a63d0c4782560b, type: 3}
-  alphaLerpSpeed: 10
   currencyLabel: {fileID: 1902499197403276490}
   canvasGroup: {fileID: 5560004342129806116}
+  canvasGroupFader: {fileID: 7836508323989071500}
   shortcutButtons:
   - {fileID: 1115714177947499499}
   - {fileID: 6301956772598729541}
@@ -902,6 +902,7 @@ GameObject:
   - component: {fileID: 4334956845864084637}
   - component: {fileID: 8734440369248027395}
   - component: {fileID: 5560004342129806116}
+  - component: {fileID: 7836508323989071500}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -1005,6 +1006,20 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &7836508323989071500
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9075461195654075752}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9800973af9d36e043918c3c0023384e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CanvasGroupFader
+  fadeSpeed: 15
+  startsVisible: 0
 --- !u!1001 &4102629733780888635
 PrefabInstance:
   m_ObjectHideFlags: 0

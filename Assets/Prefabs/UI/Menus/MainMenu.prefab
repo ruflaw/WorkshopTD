@@ -239,6 +239,7 @@ GameObject:
   - component: {fileID: 625059849287282477}
   - component: {fileID: 8125632178929889958}
   - component: {fileID: 4958081148623123270}
+  - component: {fileID: 4330181868923290905}
   m_Layer: 0
   m_Name: Canvas
   m_TagString: Untagged
@@ -342,6 +343,20 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
+--- !u!114 &4330181868923290905
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2802739734998697745}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9800973af9d36e043918c3c0023384e1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CanvasGroupFader
+  fadeSpeed: 15
+  startsVisible: 1
 --- !u!1 &3307732543627485656
 GameObject:
   m_ObjectHideFlags: 0
@@ -528,10 +543,10 @@ MonoBehaviour:
   waveManager: {fileID: 0}
   mainHud: {fileID: 0}
   mainMenuCanvasGroup: {fileID: 4958081148623123270}
+  mainMenuCanvasGroupFader: {fileID: 4330181868923290905}
   skipAnimations: 0
   slowRotateSpeed: 4
   slowPitchSpeed: 2
-  mainMenuFadeSpeed: 30
   rotationDuration: 1.25
   fullYawRotations: 3
   fullPitchRotations: 1
