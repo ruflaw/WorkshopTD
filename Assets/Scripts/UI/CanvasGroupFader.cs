@@ -1,10 +1,11 @@
+using UnityEditor;
 using UnityEngine;
 
 [RequireComponent(typeof(CanvasGroup))]
 public class CanvasGroupFader : MonoBehaviour
 {
     [SerializeField] private float fadeSpeed = 15f;
-    [SerializeField] private bool startsVisible = true;
+    public bool startsVisible = true;
 
     private bool visible = true;
     private CanvasGroup canvasGroup;
@@ -14,8 +15,9 @@ public class CanvasGroupFader : MonoBehaviour
         canvasGroup = GetComponent<CanvasGroup>();
 
         visible = startsVisible;
-        canvasGroup.alpha = startsVisible ? 1f : 0f;
-        canvasGroup = GetComponent<CanvasGroup>();
+        canvasGroup.interactable = visible;
+        canvasGroup.blocksRaycasts = visible;
+        canvasGroup.alpha = visible ? 1f : 0f;
     }
 
     private void Update()
@@ -27,6 +29,17 @@ public class CanvasGroupFader : MonoBehaviour
         );
     }
 
-    public void FadeIn() => visible = true;
-    public void FadeOut() => visible = false;
+    public void FadeIn()
+    {
+        visible = true;
+        canvasGroup.interactable = true;
+        canvasGroup.blocksRaycasts = true;
+    }
+
+    public void FadeOut()
+    {
+        visible = false;
+        canvasGroup.interactable = false;
+        canvasGroup.blocksRaycasts = false;
+    }
 }

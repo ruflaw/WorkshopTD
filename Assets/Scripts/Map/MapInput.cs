@@ -29,8 +29,8 @@ public class MapInput : MonoBehaviour
     [SerializeField] internal float objectPlacementInvalidLerpSpeed = 0.4f;
 
     [Header("Player Settings")]
-    [SerializeField] private float mouseSensitivity = 0.2f;
-    [SerializeField] private float controllerSensitivity = 120f;
+    [SerializeField] private float baseMouseSensitivity = 0.2f;
+    [SerializeField] private float baseControllerSensitivity = 120f;
     [SerializeField] private float smoothTime = 0.12f; // Lower = snappier, Higher = floatier
 
     private float targetYaw;
@@ -111,7 +111,7 @@ public class MapInput : MonoBehaviour
         if (mousePressOrbitAction.action.IsPressed() && Mouse.current != null)
         {
             currentlyOrbitingCam = true;
-            rotationDelta += Mouse.current.delta.ReadValue() * mouseSensitivity;
+            rotationDelta += Mouse.current.delta.ReadValue() * baseMouseSensitivity * PlayerSettings.mouseSens;
         }
 
         // Controller Stick Orbit
@@ -119,7 +119,7 @@ public class MapInput : MonoBehaviour
         if (stickInput.sqrMagnitude > 0.001f)
         {
             currentlyOrbitingCam = true;
-            rotationDelta += stickInput * (controllerSensitivity * Time.deltaTime);
+            rotationDelta += stickInput * (baseControllerSensitivity * Time.deltaTime);
         }
 
         // Smooth rotation

@@ -1,13 +1,15 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Menu))]
 public class MainMenu : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private MapDataLoader dataLoader;
     [SerializeField] private MapWaveManager waveManager;
     [SerializeField] private MainHUD mainHud;
-    [SerializeField] private CanvasGroup mainMenuCanvasGroup;
-    [SerializeField] private CanvasGroupFader mainMenuCanvasGroupFader;
+
+    [Header("Transitions")]
+    [SerializeField] private Menu optionsMenu;
 
     private MapInput mapInput;
     private Transform cameraArm;
@@ -27,6 +29,7 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private int fullYawRotations = 3;
     [SerializeField] private int fullPitchRotations = 2;
 
+    private Menu menu;
     private float rotationElapsed;
 
     private float startYaw;
@@ -40,8 +43,11 @@ public class MainMenu : MonoBehaviour
 
     private void Awake()
     {
+        menu = GetComponent<Menu>();
         mapInput = waveManager.GetComponent<MapInput>();
         cameraArm = mapInput.cameraArm.transform;
+
+        optionsMenu.canvasGroupFader.startsVisible = false;
 
         mapInput.enabled = false;
 
@@ -100,9 +106,7 @@ public class MainMenu : MonoBehaviour
             return;
         }
 
-        mainMenuCanvasGroupFader.FadeOut();
-        mainMenuCanvasGroup.interactable = false;
-        mainMenuCanvasGroup.blocksRaycasts = false;
+        menu.canvasGroupFader.FadeOut();
 
         Vector3 direction =
             waveManager.FirstSpawner.position - cameraArm.position;
@@ -150,7 +154,18 @@ public class MainMenu : MonoBehaviour
         if (animationStarted)
             return;
 
+        menu.canvasGroupFader.FadeOut();
+
+        optionsMenu.canvasGroupFader.FadeIn();
+        optionsMenu.GoBackRequested += BackToMainMenu;
+
         Debug.Log("To implement!");
+    }
+
+    public void BackToMainMenu()
+    {
+        optionsMenu.GoBackRequested -= BackToMainMenu;
+        menu.canvasGroupFader.FadeIn();
     }
 
     public void OnQuitButtonPressed()
