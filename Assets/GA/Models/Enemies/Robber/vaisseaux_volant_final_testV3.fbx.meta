@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: c5514da4ee1ecad4bb47762de743b11b
+guid: c2ad446c6997b574895a04127bd56e8b
 ModelImporter:
   serializedVersion: 24600
   internalIDToNameTable: []
@@ -8,6 +8,16 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: openPBR_shader1
+    second: {fileID: 2100000, guid: 6efe2ef55dcc8fd4ab9a58343931e79e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: pasted__lambert3
+    second: {fileID: 2100000, guid: 6efe2ef55dcc8fd4ab9a58343931e79e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: standardSurface3
     second: {fileID: 2100000, guid: 6efe2ef55dcc8fd4ab9a58343931e79e, type: 2}
   materials:
     materialImportMode: 2
