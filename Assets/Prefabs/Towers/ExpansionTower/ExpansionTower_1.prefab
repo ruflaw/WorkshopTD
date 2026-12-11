@@ -163,6 +163,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8ded59cbb8a24fb40965edf0f4b94d93, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExpansionTower
+  expansionSize: 7
 --- !u!1 &4510210779209375111
 GameObject:
   m_ObjectHideFlags: 0

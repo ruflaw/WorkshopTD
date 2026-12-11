@@ -1,47 +1,51 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 /// <summary>
-/// Empty component placed on expansion tower to know what to do when placing it in MainHUD
+/// Expands the wired area around the expansion tower.
 /// </summary>
 public class ExpansionTower : MonoBehaviour, ITower
 {
+    [SerializeField, Min(3)] private int expansionSize = 5;
+
     public void Initialize(FaceData face, MapDataLoader dataLoader)
     {
-        // ------ 3X3 Expansion
-        // foreach (FaceDirection direction in System.Enum.GetValues(typeof(FaceDirection)))
-        // {
-        //     int neighborId = face.GetNeighbor(direction);
+        int radius = Mathf.Max(3, expansionSize) / 2;
 
-        //     if (neighborId == -1)
-        //         continue;
+        HashSet<FaceData> visited = new HashSet<FaceData>();
+        Queue<FaceData> queue = new Queue<FaceData>();
 
-        //     if (dataLoader.FacesById.TryGetValue(neighborId, out FaceData neighbor))
-        //     {
-        //         neighbor.state.wired = true;
-        //     }
-        // }
+        face.state.wired = true;
+        visited.Add(face);
+        queue.Enqueue(face);
 
-        // ------ 5X5 Expansion
-        foreach (FaceDirection direction in System.Enum.GetValues(typeof(FaceDirection)))
+        for (int depth = 0; depth < radius; depth++)
         {
-            int neighborId = face.GetNeighbor(direction);
+            int count = queue.Count;
 
-            if (!dataLoader.FacesById.TryGetValue(neighborId, out FaceData neighbor))
-                continue;
-
-            neighbor.state.wired = true;
-
-            foreach (FaceDirection subDirection in System.Enum.GetValues(typeof(FaceDirection)))
+            for (int i = 0; i < count; i++)
             {
-                int subNeighborId = neighbor.GetNeighbor(subDirection);
+                FaceData current = queue.Dequeue();
 
-                if (dataLoader.FacesById.TryGetValue(subNeighborId, out FaceData subNeighbor))
+                foreach (FaceDirection direction in
+                    System.Enum.GetValues(typeof(FaceDirection)))
                 {
-                    subNeighbor.state.wired = true;
+                    int neighborId = current.GetNeighbor(direction);
+
+                    if (neighborId == -1)
+                        continue;
+
+                    if (!dataLoader.FacesById.TryGetValue(
+                        neighborId, out FaceData neighbor))
+                        continue;
+
+                    if (!visited.Add(neighbor))
+                        continue;
+
+                    neighbor.state.wired = true;
+                    queue.Enqueue(neighbor);
                 }
             }
         }
-
-        face.state.wired = true;
     }
 }
