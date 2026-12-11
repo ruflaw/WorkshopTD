@@ -1106,6 +1106,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
+--- !u!1001 &2182662554587960024
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 278177343902214341, guid: 2ab361a17538bd64f9bb180915c904fd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -26.45
+      objectReference: {fileID: 0}
+    - target: {fileID: 278177343902214341, guid: 2ab361a17538bd64f9bb180915c904fd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 278177343902214341, guid: 2ab361a17538bd64f9bb180915c904fd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 32.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 278177343902214341, guid: 2ab361a17538bd64f9bb180915c904fd, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.6427229
+      objectReference: {fileID: 0}
+    - target: {fileID: 278177343902214341, guid: 2ab361a17538bd64f9bb180915c904fd, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.6427229
+      objectReference: {fileID: 0}
+    - target: {fileID: 278177343902214341, guid: 2ab361a17538bd64f9bb180915c904fd, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.29480046
+      objectReference: {fileID: 0}
+    - target: {fileID: 278177343902214341, guid: 2ab361a17538bd64f9bb180915c904fd, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.29480046
+      objectReference: {fileID: 0}
+    - target: {fileID: 278177343902214341, guid: 2ab361a17538bd64f9bb180915c904fd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 278177343902214341, guid: 2ab361a17538bd64f9bb180915c904fd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 278177343902214341, guid: 2ab361a17538bd64f9bb180915c904fd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 49.279
+      objectReference: {fileID: 0}
+    - target: {fileID: 619131143361016447, guid: 2ab361a17538bd64f9bb180915c904fd, type: 3}
+      propertyPath: m_Name
+      value: RockFloat
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2ab361a17538bd64f9bb180915c904fd, type: 3}
 --- !u!1001 &8828173273778817765
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1174,3 +1231,4 @@ SceneRoots:
   - {fileID: 174192505}
   - {fileID: 1271626901}
   - {fileID: 8828173273778817765}
+  - {fileID: 2182662554587960024}
