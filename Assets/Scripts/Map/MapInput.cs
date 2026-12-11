@@ -49,20 +49,10 @@ public class MapInput : MonoBehaviour
     private FaceData currentAimedFace = null;
     public FaceData CurrentAimedFace => currentAimedFace;
 
-    private void Start()
+    private void Awake()
     {
         mapDataLoader = GetComponent<MapDataLoader>();
         currencyManager = GetComponent<MapCurrencyManager>();
-        // Input & PopupMenu
-        inputCube = Instantiate(inputCubePrefab).GetComponent<MapInputCube>();
-        inputCube.state = MapInputCube.State.EmptyUnlocked;
-        
-        if (cameraArm != null)
-        {
-            Vector3 startAngles = cameraArm.transform.eulerAngles;
-            targetYaw = currentYaw = startAngles.y;
-            targetPitch = currentPitch = startAngles.x;
-        }
 
         if (camera != null)
         {
@@ -75,6 +65,16 @@ public class MapInput : MonoBehaviour
         camera.transform.localPosition = localPos;
 
         camera.fieldOfView = minFov;
+    }
+
+    private void Start()
+    {
+        // Input & PopupMenu
+        inputCube = Instantiate(inputCubePrefab).GetComponent<MapInputCube>();
+        inputCube.state = MapInputCube.State.EmptyUnlocked;
+        
+        if (cameraArm != null)
+            SyncCameraRotation();
     }
 
     private void OnEnable()
@@ -236,6 +236,16 @@ public class MapInput : MonoBehaviour
             upgradePopupMenu.visible = false;
             inputCube.targetScale = Vector3.zero;
         }
+    }
+
+    public void SyncCameraRotation()
+    {
+        Vector3 angles = cameraArm.transform.eulerAngles;
+
+        targetYaw = currentYaw = angles.y;
+
+        targetPitch = currentPitch =
+            Mathf.DeltaAngle(0f, angles.x);
     }
 
     // TODO: Move these in state files

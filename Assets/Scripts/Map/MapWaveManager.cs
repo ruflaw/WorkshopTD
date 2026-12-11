@@ -9,6 +9,7 @@ public class MapWaveManager : MonoBehaviour
     private const int SPAWNER_COUNT = 9;
 
     [SerializeField] private WaveSpawner[] spawners = new WaveSpawner[SPAWNER_COUNT];
+    public Transform FirstSpawner => spawners[0]?.transform;
 
     [Tooltip("CSV de l'onglet « Ordre de spawn » : export complet de l'onglet OU spawn_order.csv (en-tête wave,S1..S9). L'en-tête est détecté automatiquement.")]
     [SerializeField] private TextAsset waveData;
