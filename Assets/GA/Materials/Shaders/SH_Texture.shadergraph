@@ -13,9 +13,6 @@
             "m_Id": "3da3488a82cc4a569dac3a9497e09734"
         },
         {
-            "m_Id": "f35a0ad6885c44e585125bd0e167082a"
-        },
-        {
             "m_Id": "fa07b969bcdb4e0ebc6272f19f6d15a7"
         },
         {
@@ -446,10 +443,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -384.00006103515625,
-            "y": 889.0001220703125,
-            "width": 125.00003051757813,
-            "height": 33.99993896484375
+            "x": -366.00006103515625,
+            "y": 755.0000610351563,
+            "width": 125.00004577636719,
+            "height": 34.0
         }
     },
     "m_Slots": [
@@ -1531,9 +1528,6 @@
         },
         {
             "m_Id": "3da3488a82cc4a569dac3a9497e09734"
-        },
-        {
-            "m_Id": "f35a0ad6885c44e585125bd0e167082a"
         },
         {
             "m_Id": "fa07b969bcdb4e0ebc6272f19f6d15a7"
@@ -2876,10 +2870,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": -231.00003051757813,
-            "y": 869.0001220703125,
-            "width": 208.0000457763672,
-            "height": 433.0
+            "x": -204.00006103515625,
+            "y": 749.0,
+            "width": 208.00003051757813,
+            "height": 433.0001220703125
         }
     },
     "m_Slots": [
@@ -3056,44 +3050,6 @@
     },
     "m_Labels": [],
     "m_Channel": 0
-}
-
-{
-    "m_SGVersion": 0,
-    "m_Type": "UnityEditor.ShaderGraph.Internal.Texture2DShaderProperty",
-    "m_ObjectId": "f35a0ad6885c44e585125bd0e167082a",
-    "m_Guid": {
-        "m_GuidSerialized": "3f3c609e-0019-4128-bffd-6cda2129d41e"
-    },
-    "promotedFromAssetID": "",
-    "promotedFromCategoryName": "",
-    "promotedOrdering": -1,
-    "m_Name": "Opacity",
-    "m_DefaultRefNameVersion": 1,
-    "m_RefNameGeneratedByDisplayName": "Opacity",
-    "m_DefaultReferenceName": "_Opacity",
-    "m_OverrideReferenceName": "",
-    "m_GeneratePropertyBlock": true,
-    "m_UseCustomSlotLabel": false,
-    "m_CustomSlotLabel": "",
-    "m_DismissedVersion": 0,
-    "m_Precision": 0,
-    "overrideHLSLDeclaration": false,
-    "hlslDeclarationOverride": 0,
-    "hideConnector": false,
-    "m_Hidden": false,
-    "m_PerRendererData": false,
-    "m_customAttributes": [],
-    "m_Value": {
-        "m_SerializedTexture": "",
-        "m_Guid": ""
-    },
-    "isMainTexture": false,
-    "useTilingAndOffset": false,
-    "useTexelSize": true,
-    "isHDR": false,
-    "m_Modifiable": true,
-    "m_DefaultType": 0
 }
 
 {
