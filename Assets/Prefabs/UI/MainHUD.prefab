@@ -884,12 +884,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8da661451008c6479def83ecf6ee098, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TimeContainer
+  pauseTimeScaleAction: {fileID: -8689479281522930226, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   playButton: {fileID: 987010243802442368}
   fastButton: {fileID: 4681136555642723239}
   slowButton: {fileID: 7822467647226341155}
   timeScaleLabel: {fileID: 6333368468732358948}
-  pausedImage: {fileID: -7625930626907806957, guid: 2a864981b798e434580d3d5e82d9ce28, type: 3}
-  playingImage: {fileID: -4150986643731980120, guid: 9a98be66ea58809459b69bffe90f99aa, type: 3}
+  pausedImage: {fileID: -4150986643731980120, guid: 9a98be66ea58809459b69bffe90f99aa, type: 3}
+  playingImage: {fileID: -7625930626907806957, guid: 2a864981b798e434580d3d5e82d9ce28, type: 3}
 --- !u!1 &5369234173212088717
 GameObject:
   m_ObjectHideFlags: 0

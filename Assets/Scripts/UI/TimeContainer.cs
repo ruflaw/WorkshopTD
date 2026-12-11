@@ -1,9 +1,12 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class TimeContainer : MonoBehaviour
 {
+    [SerializeField] private InputActionReference pauseTimeScaleAction;
+
     [Header("References")]
     [SerializeField] private Button playButton;
     [SerializeField] private Button fastButton;
@@ -29,6 +32,14 @@ public class TimeContainer : MonoBehaviour
         slowButton.onClick.AddListener(OnTimeSlowButtonPressed);
 
         UpdateTimeScale();
+    }
+
+    private void Update()
+    {
+        if (pauseTimeScaleAction.action.WasPressedThisFrame())
+        {
+            OnTimePauseButtonPressed();
+        }
     }
 
     private void OnDestroy()
