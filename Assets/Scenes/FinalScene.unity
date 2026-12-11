@@ -368,6 +368,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1219988364477688757, guid: 623d72003c5f4df47bb20ac0f66f50c3, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1219988364477688757, guid: 623d72003c5f4df47bb20ac0f66f50c3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 72a7c3cedbb9f9d4fb244384e162cfc5, type: 2}
+    - target: {fileID: 1603617866384519075, guid: 623d72003c5f4df47bb20ac0f66f50c3, type: 3}
+      propertyPath: m_CastShadows
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1603617866384519075, guid: 623d72003c5f4df47bb20ac0f66f50c3, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 72a7c3cedbb9f9d4fb244384e162cfc5, type: 2}
     - target: {fileID: 2831059386231083491, guid: 623d72003c5f4df47bb20ac0f66f50c3, type: 3}
       propertyPath: m_LocalScale.x
       value: 1
