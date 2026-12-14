@@ -31,6 +31,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3569518998804950228}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2346792528786285646
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 449430928099428268}
+  m_Layer: 0
+  m_Name: Visuals
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &449430928099428268
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2346792528786285646}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.03, y: 0.03, z: 0.03}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 3569518998804950228}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3759230192183966056
 GameObject:
   m_ObjectHideFlags: 0
@@ -255,6 +286,7 @@ Transform:
   - {fileID: 7024336973131101228}
   - {fileID: 7887161148075645609}
   - {fileID: 3907187084222518460}
+  - {fileID: 449430928099428268}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4010630209875788385
@@ -269,7 +301,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 35e7e88c8e1230a4c917ae5711baae5a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerCost
-  cost: 175
+  cost: 125
 --- !u!114 &522503175637962370
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -298,6 +330,8 @@ MonoBehaviour:
   projectilePrefab: {fileID: 8580093170014259392, guid: d2812684c1f7ace4ca20c06d388dcb83, type: 3}
   muzzleParticlePrefab: {fileID: 2667292386172632008, guid: ec7a9fd995597a6458f1f08a8eca4e2e, type: 3}
   muzzleObject: {fileID: 2139818083661623743}
+  cannonMeshObject: {fileID: 0}
+  rotationSpeed: 10
 --- !u!114 &4846451363192720156
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -310,7 +344,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb747f20568a75341930b9f9cc7e9df1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerShoot
-  damage: 10
+  damage: 35
   fireRate: 0.5
 --- !u!114 &7950521085024074681
 MonoBehaviour:
