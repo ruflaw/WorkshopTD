@@ -1265,7 +1265,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: de722eb0d56184242ae6139801e6d939, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MapCurrencyManager
-  defaultCurrencyAmount: 30
+  defaultCurrencyAmount: 300
   infiniteCurrency: 0
 --- !u!114 &8394833115175510923
 MonoBehaviour:
