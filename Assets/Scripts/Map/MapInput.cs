@@ -3,8 +3,8 @@ using UnityEngine.InputSystem;
 
 public class MapInput : MonoBehaviour
 {
-    [SerializeField] internal GameObject cameraArm;
-    [SerializeField] internal Camera camera;
+    [SerializeField] public GameObject cameraArm;
+    [SerializeField] public Camera camera;
     [SerializeField] private PopupMenu upgradePopupMenu;
     
     [Header("Prefabs")]
@@ -23,10 +23,10 @@ public class MapInput : MonoBehaviour
     [SerializeField] private float zoomSensitivity = 0.02f;
 
     [Header("Object Placement")]
-    [SerializeField] internal InputActionReference placeAction;
-    [SerializeField] internal LayerMask sphereColliderLayer;
-    [SerializeField] internal float objectPlacementLerpSpeed = 30f;
-    [SerializeField] internal float objectPlacementInvalidLerpSpeed = 0.4f;
+    [SerializeField] public InputActionReference placeAction;
+    [SerializeField] public LayerMask sphereColliderLayer;
+    [SerializeField] public float objectPlacementLerpSpeed = 30f;
+    [SerializeField] public float objectPlacementInvalidLerpSpeed = 0.4f;
 
     [Header("Player Settings")]
     [SerializeField] private float baseMouseSensitivity = 0.2f;
@@ -41,10 +41,9 @@ public class MapInput : MonoBehaviour
     private float targetZoom;
     private float zoomVelocity;
 
-    internal MapDataLoader mapDataLoader;
-    internal MapCurrencyManager currencyManager;
-
-    internal MapInputCube inputCube;
+    [HideInInspector] public MapDataLoader mapDataLoader;
+    [HideInInspector] public MapCurrencyManager currencyManager;
+    [HideInInspector] public MapInputCube inputCube;
 
     private FaceData currentAimedFace = null;
     public FaceData CurrentAimedFace => currentAimedFace;
