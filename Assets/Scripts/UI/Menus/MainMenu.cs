@@ -3,10 +3,13 @@ using UnityEngine;
 [RequireComponent(typeof(Menu))]
 public class MainMenu : MonoBehaviour
 {
+    public static bool AutoStartOnLoad = false;
+
     [Header("References")]
     [SerializeField] private MapDataLoader dataLoader;
     [SerializeField] private MapWaveManager waveManager;
     [SerializeField] private MainHUD mainHud;
+    [SerializeField] private PauseMenu pauseMenu;
 
     [Header("Transitions")]
     [SerializeField] private Menu optionsMenu;
@@ -50,13 +53,22 @@ public class MainMenu : MonoBehaviour
         optionsMenu.canvasGroupFader.startsVisible = false;
 
         mapInput.enabled = false;
+        pauseMenu.enabled = false;
 
         idleYaw = cameraArm.eulerAngles.y;
         idlePitch = cameraArm.eulerAngles.x;
+
     }
 
     private void Update()
     {
+        if (AutoStartOnLoad)
+        {
+            OnStartButtonPressed();
+            AutoStartOnLoad = false; // resets for next time
+            return;
+        }
+
         if (animationStarted)
         {
             UpdateStartAnimation();
@@ -140,11 +152,12 @@ public class MainMenu : MonoBehaviour
         mapInput.enabled = true;
 
         mainHud.canvasGroupFader.FadeIn();
+        mainHud.targetAlpha = 1f;
 
         dataLoader.SetAllFacesActive(true);
         waveManager.StartAllWaves();
 
-        mainHud.targetAlpha = 1f;
+        pauseMenu.enabled = true;
 
         Destroy(gameObject);
     }

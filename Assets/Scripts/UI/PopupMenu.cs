@@ -28,14 +28,14 @@ public class PopupMenu : MonoBehaviour
         rootRectTransform.localScale = Vector3.MoveTowards(
             rootRectTransform.localScale,
             visible ? Vector3.one : Vector3.zero,
-            SCALE_TRANSITION_SPEED * Time.deltaTime
+            SCALE_TRANSITION_SPEED * Time.unscaledDeltaTime
         );
 
         Vector3 screenPos = Camera.main.WorldToScreenPoint(target3DPosition);  
         rootRectTransform.position = Vector3.Lerp(
             rootRectTransform.position,
             screenPos + screenOffset,
-            SCALE_TRANSITION_SPEED * 1.5f * Time.deltaTime
+            SCALE_TRANSITION_SPEED * 1.5f * Time.unscaledDeltaTime
         );
     }
 }

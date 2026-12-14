@@ -5,6 +5,7 @@ using UnityEngine;
 public class CanvasGroupFader : MonoBehaviour
 {
     [SerializeField] private float fadeSpeed = 15f;
+    public bool useUnscaledDeltaTime = false;
     public bool startsVisible = true;
 
     private bool visible = true;
@@ -25,7 +26,7 @@ public class CanvasGroupFader : MonoBehaviour
         canvasGroup.alpha = Mathf.Lerp(
             canvasGroup.alpha,
             visible ? 1f : 0f,
-            fadeSpeed * Time.deltaTime
+            fadeSpeed * (useUnscaledDeltaTime ? Time.unscaledDeltaTime : Time.deltaTime)
         );
     }
 
@@ -41,5 +42,13 @@ public class CanvasGroupFader : MonoBehaviour
         visible = false;
         canvasGroup.interactable = false;
         canvasGroup.blocksRaycasts = false;
+    }
+
+    public bool Toggle()
+    {
+        visible = !visible;
+        canvasGroup.interactable = visible;
+        canvasGroup.blocksRaycasts = visible;
+        return visible;
     }
 }

@@ -54,10 +54,10 @@ public class MapFaceVisual : MonoBehaviour
             unlockVFX.transform.localScale = Vector3.zero;
         }
     }
-
+    
     private void Update()
     {
-        float fadeT = 1f - Mathf.Exp(-fadeLerpSpeed * Time.deltaTime);
+        float fadeT = 1f - Mathf.Exp(-fadeLerpSpeed * Time.unscaledDeltaTime);
 
         float targetWiredAlpha = (areVFXVisible && wasWired) ? 1f : 0f;
         float targetUnwiredAlpha = (areVFXVisible && !wasWired) ? 1f : 0f;
@@ -116,7 +116,7 @@ public class MapFaceVisual : MonoBehaviour
     {
         if (unlockVFX == null || !isUnlockAnimating) return;
 
-        float growT = 1f - Mathf.Exp(-unlockGrowSpeed * Time.deltaTime);
+        float growT = 1f - Mathf.Exp(-unlockGrowSpeed * Time.unscaledDeltaTime);
 
         if (isUnlockGrowing)
         {

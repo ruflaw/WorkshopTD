@@ -190,7 +190,7 @@ public class MapInput : MonoBehaviour
 
             inputCube.targetScale = new Vector3(
                 closest.size.x,
-                0.01f,
+                0.02f,
                 closest.size.y
             );
 

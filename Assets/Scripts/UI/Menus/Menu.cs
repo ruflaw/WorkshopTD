@@ -8,6 +8,11 @@ public class Menu : MonoBehaviour
 
     public event Action GoBackRequested;
 
+    private void Awake()
+    {
+        canvasGroupFader.useUnscaledDeltaTime = true;
+    }
+
     public void InvokeGoBackRequested()
     {
         GoBackRequested?.Invoke();
