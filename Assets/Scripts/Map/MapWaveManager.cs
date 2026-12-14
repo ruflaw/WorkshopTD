@@ -8,6 +8,12 @@ public class MapWaveManager : MonoBehaviour
 {
     private const int SPAWNER_COUNT = 9;
 
+    /// <summary>Fired when a wave has finished spawning AND all its enemies have been destroyed. Passes the 1-based wave number.</summary>
+    public event Action<int> OnWaveCleared;
+
+    /// <summary>Fired when the final wave is cleared and no enemies remain.</summary>
+    public event Action OnAllWavesCleared;
+
     [SerializeField] private WaveSpawner[] spawners = new WaveSpawner[SPAWNER_COUNT];
     public Transform FirstSpawner => spawners[0]?.transform;
 
@@ -35,6 +41,13 @@ public class MapWaveManager : MonoBehaviour
     private int maxNumberOfWaves = 0;
     private int runningSpawns = 0;
 
+    // --- WAVE TRACKING STATE ---
+    private readonly Dictionary<int, int> remainingEnemiesPerWave = new Dictionary<int, int>();
+    private readonly Dictionary<int, int> activeSpawnersPerWave = new Dictionary<int, int>();
+    private readonly HashSet<int> clearedWaves = new HashSet<int>();
+    private bool allWavesStarted = false;
+    private bool allWavesEventFired = false;
+
     public int WaveCount => maxNumberOfWaves;
 
     public void Awake()
@@ -53,7 +66,12 @@ public class MapWaveManager : MonoBehaviour
     public void StartAllWaves()
     {
         if (maxNumberOfWaves > 0)
+        {
+            allWavesStarted = false;
+            allWavesEventFired = false;
+            clearedWaves.Clear();
             StartCoroutine(StartAllWavesCoroutine());
+        }
     }
 
     private void OnValidate()
@@ -69,7 +87,6 @@ public class MapWaveManager : MonoBehaviour
     {
         string[] lines = waveData.text.Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.None);
 
-        // 1. Find the header row ("Vague;S1;S2…" in the full-sheet export, "wave,S1,S2…" in spawn_order.csv)
         int headerRow = -1;
         char delimiter = ',';
         for (int row = 0; row < lines.Length; row++)
@@ -90,8 +107,6 @@ public class MapWaveManager : MonoBehaviour
             return;
         }
 
-        // 2. Read wave rows. The wave number comes from column 0, so an empty wave in the middle
-        //    keeps its place instead of shifting all the following waves.
         var sequences = new Dictionary<int, string[]>();
         int highestWave = 0;
 
@@ -108,7 +123,7 @@ public class MapWaveManager : MonoBehaviour
             if (first.Equals("Total", StringComparison.OrdinalIgnoreCase))
                 break;
             if (!int.TryParse(first, NumberStyles.Integer, CultureInfo.InvariantCulture, out int waveNumber) || waveNumber < 1)
-                continue; // notes or other text below the table
+                continue;
 
             string[] perSpawner = new string[SPAWNER_COUNT];
             bool hasData = false;
@@ -128,7 +143,6 @@ public class MapWaveManager : MonoBehaviour
 
         maxNumberOfWaves = highestWave;
 
-        // 3. Build one Wave per wave number for each spawner (empty Wave = inactive spawner)
         for (int s = 0; s < SPAWNER_COUNT; s++)
         {
             if (spawners[s] == null)
@@ -156,11 +170,10 @@ public class MapWaveManager : MonoBehaviour
     private static char DetectDelimiter(string line)
     {
         if (line.Contains("\t")) return '\t';
-        if (line.Contains(";")) return ';';   // Excel FR « CSV (séparateur : point-virgule) »
-        return ',';                           // CSV UTF-8 / spawn_order.csv
+        if (line.Contains(";")) return ';';
+        return ',';
     }
 
-    // Splits one CSV line, keeping "quoted;fields" together and removing the quotes.
     private static string[] SplitLine(string line, char delimiter)
     {
         var result = new List<string>();
@@ -198,7 +211,6 @@ public class MapWaveManager : MonoBehaviour
             return;
         }
 
-        // Format : ID-délai| (ex. 0-1|0-1|1-0.5|). The trailing | gives an empty entry, ignored.
         string[] entries = sequence.Split(new[] { '|' }, StringSplitOptions.RemoveEmptyEntries);
         var prefabList = new List<GameObject>(entries.Length);
         var delayList = new List<float>(entries.Length);
@@ -271,57 +283,119 @@ public class MapWaveManager : MonoBehaviour
 
             if (waitForSpawnEnd)
             {
-                // Wait until every spawner has sent its last enemy
                 while (runningSpawns > 0)
                     yield return null;
             }
 
-            yield return new WaitForSeconds(delayBetweenWaves);
+            if (i < maxNumberOfWaves - 1)
+                yield return new WaitForSeconds(delayBetweenWaves);
         }
+
+        allWavesStarted = true;
+        CheckAllWavesCleared();
     }
+
 
     public void StartWave(int waveIndex)
     {
         if (waveData == null)
             return;
-
+        int waveNumber = waveIndex + 1;
+        remainingEnemiesPerWave.TryAdd(waveNumber, 0);
+        activeSpawnersPerWave.TryAdd(waveNumber, 0);
+        bool anySpawnerActive = false;
         foreach (var spawner in spawners)
         {
             if (spawner == null || spawner.waves == null)
                 continue;
-
             if (waveIndex < 0 || waveIndex >= spawner.waves.Length)
                 continue;
-
             Wave wave = spawner.waves[waveIndex];
             if (wave.enemiesPrefabs == null || wave.enemiesPrefabs.Length == 0)
-                continue; // spawner inactive on this wave
-
-            Debug.Log($"Starting wave {waveIndex + 1} (index={waveIndex}) on {spawner.name}");
-            StartCoroutine(SpawnWaveForSpawner(spawner, wave));
+                continue;
+            anySpawnerActive = true;
+            Debug.Log($"Starting wave {waveNumber} (index={waveIndex}) on {spawner.name}");
+            StartCoroutine(SpawnWaveForSpawner(spawner, wave, waveNumber));
         }
+        // If a wave row was completely empty, mark it cleared immediately
+        if (!anySpawnerActive)
+            TryCompleteWave(waveNumber);
     }
-
-    private IEnumerator SpawnWaveForSpawner(WaveSpawner spawner, Wave wave)
+    private IEnumerator SpawnWaveForSpawner(WaveSpawner spawner, Wave wave, int waveNumber)
     {
         runningSpawns++;
+        activeSpawnersPerWave[waveNumber]++;
         var spawnerFace = spawner.GetClosestFace();
-
         for (int i = 0; i < wave.enemiesPrefabs.Length; i++)
         {
             float delay = (wave.spawnDelays != null && i < wave.spawnDelays.Length) ? wave.spawnDelays[i] : 0f;
-
             GameObject enemyPrefab = wave.enemiesPrefabs[i];
             if (enemyPrefab != null)
             {
+                remainingEnemiesPerWave[waveNumber]++;
                 var enemy = Instantiate(enemyPrefab, spawner.transform);
                 foreach (var component in enemy.GetComponents<IEnemy>())
                     component.Init(dataLoader, spawnerFace);
+                // Attach tracker to detect when this enemy is destroyed/killed
+                var tracker = enemy.AddComponent<WaveEnemyTracker>();
+                tracker.Init(this, waveNumber);
             }
-
             yield return new WaitForSeconds(delay);
         }
-
         runningSpawns--;
+        activeSpawnersPerWave[waveNumber]--;
+        TryCompleteWave(waveNumber);
+    }
+    internal void NotifyEnemyKilled(int waveNumber)
+    {
+        if (remainingEnemiesPerWave.ContainsKey(waveNumber))
+        {
+            remainingEnemiesPerWave[waveNumber] = Mathf.Max(0, remainingEnemiesPerWave[waveNumber] - 1);
+            TryCompleteWave(waveNumber);
+        }
+    }
+    private void TryCompleteWave(int waveNumber)
+    {
+        if (clearedWaves.Contains(waveNumber))
+            return;
+        bool spawnersDone = !activeSpawnersPerWave.TryGetValue(waveNumber, out int spawnersLeft) || spawnersLeft <= 0;
+        bool enemiesDone = !remainingEnemiesPerWave.TryGetValue(waveNumber, out int enemiesLeft) || enemiesLeft <= 0;
+        if (spawnersDone && enemiesDone)
+        {
+            clearedWaves.Add(waveNumber);
+            OnWaveCleared?.Invoke(waveNumber);
+            CheckAllWavesCleared();
+        }
+    }
+    private void CheckAllWavesCleared()
+    {
+        if (allWavesEventFired || !allWavesStarted)
+            return;
+        // Ensure every wave from startingWave to maxNumberOfWaves has been cleared
+        int firstWave = Mathf.Clamp(startingWave, 1, maxNumberOfWaves);
+        for (int w = firstWave; w <= maxNumberOfWaves; w++)
+        {
+            if (!clearedWaves.Contains(w))
+                return;
+        }
+        allWavesEventFired = true;
+        OnAllWavesCleared?.Invoke();
+    }
+    
+    /// Helper component added at runtime to notify MapWaveManager when an enemy is destroyed.
+    private class WaveEnemyTracker : MonoBehaviour
+    {
+        private MapWaveManager manager;
+        private int waveNumber;
+        public void Init(MapWaveManager waveManager, int wave)
+        {
+            manager = waveManager;
+            waveNumber = wave;
+        }
+        private void OnDestroy()
+        {
+            if (manager != null)
+                manager.NotifyEnemyKilled(waveNumber);
+        }
     }
 }
