@@ -20,13 +20,13 @@ RenderSettings:
   m_FogDensity: 0.01
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0.212, g: 0.227, b: 0.259, a: 1}
-  m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
-  m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
+  m_AmbientSkyColor: {r: 0.34060165, g: 0.49750805, b: 0.8113208, a: 1}
+  m_AmbientEquatorColor: {r: 0.2287736, g: 0.39150944, b: 0.5, a: 1}
+  m_AmbientGroundColor: {r: 0.105464585, g: 0.11565776, b: 0.2830189, a: 1}
   m_AmbientIntensity: 1
-  m_AmbientMode: 0
-  m_SubtractiveShadowColor: {r: 0.42, g: 0.478, b: 0.627, a: 1}
-  m_SkyboxMaterial: {fileID: 10301, guid: 0000000000000000f000000000000000, type: 0}
+  m_AmbientMode: 1
+  m_SubtractiveShadowColor: {r: 0.56510323, g: 0.6717468, b: 0.7830189, a: 1}
+  m_SkyboxMaterial: {fileID: 2100000, guid: 48c1285f38059e546bdfcd67b70912a1, type: 2}
   m_HaloStrength: 0.5
   m_FlareStrength: 1
   m_FlareFadeSpeed: 3
@@ -37,7 +37,7 @@ RenderSettings:
   m_ReflectionBounces: 1
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
-  m_Sun: {fileID: 0}
+  m_Sun: {fileID: 745234832}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -521,13 +521,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 745234831}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.0927106, y: -0.117839396, z: 0.18849996, w: 0.9705599}
+  m_LocalRotation: {x: -0.62596625, y: 0.26034412, z: -0.73438954, w: 0.032546546}
   m_LocalPosition: {x: -0.017, y: 4.58, z: -0.495}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: -7.79, y: -15.435, z: 23.039}
+  m_LocalEulerAnglesHint: {x: 19.977, y: 85.07, z: -156.568}
 --- !u!114 &745234834
 MonoBehaviour:
   m_ObjectHideFlags: 0
