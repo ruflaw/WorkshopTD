@@ -784,6 +784,10 @@ PrefabInstance:
       propertyPath: delayBetweenEnemies
       value: 0.7
       objectReference: {fileID: 0}
+    - target: {fileID: 2027460523889143028, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
+      propertyPath: healthMultiplicatorPerWave
+      value: 1.2
+      objectReference: {fileID: 0}
     - target: {fileID: 2191779761403078716, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

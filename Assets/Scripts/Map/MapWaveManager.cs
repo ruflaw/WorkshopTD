@@ -17,6 +17,8 @@ public class MapWaveManager : MonoBehaviour
     [SerializeField] private WaveSpawner[] spawners = new WaveSpawner[SPAWNER_COUNT];
     public Transform FirstSpawner => spawners[0]?.transform;
 
+    [SerializeField] private float healthMultiplicatorPerWave = 1.2f;
+
     [Tooltip("CSV de l'onglet « Ordre de spawn » : export complet de l'onglet OU spawn_order.csv (en-tête wave,S1..S9). L'en-tête est détecté automatiquement.")]
     [SerializeField] private TextAsset waveData;
 
@@ -40,6 +42,7 @@ public class MapWaveManager : MonoBehaviour
     private MapDataLoader dataLoader;
     private int maxNumberOfWaves = 0;
     private int runningSpawns = 0;
+    private float currentHealthMultiplicator = 1f;
 
     // --- WAVE TRACKING STATE ---
     private readonly Dictionary<int, int> remainingEnemiesPerWave = new Dictionary<int, int>();
@@ -279,7 +282,8 @@ public class MapWaveManager : MonoBehaviour
 
         for (int i = startIndex; i < maxNumberOfWaves; ++i)
         {
-            StartWave(i);
+            StartWave(i, currentHealthMultiplicator);
+            currentHealthMultiplicator *= healthMultiplicatorPerWave;
 
             if (waitForSpawnEnd)
             {
@@ -296,7 +300,7 @@ public class MapWaveManager : MonoBehaviour
     }
 
 
-    public void StartWave(int waveIndex)
+    public void StartWave(int waveIndex, float healthMultiplicator)
     {
         if (waveData == null)
             return;
@@ -315,13 +319,13 @@ public class MapWaveManager : MonoBehaviour
                 continue;
             anySpawnerActive = true;
             Debug.Log($"Starting wave {waveNumber} (index={waveIndex}) on {spawner.name}");
-            StartCoroutine(SpawnWaveForSpawner(spawner, wave, waveNumber));
+            StartCoroutine(SpawnWaveForSpawner(spawner, wave, waveNumber, healthMultiplicator));
         }
         // If a wave row was completely empty, mark it cleared immediately
         if (!anySpawnerActive)
             TryCompleteWave(waveNumber);
     }
-    private IEnumerator SpawnWaveForSpawner(WaveSpawner spawner, Wave wave, int waveNumber)
+    private IEnumerator SpawnWaveForSpawner(WaveSpawner spawner, Wave wave, int waveNumber, float healthMultiplicator)
     {
         runningSpawns++;
         activeSpawnersPerWave[waveNumber]++;
@@ -336,6 +340,13 @@ public class MapWaveManager : MonoBehaviour
                 var enemy = Instantiate(enemyPrefab, spawner.transform);
                 foreach (var component in enemy.GetComponents<IEnemy>())
                     component.Init(dataLoader, spawnerFace);
+                
+                if (enemy.TryGetComponent<Health>(out var health))
+                {
+                    health.maxHealth *= healthMultiplicator;
+                    health.currentHealth = health.maxHealth;
+                }
+
                 // Attach tracker to detect when this enemy is destroyed/killed
                 var tracker = enemy.AddComponent<WaveEnemyTracker>();
                 tracker.Init(this, waveNumber);
