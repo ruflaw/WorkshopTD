@@ -1479,7 +1479,7 @@
     "m_CustomBinding": "",
     "m_BareResource": false,
     "m_Cubemap": {
-        "m_SerializedCubemap": "{\"cubemap\":{\"fileID\":8900000,\"guid\":\"7aa7ac44768e68f4b98345d62c64b36f\",\"type\":3}}",
+        "m_SerializedCubemap": "",
         "m_Guid": ""
     }
 }
@@ -1755,7 +1755,7 @@
     "m_PerRendererData": false,
     "m_customAttributes": [],
     "m_Value": {
-        "m_SerializedCubemap": "{\"cubemap\":{\"fileID\":8900000,\"guid\":\"7aa7ac44768e68f4b98345d62c64b36f\",\"type\":3}}",
+        "m_SerializedCubemap": "",
         "m_Guid": ""
     },
     "isHDR": false,
@@ -1804,7 +1804,7 @@
     "m_PerRendererData": false,
     "m_customAttributes": [],
     "m_Value": {
-        "m_SerializedCubemap": "{\"cubemap\":{\"fileID\":8900000,\"guid\":\"7aa7ac44768e68f4b98345d62c64b36f\",\"type\":3}}",
+        "m_SerializedCubemap": "",
         "m_Guid": ""
     },
     "isHDR": false,
@@ -2240,7 +2240,7 @@
     "m_CustomBinding": "",
     "m_BareResource": false,
     "m_Cubemap": {
-        "m_SerializedCubemap": "{\"cubemap\":{\"fileID\":8900000,\"guid\":\"7aa7ac44768e68f4b98345d62c64b36f\",\"type\":3}}",
+        "m_SerializedCubemap": "",
         "m_Guid": ""
     }
 }
