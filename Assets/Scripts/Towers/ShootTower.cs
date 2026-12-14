@@ -23,27 +23,30 @@ public class ShootTower : MonoBehaviour
     {
         if (detector.ActiveHurtbox == null) return;
 
-        // 1. Get direction to the enemy in world space
-        Vector3 worldDir = cannonMeshObject.transform.position - detector.ActiveHurtbox.transform.position;
-
-        // 2. Project the direction onto the cannon's local horizontal plane (perpendicular to its local Y axis)
-        Vector3 flatDir = Vector3.ProjectOnPlane(worldDir, cannonMeshObject.transform.up);
-
-        // 3. Rotate strictly around the local Y axis
-        if (flatDir.sqrMagnitude > 0.001f)
+        if (cannonMeshObject != null)
         {
-            // Find the signed angle around the cannon's local Y axis (transform.up)
-            float angle = Vector3.SignedAngle(cannonMeshObject.transform.forward, flatDir, cannonMeshObject.transform.up);
+            // Get direction to the enemy in world space
+            Vector3 worldDir = cannonMeshObject.transform.position - detector.ActiveHurtbox.transform.position;
 
-            // Build a target rotation that only spins around local Y
-            Quaternion targetRotation = cannonMeshObject.transform.rotation * Quaternion.AngleAxis(angle, Vector3.up);
+            // Project the direction onto the cannon's local horizontal plane (perpendicular to its local Y axis)
+            Vector3 flatDir = Vector3.ProjectOnPlane(worldDir, cannonMeshObject.transform.up);
 
-            // Smoothly rotate
-            cannonMeshObject.transform.rotation = Quaternion.Slerp(
-                cannonMeshObject.transform.rotation,
-                targetRotation,
-                rotationSpeed * Time.deltaTime
-            );
+            // Rotate strictly around the local Y axis
+            if (flatDir.sqrMagnitude > 0.001f)
+            {
+                // Find the signed angle around the cannon's local Y axis (transform.up)
+                float angle = Vector3.SignedAngle(cannonMeshObject.transform.forward, flatDir, cannonMeshObject.transform.up);
+
+                // Build a target rotation that only spins around local Y
+                Quaternion targetRotation = cannonMeshObject.transform.rotation * Quaternion.AngleAxis(angle, Vector3.up);
+
+                // Smoothly rotate
+                cannonMeshObject.transform.rotation = Quaternion.Slerp(
+                    cannonMeshObject.transform.rotation,
+                    targetRotation,
+                    rotationSpeed * Time.deltaTime
+                );
+            }
         }
 
         if (shoot.CanShoot)
