@@ -66,7 +66,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70ccabb4b035969408fe7e008020060a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 20
+  maxHealth: 50
 --- !u!114 &9153516142124564761
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -104,7 +104,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39f05660146b83b44b6cfbeafb2ac2d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CurrencyOnDeath
-  amountToDrop: 20
+  amountToDrop: 10
 --- !u!1 &5478891344347448734
 GameObject:
   m_ObjectHideFlags: 0

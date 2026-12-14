@@ -127,7 +127,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb747f20568a75341930b9f9cc7e9df1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerShoot
-  damage: 10
+  damage: 20
   fireRate: 0.5
 --- !u!114 &7950521085024074681
 MonoBehaviour:

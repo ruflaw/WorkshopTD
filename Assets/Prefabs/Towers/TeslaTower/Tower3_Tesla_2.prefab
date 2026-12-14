@@ -164,7 +164,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 35e7e88c8e1230a4c917ae5711baae5a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TowerCost
-  cost: 170
+  cost: 300
 --- !u!114 &6690127589615134930
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -189,7 +189,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eb747f20568a75341930b9f9cc7e9df1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Shoot
-  damage: 2
+  damage: 5
   fireRate: 0.5
 --- !u!114 &7957117839688117878
 MonoBehaviour:

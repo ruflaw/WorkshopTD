@@ -83,7 +83,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70ccabb4b035969408fe7e008020060a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 250
+  maxHealth: 400
 --- !u!114 &3102748092816946757
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -108,7 +108,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 39f05660146b83b44b6cfbeafb2ac2d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CurrencyOnDeath
-  amountToDrop: 100
+  amountToDrop: 40
 --- !u!114 &112716943918784654
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -121,7 +121,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 718fd829c8bd1b243832edb1942e0482, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageMapOnDeath
-  damage: 5
+  damage: 40
 --- !u!1 &4550779200539548214
 GameObject:
   m_ObjectHideFlags: 0
