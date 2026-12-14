@@ -128,6 +128,7 @@ GameObject:
   - component: {fileID: 2904364746537438237}
   - component: {fileID: 8892834440866350279}
   - component: {fileID: 6002909527376120081}
+  - component: {fileID: -3598982127563118030}
   m_Layer: 0
   m_Name: Tower3_Tesla_1
   m_TagString: Untagged
@@ -264,6 +265,19 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &-3598982127563118030
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4124440360880084051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99f16c6370831c64f8e48f3ebc33e6a7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TowerUpgrade
+  upgradedPrefab: {fileID: 4124440360880084051, guid: ea5d4291d1352e8469955e8af0f0adf1, type: 3}
 --- !u!1001 &5426368636287223568
 PrefabInstance:
   m_ObjectHideFlags: 0
