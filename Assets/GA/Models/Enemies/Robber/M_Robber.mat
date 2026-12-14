@@ -141,7 +141,7 @@ Material:
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
     - _DstBlendAlpha: 0
-    - _Emissive_Intensity: 0.5
+    - _Emissive_Intensity: 0.8
     - _EnvironmentReflections: 1
     - _GlossMapScale: 0
     - _Glossiness: 0
