@@ -73,6 +73,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ExpansionTower
   expansionSize: 7
+  meshRenderers:
+  - {fileID: 2324184171809662962}
+  - {fileID: 6124035183609636712}
+  unlockColor: {r: 0.3614834, g: 0.943, b: 0, a: 0}
+  unlockColorIntensity: 50
+  normalColor: {r: 0, g: 0.654902, b: 1, a: 0}
+  normalColorIntensity: 1
+  colorLerpSpeed: 20
 --- !u!1001 &108339287171096344
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -161,5 +169,15 @@ PrefabInstance:
 --- !u!4 &435265302485285107 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ea4a8618e806e3c42b2beccf988548bc, type: 3}
+  m_PrefabInstance: {fileID: 108339287171096344}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &2324184171809662962 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -6790918952558937878, guid: ea4a8618e806e3c42b2beccf988548bc, type: 3}
+  m_PrefabInstance: {fileID: 108339287171096344}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &6124035183609636712 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -3063547754442213264, guid: ea4a8618e806e3c42b2beccf988548bc, type: 3}
   m_PrefabInstance: {fileID: 108339287171096344}
   m_PrefabAsset: {fileID: 0}
