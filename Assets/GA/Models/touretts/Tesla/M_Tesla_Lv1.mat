@@ -20,7 +20,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: M_Tesla_01 1
+  m_Name: M_Tesla_Lv1
   m_Shader: {fileID: -6465566751694194690, guid: b272837916a6a0b4888e7d271816857d, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
