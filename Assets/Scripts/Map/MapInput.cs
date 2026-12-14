@@ -77,20 +77,6 @@ public class MapInput : MonoBehaviour
             SyncCameraRotation();
     }
 
-    private void OnEnable()
-    {
-        mousePressOrbitAction.action.Enable();
-        orbitAction.action.Enable();
-        zoomAction.action.Enable();
-    }
-
-    private void OnDisable()
-    {
-        mousePressOrbitAction.action.Disable();
-        orbitAction.action.Disable();
-        zoomAction.action.Disable();
-    }
-
     public void Update()
     {
         HandleOrbit();
