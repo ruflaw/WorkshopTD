@@ -12,19 +12,43 @@ public class ShortcutButton : MonoBehaviour
 
     private void Start()
     {
+        UpdateShortcutButtonLabel();
+    }
+
+    private void Update()
+    {
+        UpdateShortcutButtonLabel();
+    }
+
+    private void UpdateShortcutButtonLabel()
+    {
         if (spawnAction != null && spawnAction.action != null)
         {
             string buttonName = spawnAction.action.GetBindingDisplayString();
             string prefabName = "";
-            #if UNITY_EDITOR
+            
             if (prefabToSpawn != null)
             {
                 var cost = prefabToSpawn.GetComponent<Cost>().cost;
-                prefabName = prefabToSpawn.name + " " + cost + "$ ";
-            }
-            #endif
 
-            shortcutText.text = prefabName + "(" + buttonName + ")";
+                if (cost != 0f)
+                    prefabName += cost.ToString();
+            }
+            
+            if (TryGetComponent<CooldownButton>(out var cooldownButton))
+            {
+                var current = cooldownButton.CurrentCooldownTimer;
+                if (current <= 0f)
+                {
+                    prefabName += "Available";
+                }
+                else
+                {
+                    prefabName += cooldownButton.CurrentCooldownTimer.ToString("F3") + " s";
+                }
+            }
+
+            shortcutText.text = prefabName + "\n(" + buttonName + ")";
         }
     }
 }

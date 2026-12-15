@@ -1985,7 +1985,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9800973af9d36e043918c3c0023384e1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CanvasGroupFader
-  fadeSpeed: 15
+  fadeSpeed: 30
   useUnscaledDeltaTime: 0
   startsVisible: 0
 --- !u!1 &9155587912681246152
