@@ -6,13 +6,14 @@ public class ShootTower : MonoBehaviour
     [SerializeField] private HurtboxDetector detector;
     [SerializeField] private GameObject projectilePrefab;
     [SerializeField] private GameObject muzzleParticlePrefab;
-    [SerializeField] private GameObject muzzleObject;
+    [SerializeField] private GameObject[] muzzleObjects;
 
     [Header("Visuals")]
     [SerializeField] private GameObject cannonMeshObject;
     [SerializeField] private float rotationSpeed = 10f;
 
     private Shoot shoot;
+    private int currentMuzzleIndex = 0;
 
     private void Awake()
     {
@@ -49,13 +50,15 @@ public class ShootTower : MonoBehaviour
             }
         }
 
-        if (shoot.CanShoot)
+        if (shoot.CanShoot && muzzleObjects != null && muzzleObjects.Length > 0)
         {
+            GameObject activeMuzzle = muzzleObjects[currentMuzzleIndex];
+
             // Projectile
             var inst = Instantiate(projectilePrefab);
-            inst.transform.position = muzzleObject.transform.position;
+            inst.transform.position = activeMuzzle.transform.position;
             
-            Vector3 direction = (detector.ActiveHurtbox.transform.position - transform.position).normalized;
+            Vector3 direction = (detector.ActiveHurtbox.transform.position - activeMuzzle.transform.position).normalized;
             Quaternion baseDir = Quaternion.LookRotation(direction);
             inst.transform.rotation = baseDir;
 
@@ -64,10 +67,16 @@ public class ShootTower : MonoBehaviour
             proj.damage = shoot.damage;
 
             // Muzzle
-            var muzzlePartInst = Instantiate(muzzleParticlePrefab);
-            muzzlePartInst.transform.position = muzzleObject.transform.position;
-            muzzlePartInst.transform.rotation = baseDir;
-            Destroy(muzzlePartInst, 2f);
+            if (muzzleParticlePrefab != null)
+            {
+                var muzzlePartInst = Instantiate(muzzleParticlePrefab);
+                muzzlePartInst.transform.position = activeMuzzle.transform.position;
+                muzzlePartInst.transform.rotation = baseDir;
+                Destroy(muzzlePartInst, 2f);
+            }
+
+            // Advance to the next muzzle and wrap around
+            currentMuzzleIndex = (currentMuzzleIndex + 1) % muzzleObjects.Length;
 
             // Timing
             shoot.ConfirmShoot();

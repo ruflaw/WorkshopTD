@@ -112,7 +112,8 @@ MonoBehaviour:
   detector: {fileID: 7950521085024074681}
   projectilePrefab: {fileID: 8580093170014259392, guid: d2812684c1f7ace4ca20c06d388dcb83, type: 3}
   muzzleParticlePrefab: {fileID: 2667292386172632008, guid: ec7a9fd995597a6458f1f08a8eca4e2e, type: 3}
-  muzzleObject: {fileID: 2139818083661623743}
+  muzzleObjects:
+  - {fileID: 2139818083661623743}
   cannonMeshObject: {fileID: 1680760582250619265}
   rotationSpeed: 10
 --- !u!114 &4846451363192720156
@@ -317,7 +318,7 @@ Transform:
   m_GameObject: {fileID: 8519839981389098149}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.024, z: -0.0178}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.03, y: 0.03, z: 0.03}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -338,11 +339,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 822fac91fc7ee264eb301dcd62ee2241, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 822fac91fc7ee264eb301dcd62ee2241, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -0.558
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 822fac91fc7ee264eb301dcd62ee2241, type: 3}
       propertyPath: m_LocalRotation.w
