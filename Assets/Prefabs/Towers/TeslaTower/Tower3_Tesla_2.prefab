@@ -207,6 +207,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TeslaTower
   detector: {fileID: 2904364746537438237}
+  vfxObject: {fileID: 9123136003571970087}
 --- !u!114 &2904364746537438237
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -219,6 +220,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a1d440c94046914989c5770b59dce0d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HurtboxDetector
+  _ignoredTags:
+  - FlyingEnemy
 --- !u!135 &8892834440866350279
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -503,6 +506,11 @@ PrefabInstance:
 --- !u!4 &5000171580355582761 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6513358764735707149, guid: 03f7945101ea508419665c850da033f8, type: 3}
+  m_PrefabInstance: {fileID: 2233843444036838180}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &9123136003571970087 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7033451763694654211, guid: 03f7945101ea508419665c850da033f8, type: 3}
   m_PrefabInstance: {fileID: 2233843444036838180}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5426368636287223568
