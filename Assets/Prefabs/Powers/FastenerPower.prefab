@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d3334208820dff46bc5f288ab9905d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FastenerPower
-  duration: 8
+  duration: 2.25
   factorWhenActivated: 4
 --- !u!114 &9134483485994334909
 MonoBehaviour:

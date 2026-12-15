@@ -7,14 +7,21 @@ public class PauseMenu : MonoBehaviour
 {
     [SerializeField] private MapInput mapInput;
     [SerializeField] private InputActionReference pauseAction;
+    [SerializeField] private TimeContainer timeContainer;
+
+    [Header("Transitions")]
+    [SerializeField] private Menu optionsMenu;
 
     private float previousTimeScale = 1f;
-    
+    private bool optionsMenuOpen = false;
+
     private Menu menu;
 
     private void Awake()
     {
         menu = GetComponent<Menu>();
+
+        optionsMenu.canvasGroupFader.startsVisible = false;
     }
 
     private void Update()
@@ -27,13 +34,44 @@ public class PauseMenu : MonoBehaviour
 
     public void TogglePause()
     {
+        if (optionsMenuOpen)
+        {
+            BackToPauseMenu();
+            return;
+        }
+
         var paused = menu.canvasGroupFader.Toggle();
+
         mapInput.enabled = !paused;
+        timeContainer.enabled = !paused;
 
         if (paused)
             previousTimeScale = Time.timeScale;
 
         Time.timeScale = paused ? 0f : previousTimeScale;
+    }
+
+    public void OnOptionsButtonPressed()
+    {
+        if (optionsMenuOpen)
+            return;
+
+        optionsMenuOpen = true;
+
+        menu.canvasGroupFader.FadeOut();
+
+        optionsMenu.GoBackRequested += BackToPauseMenu;
+        optionsMenu.canvasGroupFader.FadeIn();
+    }
+
+    public void BackToPauseMenu()
+    {
+        optionsMenu.GoBackRequested -= BackToPauseMenu;
+
+        optionsMenuOpen = false;
+
+        optionsMenu.canvasGroupFader.FadeOut();
+        menu.canvasGroupFader.FadeIn();
     }
 
     public void RestartLevel()
@@ -56,5 +94,11 @@ public class PauseMenu : MonoBehaviour
         #else
             Application.Quit();
         #endif
+    }
+
+    private void OnDestroy()
+    {
+        if (optionsMenu != null)
+            optionsMenu.GoBackRequested -= BackToPauseMenu;
     }
 }

@@ -15,8 +15,11 @@ public class ShootTower : MonoBehaviour
     private Shoot shoot;
     private int currentMuzzleIndex = 0;
 
+    private AudioSource sfxSource;
+
     private void Awake()
     {
+        sfxSource = GetComponent<AudioSource>();
         shoot = GetComponent<Shoot>();
     }
 
@@ -79,6 +82,8 @@ public class ShootTower : MonoBehaviour
             currentMuzzleIndex = (currentMuzzleIndex + 1) % muzzleObjects.Length;
 
             // Timing
+            sfxSource.pitch = Random.Range(1.1f, 1.5f);
+            sfxSource.PlayOneShot(sfxSource.clip);
             shoot.ConfirmShoot();
         }
     }
