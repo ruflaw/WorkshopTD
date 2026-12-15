@@ -11,6 +11,8 @@ public class EnemyGround : MonoBehaviour, IEnemy
     private int lastVisitedFace = -1;
     private HashSet<int> visitedFaces = new HashSet<int>();
 
+    private float finalMoveSpeed;
+
     // Priority order: North -> East -> West -> South
     private static readonly FaceDirection[] Directions =
     {
@@ -33,6 +35,8 @@ public class EnemyGround : MonoBehaviour, IEnemy
 
         transform.position = spawningFace.center;
         SnapRotationToTarget();
+
+        finalMoveSpeed = moveSpeed + Random.Range(-0.03f, 0.01f);
     }
 
     private void Update()
@@ -42,7 +46,7 @@ public class EnemyGround : MonoBehaviour, IEnemy
         transform.position = Vector3.MoveTowards(
             transform.position,
             targetFace.center,
-            moveSpeed * Time.deltaTime
+            finalMoveSpeed * Time.deltaTime
         );
 
         // Destroy & damages map if reached the target on BaseAccess face.
