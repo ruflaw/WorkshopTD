@@ -1500,6 +1500,18 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7351256769753260872, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
+      propertyPath: flashDuration
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 7351256769753260872, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
+      propertyPath: atmosphereRenderers.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7351256769753260872, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
+      propertyPath: 'atmosphereRenderers.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1271626902}
     - target: {fileID: 7407309994845683838, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1602,7 +1614,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8394833115175510923, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
       propertyPath: maxHealth
-      value: 30
+      value: 300
+      objectReference: {fileID: 0}
+    - target: {fileID: 8394833115175510923, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
+      propertyPath: invincible
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8456839888194060689, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
       propertyPath: m_AnchorMax.y
@@ -1695,6 +1711,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
+--- !u!23 &1271626902 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 2432588694958819831, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
+  m_PrefabInstance: {fileID: 1271626901}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1286187414 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1287457246558294033, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}

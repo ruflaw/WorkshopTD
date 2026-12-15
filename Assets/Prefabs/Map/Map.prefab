@@ -1118,6 +1118,7 @@ GameObject:
   - component: {fileID: 1639928572222549816}
   - component: {fileID: 4107208023322470247}
   - component: {fileID: 8394833115175510923}
+  - component: {fileID: 7351256769753260872}
   m_Layer: 6
   m_Name: Map
   m_TagString: Map
@@ -1227,6 +1228,7 @@ MonoBehaviour:
   - {fileID: 2898595380094383413}
   - {fileID: 5963755161976999840}
   - {fileID: 2320483485759723443}
+  healthMultiplicatorPerWave: 1.2
   waveData: {fileID: 4900000, guid: f0b21d9116edbde42a8ac4012b949f97, type: 3}
   startAllWavesOnStart: 0
   startingWave: 1
@@ -1284,6 +1286,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHealth: 200
+--- !u!114 &7351256769753260872
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9068039089757636985}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ab76def3aea0c54088283405379fd86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MapVisuals
+  atmosphereMeshes:
+  - {fileID: 0}
+  mapHealth: {fileID: 8394833115175510923}
 --- !u!1001 &437135047785244852
 PrefabInstance:
   m_ObjectHideFlags: 0

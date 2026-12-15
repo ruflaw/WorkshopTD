@@ -4,6 +4,7 @@ using UnityEngine;
 public class Health : MonoBehaviour
 {
     public float maxHealth = 10f;
+    public bool invincible = false;
 
     public float CurrentHealth => currentHealth;
     public float MaxHealth => maxHealth;
@@ -40,7 +41,9 @@ public class Health : MonoBehaviour
     {
         if (!IsAlive) return;
 
-        currentHealth -= damage;
+        if (!invincible)
+            currentHealth -= damage;
+        
         OnDamageTaken?.Invoke(damage);
     }
 
