@@ -68,8 +68,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2007849869363390902}
   - {fileID: 2347408606975076249}
+  - {fileID: 2007849869363390902}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &4010630209875788385
@@ -110,7 +110,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Tower2
   detector: {fileID: 7950521085024074681}
-  projectilePrefab: {fileID: 8580093170014259392, guid: d2812684c1f7ace4ca20c06d388dcb83, type: 3}
+  projectilePrefab: {fileID: 8580093170014259392, guid: 1849959b0a855d846b0673e297bdd1dd, type: 3}
   muzzleParticlePrefab: {fileID: 2667292386172632008, guid: ec7a9fd995597a6458f1f08a8eca4e2e, type: 3}
   muzzleObjects:
   - {fileID: 2139818083661623743}

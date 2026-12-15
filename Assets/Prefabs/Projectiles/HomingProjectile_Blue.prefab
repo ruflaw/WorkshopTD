@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1554041278409582500}
   - component: {fileID: 3250194810083943585}
   m_Layer: 0
-  m_Name: HomingProjectile
+  m_Name: HomingProjectile_Blue
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
