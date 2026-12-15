@@ -519,27 +519,7 @@ PrefabInstance:
       value: 0.838068
       objectReference: {fileID: 0}
     - target: {fileID: 1854743097984238385, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1854743097984238385, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1854743097984238385, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1854743097984238385, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1854743097984238385, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1854743097984238385, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
-      propertyPath: m_AnchoredPosition.y
+      propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2191779761403078716, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
@@ -667,26 +647,6 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2934980081552252281, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3345038563784522318, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3345038563784522318, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3345038563784522318, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3345038563784522318, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3345038563784522318, guid: 238ea6fa5cba591439da900f7cf0ceaa, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}

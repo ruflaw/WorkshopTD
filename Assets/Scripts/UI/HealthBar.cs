@@ -1,10 +1,16 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class HealthBar : MonoBehaviour
 {
     [SerializeField] private Health health;
+
+    [Header("Fill Settings")]
+    [SerializeField] private bool useImageFill = false;
     [SerializeField] private RectTransform healthFillRect;
+    [SerializeField] private Image healthFillImage;
+    [SerializeField] private float lerpDuration = 0.25f;
 
     [Header("Visibility Settings")]
     [SerializeField] private bool fadeEnabled = true;
@@ -13,12 +19,14 @@ public class HealthBar : MonoBehaviour
     [SerializeField] private float fadeDuration = 0.25f;
 
     private Coroutine fadeCoroutine;
+    private Coroutine lerpCoroutine;
+    private float currentTargetPercent;
 
     private void Start()
     {
         health.HealthChanged += OnHealthChanged;
-
-        UpdateHealthFill();
+        currentTargetPercent = health.CurrentHealthPercent;
+        SetHealthFill(currentTargetPercent);
 
         if (fadeEnabled && canvasGroup != null)
             canvasGroup.alpha = 0f;
@@ -31,7 +39,14 @@ public class HealthBar : MonoBehaviour
 
     public void OnHealthChanged(float _)
     {
-        UpdateHealthFill();
+        if (lerpCoroutine != null)
+        {
+            StopCoroutine(lerpCoroutine);
+            SetHealthFill(currentTargetPercent);
+        }
+
+        currentTargetPercent = health.CurrentHealthPercent;
+        lerpCoroutine = StartCoroutine(LerpHealthFill(currentTargetPercent));
 
         if (fadeEnabled && canvasGroup != null)
         {
@@ -43,33 +58,60 @@ public class HealthBar : MonoBehaviour
         }
     }
 
-    private void UpdateHealthFill()
+    private IEnumerator LerpHealthFill(float targetPercent)
     {
-        if (healthFillRect == null)
-            return;
+        float startPercent = GetCurrentFill();
+        float elapsed = 0f;
 
-        healthFillRect.localScale = new Vector3(
-            health.CurrentHealthPercent,
-            healthFillRect.localScale.y,
-            healthFillRect.localScale.z
-        );
+        while (elapsed < lerpDuration)
+        {
+            elapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(elapsed / lerpDuration);
+            SetHealthFill(Mathf.Lerp(startPercent, targetPercent, t));
+            yield return null;
+        }
+
+        SetHealthFill(targetPercent);
+        lerpCoroutine = null;
+    }
+
+    private float GetCurrentFill()
+    {
+        if (useImageFill)
+            return healthFillImage != null ? healthFillImage.fillAmount : 0f;
+
+        return healthFillRect != null ? healthFillRect.localScale.x : 0f;
+    }
+
+    private void SetHealthFill(float percent)
+    {
+        if (useImageFill)
+        {
+            if (healthFillImage == null) return;
+            healthFillImage.fillAmount = percent;
+        }
+        else
+        {
+            if (healthFillRect == null) return;
+            healthFillRect.localScale = new Vector3(
+                percent,
+                healthFillRect.localScale.y,
+                healthFillRect.localScale.z
+            );
+        }
     }
 
     private IEnumerator FadeOut()
     {
-        if (canvasGroup == null) yield return null;
+        if (canvasGroup == null) yield break;
 
         yield return new WaitForSeconds(visibleDuration);
 
         float elapsed = 0f;
-
         while (elapsed < fadeDuration)
         {
             elapsed += Time.deltaTime;
-            canvasGroup.alpha = Mathf.Lerp(
-                1f, 0f, elapsed / fadeDuration
-            );
-
+            canvasGroup.alpha = Mathf.Lerp(1f, 0f, elapsed / fadeDuration);
             yield return null;
         }
 
