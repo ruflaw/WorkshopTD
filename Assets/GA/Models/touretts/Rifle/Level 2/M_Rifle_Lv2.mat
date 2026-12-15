@@ -33,7 +33,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Base_Color:
-        m_Texture: {fileID: 2800000, guid: 28a52cc40a83e6748acaafe1aba45c9e, type: 3}
+        m_Texture: {fileID: 2800000, guid: ee701f77bd22dc04db87e67e5d69fa11, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
@@ -57,7 +57,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Emissive_Color:
-        m_Texture: {fileID: 2800000, guid: 0eda4b38ade4a924b8f2cfaee185a603, type: 3}
+        m_Texture: {fileID: 2800000, guid: 632fbe654f15c894aa8f47190eccd5cb, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
@@ -120,7 +120,7 @@ Material:
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
     - _DstBlendAlpha: 0
-    - _Emissive_Intensity: 20
+    - _Emissive_Intensity: 25
     - _EnvironmentReflections: 1
     - _GlossMapScale: 0
     - _Glossiness: 0
