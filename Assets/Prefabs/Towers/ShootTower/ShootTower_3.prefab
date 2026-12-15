@@ -520,7 +520,10 @@ PrefabInstance:
       value: Tourelle_Basique_Niv3_Final
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: -8418885108249170206, guid: 8f8c15b63304b8744bbb73c59e1cfd96, type: 3}
+    - {fileID: -4717903203626150565, guid: 8f8c15b63304b8744bbb73c59e1cfd96, type: 3}
+    - {fileID: -9203233203503354238, guid: 8f8c15b63304b8744bbb73c59e1cfd96, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: -8708843807601750686, guid: 8f8c15b63304b8744bbb73c59e1cfd96, type: 3}
       insertIndex: -1
