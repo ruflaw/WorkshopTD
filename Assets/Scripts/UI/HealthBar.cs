@@ -65,7 +65,7 @@ public class HealthBar : MonoBehaviour
 
         while (elapsed < lerpDuration)
         {
-            elapsed += Time.deltaTime;
+            elapsed += Time.unscaledDeltaTime;
             float t = Mathf.Clamp01(elapsed / lerpDuration);
             SetHealthFill(Mathf.Lerp(startPercent, targetPercent, t));
             yield return null;
@@ -110,7 +110,7 @@ public class HealthBar : MonoBehaviour
         float elapsed = 0f;
         while (elapsed < fadeDuration)
         {
-            elapsed += Time.deltaTime;
+            elapsed += Time.unscaledDeltaTime;
             canvasGroup.alpha = Mathf.Lerp(1f, 0f, elapsed / fadeDuration);
             yield return null;
         }
