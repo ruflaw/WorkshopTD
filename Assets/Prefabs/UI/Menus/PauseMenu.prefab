@@ -253,8 +253,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bafce5bc4cd7bf4193503e0e2632b4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
-  hoverScaleMultiplier: 1.08
-  transitionSpeed: 12
   targetSelectable: {fileID: 0}
 --- !u!1 &2698462230406380791
 GameObject:
@@ -478,8 +476,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bafce5bc4cd7bf4193503e0e2632b4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
-  hoverScaleMultiplier: 1.08
-  transitionSpeed: 12
   targetSelectable: {fileID: 0}
 --- !u!1 &3237644432923914824
 GameObject:
@@ -778,8 +774,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bafce5bc4cd7bf4193503e0e2632b4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
-  hoverScaleMultiplier: 1.08
-  transitionSpeed: 12
   targetSelectable: {fileID: 0}
 --- !u!1 &4537886643925307171
 GameObject:
@@ -921,8 +915,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: -2576719909249752901, guid: 2e9d386f6dabd1341942aaa23214e8e1, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4
@@ -1736,8 +1730,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bafce5bc4cd7bf4193503e0e2632b4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
-  hoverScaleMultiplier: 1.08
-  transitionSpeed: 12
   targetSelectable: {fileID: 0}
 --- !u!1 &8146868711532038246
 GameObject:
@@ -2023,8 +2015,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bafce5bc4cd7bf4193503e0e2632b4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
-  hoverScaleMultiplier: 1.08
-  transitionSpeed: 12
   targetSelectable: {fileID: 0}
 --- !u!1 &8835543247708538403
 GameObject:
@@ -2224,8 +2214,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: -2576719909249752901, guid: 2e9d386f6dabd1341942aaa23214e8e1, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4

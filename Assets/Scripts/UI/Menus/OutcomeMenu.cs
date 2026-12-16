@@ -1,13 +1,18 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 [RequireComponent(typeof(Menu))]
 public class OutcomeMenu : MonoBehaviour
 {
     [SerializeField] private MapInput mapInput;
-    [SerializeField] private TextMeshProUGUI outcomeLabel;
+    
+    [SerializeField] private Image outcomeImage;
     [SerializeField] private Health mapHealth;
+    
+    [SerializeField] private Sprite defeatSprite;
+    [SerializeField] private Sprite victorySprite;
     
     private Menu menu;
 
@@ -30,8 +35,7 @@ public class OutcomeMenu : MonoBehaviour
 
     public void ShowOutcomeMenu(bool victory)
     {
-        outcomeLabel.text = victory ? "YOU WIN!" : "YOU LOSE!";
-        outcomeLabel.color = victory ? Color.green : Color.red;
+        outcomeImage.sprite = victory ? victorySprite : defeatSprite;
         
         menu.canvasGroupFader.FadeIn();
         mapInput.enabled = false;

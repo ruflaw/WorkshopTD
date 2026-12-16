@@ -275,8 +275,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bafce5bc4cd7bf4193503e0e2632b4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
-  hoverScaleMultiplier: 1.08
-  transitionSpeed: 12
   targetSelectable: {fileID: 0}
 --- !u!1 &1867216815624088416
 GameObject:
@@ -615,7 +613,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: 64.369385, y: 85.56433}
+  m_AnchoredPosition: {x: 82, y: 88}
   m_SizeDelta: {x: 128.73877, y: 670.63354}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1561448576216456819
@@ -785,8 +783,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bafce5bc4cd7bf4193503e0e2632b4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
-  hoverScaleMultiplier: 1.08
-  transitionSpeed: 12
   targetSelectable: {fileID: 0}
 --- !u!1 &4476386937649617405
 GameObject:
@@ -1200,7 +1196,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -2576719909249752901, guid: 2e9d386f6dabd1341942aaa23214e8e1, type: 3}
+  m_Sprite: {fileID: -7586303179291623988, guid: 1d2537232d6045e4690b3aaf8cdc24bd, type: 3}
   m_Type: 3
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1343,8 +1339,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bafce5bc4cd7bf4193503e0e2632b4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
-  hoverScaleMultiplier: 1.08
-  transitionSpeed: 12
   targetSelectable: {fileID: 0}
 --- !u!1 &7264232936196386413
 GameObject:
@@ -2353,6 +2347,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: PowerButton1
       objectReference: {fileID: 0}
+    - target: {fileID: 2130960748818818070, guid: db59b7ab2ff9928408cc78a4ae86c8a2, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2130960748818818070, guid: db59b7ab2ff9928408cc78a4ae86c8a2, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -6669064360490254461, guid: 2d083bff9eba5df4ba13fb9d63187d57, type: 3}
     - target: {fileID: 2796766638478567438, guid: db59b7ab2ff9928408cc78a4ae86c8a2, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -2379,11 +2381,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2796766638478567438, guid: db59b7ab2ff9928408cc78a4ae86c8a2, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 100
+      value: 149.8856
       objectReference: {fileID: 0}
     - target: {fileID: 2796766638478567438, guid: db59b7ab2ff9928408cc78a4ae86c8a2, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 100
+      value: 149.8856
       objectReference: {fileID: 0}
     - target: {fileID: 2796766638478567438, guid: db59b7ab2ff9928408cc78a4ae86c8a2, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2435,7 +2437,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4889475363189502113, guid: db59b7ab2ff9928408cc78a4ae86c8a2, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 219.9
+      value: 208
+      objectReference: {fileID: 0}
+    - target: {fileID: 4889475363189502113, guid: db59b7ab2ff9928408cc78a4ae86c8a2, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -6
       objectReference: {fileID: 0}
     - target: {fileID: 4926951913518119490, guid: db59b7ab2ff9928408cc78a4ae86c8a2, type: 3}
       propertyPath: m_IsActive
