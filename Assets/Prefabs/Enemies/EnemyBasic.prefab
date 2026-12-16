@@ -81,6 +81,7 @@ GameObject:
   - component: {fileID: 2584526441902792259}
   - component: {fileID: 3697154052791444899}
   - component: {fileID: 1890849442612379754}
+  - component: {fileID: 3287780798972857079}
   m_Layer: 0
   m_Name: EnemyBasic
   m_TagString: Untagged
@@ -191,6 +192,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageMapOnDeath
   damage: 10
+--- !u!114 &3287780798972857079
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1859528017594372940}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30c6bbaa595a4a84db2652fd8412b36d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SpawnOnDeath
+  prefabToSpawn: {fileID: 3423195947219823098, guid: 7577ae757ffc0424eb631dc9d6586a0c, type: 3}
+  amount: 1
+  destroyAfterSeconds: 2
 --- !u!1 &8911698152620540868
 GameObject:
   m_ObjectHideFlags: 0
