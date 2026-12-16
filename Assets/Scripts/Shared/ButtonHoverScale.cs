@@ -5,12 +5,9 @@ using UnityEngine.UI;
 [RequireComponent(typeof(RectTransform))]
 public class ButtonHoverScale : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
-    [Header("Scale Settings")]
-    [Tooltip("Multiplier applied to the original scale when hovered.")]
-    [SerializeField] private float hoverScaleMultiplier = 1.08f;
+    const float hoverScaleMultiplier = 1.06f;
 
-    [Tooltip("How fast the button scales up and down.")]
-    [SerializeField] private float transitionSpeed = 12f;
+    const float transitionSpeed = 20f;
 
     [Header("Optional")]
     [Tooltip("If assigned, the button will only scale if it is interactable.")]

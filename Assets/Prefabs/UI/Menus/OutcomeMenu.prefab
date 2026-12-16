@@ -297,8 +297,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bafce5bc4cd7bf4193503e0e2632b4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
-  hoverScaleMultiplier: 1.08
-  transitionSpeed: 12
   targetSelectable: {fileID: 0}
 --- !u!1 &4323545534286835059
 GameObject:
@@ -447,8 +445,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bafce5bc4cd7bf4193503e0e2632b4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
-  hoverScaleMultiplier: 1.08
-  transitionSpeed: 12
   targetSelectable: {fileID: 0}
 --- !u!1 &5166396139701738813
 GameObject:
@@ -586,8 +582,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OutcomeMenu
   mapInput: {fileID: 0}
-  outcomeLabel: {fileID: 2085632889359696951}
+  outcomeImage: {fileID: 2886643468345901703}
   mapHealth: {fileID: 0}
+  defeatSprite: {fileID: -8878894414690091467, guid: 7875882c24bd3004db96e549555a4a50, type: 3}
+  victorySprite: {fileID: -8878894414690091467, guid: 7875882c24bd3004db96e549555a4a50, type: 3}
 --- !u!1 &5512529961574553372
 GameObject:
   m_ObjectHideFlags: 0
@@ -1149,7 +1147,7 @@ GameObject:
   - component: {fileID: 2886643468345901703}
   - component: {fileID: 1001616052634666046}
   m_Layer: 0
-  m_Name: VBox
+  m_Name: OutcomeScreenVBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1388,8 +1386,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bafce5bc4cd7bf4193503e0e2632b4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
-  hoverScaleMultiplier: 1.08
-  transitionSpeed: 12
   targetSelectable: {fileID: 0}
 --- !u!1 &8835543247708538403
 GameObject:

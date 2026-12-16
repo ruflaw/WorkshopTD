@@ -66,7 +66,10 @@ public class MainHUD : MonoBehaviour
                 if (button.TryGetComponent<CooldownButton>(out var cooldownButton))
                 {
                     if (cooldownButton.CooldownStarted && !cooldownButton.CooldownFinished)
+                    {
+                        button.TriggerActivationFlash(false);
                         continue;
+                    }
                     
                     cooldownButton.StartCooldown();
                 }
@@ -80,18 +83,22 @@ public class MainHUD : MonoBehaviour
                 
                 if (cost > currencyManager.Amount || button.facePlaceable && aimedFace.state.occupiedBy != null)
                 {
+                    button.TriggerActivationFlash(false);
                     Destroy(spawnedInstance);
                     break;
                 }
+
 
                 if (button.facePlaceable)
                 {
                     if (!aimedFace.state.wired)
                     {
+                        button.TriggerActivationFlash(false);
                         Destroy(spawnedInstance);
                         continue;
                     }
 
+                    button.TriggerActivationFlash(true);
                     currencyManager.Add(-cost);
                     aimedFace.state.occupiedBy = spawnedInstance;
                     MapInput.PlaceObjectOnFaceInstantly(spawnedInstance, aimedFace);
