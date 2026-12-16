@@ -118,7 +118,7 @@ MonoBehaviour:
   facePlaceable: 1
   shortcutText: {fileID: 831975862238221899}
   activationRect: {fileID: 2745087879591558209}
-  validColor: {r: 0, g: 1, b: 0, a: 0.5019608}
+  validColor: {r: 1, g: 1, b: 1, a: 0.5019608}
   invalidColor: {r: 1, g: 0, b: 0, a: 0.5019608}
   popInDuration: 0.05
   fadeOutDuration: 0.2
