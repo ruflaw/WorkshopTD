@@ -14,5 +14,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/FinalScene.unity
     guid: c5989c88eb08c7f479bcfd731ed99f19
+  - enabled: 1
+    path: Assets/Scenes/ZOO.unity
+    guid: fd24955706035814c9118629a460a21b
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

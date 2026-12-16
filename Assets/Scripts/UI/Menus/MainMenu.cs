@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(Menu))]
 public class MainMenu : MonoBehaviour
@@ -160,6 +161,11 @@ public class MainMenu : MonoBehaviour
         pauseMenu.enabled = true;
 
         Destroy(gameObject);
+    }
+
+    public void OnZooButtonPressed()
+    {
+        SceneManager.LoadScene("ZOO");
     }
 
     public void OnOptionsButtonPressed()
