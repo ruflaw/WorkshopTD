@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Globalization;
+using TMPro;
 using UnityEngine;
 
 public class MapWaveManager : MonoBehaviour
@@ -16,6 +17,8 @@ public class MapWaveManager : MonoBehaviour
 
     [SerializeField] private WaveSpawner[] spawners = new WaveSpawner[SPAWNER_COUNT];
     public Transform FirstSpawner => spawners[0]?.transform;
+
+    [SerializeField] private TextMeshProUGUI waveCountLabel;
 
     [SerializeField] private float healthMultiplicatorPerWave = 1.2f;
 
@@ -305,6 +308,9 @@ public class MapWaveManager : MonoBehaviour
         if (waveData == null)
             return;
         int waveNumber = waveIndex + 1;
+
+        waveCountLabel.text = "Wave #" + waveNumber.ToString();
+
         remainingEnemiesPerWave.TryAdd(waveNumber, 0);
         activeSpawnersPerWave.TryAdd(waveNumber, 0);
         bool anySpawnerActive = false;

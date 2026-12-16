@@ -1228,6 +1228,7 @@ MonoBehaviour:
   - {fileID: 2898595380094383413}
   - {fileID: 5963755161976999840}
   - {fileID: 2320483485759723443}
+  waveCountLabel: {fileID: 9022504927702678764}
   healthMultiplicatorPerWave: 1.2
   waveData: {fileID: 4900000, guid: f0b21d9116edbde42a8ac4012b949f97, type: 3}
   startAllWavesOnStart: 0
@@ -2227,3 +2228,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f8da661451008c6479def83ecf6ee098, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TimeContainer
+--- !u!114 &9022504927702678764 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2265811919289446188, guid: 70bf61e745e72c548964f76e59c241c6, type: 3}
+  m_PrefabInstance: {fileID: 7081813116907557824}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
