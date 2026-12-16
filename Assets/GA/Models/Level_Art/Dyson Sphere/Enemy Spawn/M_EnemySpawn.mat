@@ -38,7 +38,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _Ambient_Occlusion:
-        m_Texture: {fileID: 2800000, guid: daca83c1bb2b55d4da6b979001b4a953, type: 3}
+        m_Texture: {fileID: 2800000, guid: 412c93abe9a3db24a97f980db22c32b7, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BaseMap:
@@ -46,7 +46,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Base_Color:
-        m_Texture: {fileID: 2800000, guid: ffddab4566de6b34eb86ee97572702ad, type: 3}
+        m_Texture: {fileID: 2800000, guid: 07a46dd6093bb364eab462b4b91acf2a, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
@@ -70,7 +70,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Emissive_Color:
-        m_Texture: {fileID: 2800000, guid: fdc1270bdeb1a1246b44fb8774ad2922, type: 3}
+        m_Texture: {fileID: 2800000, guid: addd6ad24b5f5204c873b8290fa2824e, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
@@ -78,7 +78,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Metallic:
-        m_Texture: {fileID: 2800000, guid: de227d64e4757b34d90c71aa49039070, type: 3}
+        m_Texture: {fileID: 2800000, guid: 1003d1cda3e1db0428e3e72bfec6a6ae, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
@@ -86,7 +86,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Normal_Map:
-        m_Texture: {fileID: 2800000, guid: 7d875804c03311c468ee8219a4c5a4d9, type: 3}
+        m_Texture: {fileID: 2800000, guid: b00caade732666343a3dc158e3fb41d7, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _OcclusionMap:
@@ -98,7 +98,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _Smoothness:
-        m_Texture: {fileID: 2800000, guid: 221d82331ffb3bd4a85be48596b422df, type: 3}
+        m_Texture: {fileID: 2800000, guid: efb3b564e21f9824e94de9a019e40564, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _SpecGlossMap:

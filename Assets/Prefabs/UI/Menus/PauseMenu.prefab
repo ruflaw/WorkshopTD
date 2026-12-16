@@ -148,6 +148,7 @@ GameObject:
   - component: {fileID: 7341426181778398424}
   - component: {fileID: 2800016635018029959}
   - component: {fileID: 5269721801561532862}
+  - component: {fileID: 8858141122348583589}
   m_Layer: 0
   m_Name: ResumeButton
   m_TagString: Untagged
@@ -240,6 +241,21 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &8858141122348583589
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 793210449538556509}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bafce5bc4cd7bf4193503e0e2632b4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
+  hoverScaleMultiplier: 1.08
+  transitionSpeed: 12
+  targetSelectable: {fileID: 0}
 --- !u!1 &2698462230406380791
 GameObject:
   m_ObjectHideFlags: 0
@@ -327,6 +343,7 @@ GameObject:
   - component: {fileID: 3741615623922726441}
   - component: {fileID: 2055598150895799853}
   - component: {fileID: 4989073370009472827}
+  - component: {fileID: 3353399253869825720}
   m_Layer: 0
   m_Name: RestartLevelButton
   m_TagString: Untagged
@@ -449,6 +466,21 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &3353399253869825720
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3098184517913415340}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bafce5bc4cd7bf4193503e0e2632b4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
+  hoverScaleMultiplier: 1.08
+  transitionSpeed: 12
+  targetSelectable: {fileID: 0}
 --- !u!1 &3237644432923914824
 GameObject:
   m_ObjectHideFlags: 0
@@ -611,6 +643,7 @@ GameObject:
   - component: {fileID: 4693371990584923799}
   - component: {fileID: 33695995882193985}
   - component: {fileID: 4088230752075696155}
+  - component: {fileID: 4164929905994307937}
   m_Layer: 0
   m_Name: MainMenuButton
   m_TagString: Untagged
@@ -733,6 +766,21 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &4164929905994307937
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4323545534286835059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bafce5bc4cd7bf4193503e0e2632b4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
+  hoverScaleMultiplier: 1.08
+  transitionSpeed: 12
+  targetSelectable: {fileID: 0}
 --- !u!1 &4537886643925307171
 GameObject:
   m_ObjectHideFlags: 0
@@ -1553,6 +1601,7 @@ GameObject:
   - component: {fileID: 3951558145895281842}
   - component: {fileID: 5413943598775711659}
   - component: {fileID: 5717636561735633749}
+  - component: {fileID: 4439666755772638032}
   m_Layer: 0
   m_Name: OptionsButton
   m_TagString: Untagged
@@ -1675,6 +1724,21 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &4439666755772638032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7320032537241285409}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bafce5bc4cd7bf4193503e0e2632b4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
+  hoverScaleMultiplier: 1.08
+  transitionSpeed: 12
+  targetSelectable: {fileID: 0}
 --- !u!1 &8146868711532038246
 GameObject:
   m_ObjectHideFlags: 0
@@ -1824,6 +1888,7 @@ GameObject:
   - component: {fileID: 898305835561560288}
   - component: {fileID: 1760152770767655729}
   - component: {fileID: 4298072938168284332}
+  - component: {fileID: 1305352154356027694}
   m_Layer: 0
   m_Name: QuitGameButton
   m_TagString: Untagged
@@ -1946,6 +2011,21 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &1305352154356027694
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8489981947323477023}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bafce5bc4cd7bf4193503e0e2632b4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
+  hoverScaleMultiplier: 1.08
+  transitionSpeed: 12
+  targetSelectable: {fileID: 0}
 --- !u!1 &8835543247708538403
 GameObject:
   m_ObjectHideFlags: 0
