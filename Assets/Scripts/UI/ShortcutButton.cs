@@ -12,6 +12,7 @@ public class ShortcutButton : MonoBehaviour
 
     private void Start()
     {
+        shortcutText.richText = true;
         UpdateShortcutButtonLabel();
     }
 
@@ -32,7 +33,7 @@ public class ShortcutButton : MonoBehaviour
                 var cost = prefabToSpawn.GetComponent<Cost>().cost;
 
                 if (cost != 0f)
-                    prefabName += cost.ToString();
+                    prefabName += cost.ToString() + " <sprite=0>";
             }
             
             if (TryGetComponent<CooldownButton>(out var cooldownButton))

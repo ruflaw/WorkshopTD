@@ -154,6 +154,7 @@ GameObject:
   - component: {fileID: 4074958617015426846}
   - component: {fileID: 7625567697097550059}
   - component: {fileID: 7822467647226341155}
+  - component: {fileID: 8313737770491049106}
   m_Layer: 5
   m_Name: SlowButton
   m_TagString: Untagged
@@ -262,6 +263,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &8313737770491049106
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1588639346461794920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bafce5bc4cd7bf4193503e0e2632b4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
+  hoverScaleMultiplier: 1.08
+  transitionSpeed: 12
+  targetSelectable: {fileID: 0}
 --- !u!1 &1867216815624088416
 GameObject:
   m_ObjectHideFlags: 0
@@ -648,6 +664,7 @@ GameObject:
   - component: {fileID: 5195908203073903549}
   - component: {fileID: 6919126227932612393}
   - component: {fileID: 987010243802442368}
+  - component: {fileID: 6478331138749651920}
   m_Layer: 5
   m_Name: PlayPauseButton
   m_TagString: Untagged
@@ -756,6 +773,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &6478331138749651920
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4397429654015225885}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bafce5bc4cd7bf4193503e0e2632b4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
+  hoverScaleMultiplier: 1.08
+  transitionSpeed: 12
+  targetSelectable: {fileID: 0}
 --- !u!1 &4476386937649617405
 GameObject:
   m_ObjectHideFlags: 0
@@ -1190,6 +1222,7 @@ GameObject:
   - component: {fileID: 8692894073043892903}
   - component: {fileID: 1723843527843260849}
   - component: {fileID: 4681136555642723239}
+  - component: {fileID: 2825013158629310352}
   m_Layer: 5
   m_Name: FastButton
   m_TagString: Untagged
@@ -1298,6 +1331,21 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2825013158629310352
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6842317134727045062}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bafce5bc4cd7bf4193503e0e2632b4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
+  hoverScaleMultiplier: 1.08
+  transitionSpeed: 12
+  targetSelectable: {fileID: 0}
 --- !u!1 &7264232936196386413
 GameObject:
   m_ObjectHideFlags: 0
@@ -1893,6 +1941,18 @@ PrefabInstance:
     - target: {fileID: 1484442761981749825, guid: db59b7ab2ff9928408cc78a4ae86c8a2, type: 3}
       propertyPath: m_Name
       value: TowerButton1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2130960748818818070, guid: db59b7ab2ff9928408cc78a4ae86c8a2, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2130960748818818070, guid: db59b7ab2ff9928408cc78a4ae86c8a2, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 6805150946426555134, guid: 767ae0d4858c9ea48b2ba6088af702cd, type: 3}
+    - target: {fileID: 2130960748818818070, guid: db59b7ab2ff9928408cc78a4ae86c8a2, type: 3}
+      propertyPath: m_PreserveAspect
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2796766638478567438, guid: db59b7ab2ff9928408cc78a4ae86c8a2, type: 3}
       propertyPath: m_Pivot.x

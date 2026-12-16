@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2069288584496020520}
   - component: {fileID: 3856560779992698186}
   - component: {fileID: 4207347157755782313}
+  - component: {fileID: 5474200779443066733}
   m_Layer: 0
   m_Name: BackButton
   m_TagString: Untagged
@@ -103,6 +104,21 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &5474200779443066733
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 128241568979184385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5bafce5bc4cd7bf4193503e0e2632b4a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
+  hoverScaleMultiplier: 1.08
+  transitionSpeed: 12
+  targetSelectable: {fileID: 0}
 --- !u!1 &2008889000859102032
 GameObject:
   m_ObjectHideFlags: 0
