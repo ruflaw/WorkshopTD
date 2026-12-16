@@ -86,27 +86,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2623261501528686820, guid: e44a5790bb8027e4a9c187147b0a797e, type: 3}
       propertyPath: InitialModule.startColor.maxColor.b
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2623261501528686820, guid: e44a5790bb8027e4a9c187147b0a797e, type: 3}
       propertyPath: InitialModule.startColor.maxColor.g
-      value: 1
+      value: 0.7194657
       objectReference: {fileID: 0}
     - target: {fileID: 2623261501528686820, guid: e44a5790bb8027e4a9c187147b0a797e, type: 3}
       propertyPath: InitialModule.startColor.maxColor.r
-      value: 1
+      value: 0.3066038
       objectReference: {fileID: 0}
     - target: {fileID: 2623261501528686820, guid: e44a5790bb8027e4a9c187147b0a797e, type: 3}
       propertyPath: InitialModule.startColor.minColor.b
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2623261501528686820, guid: e44a5790bb8027e4a9c187147b0a797e, type: 3}
       propertyPath: InitialModule.startColor.minColor.g
-      value: 0.7529412
+      value: 0.9687029
       objectReference: {fileID: 0}
     - target: {fileID: 2623261501528686820, guid: e44a5790bb8027e4a9c187147b0a797e, type: 3}
       propertyPath: InitialModule.startColor.minColor.r
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3263525590242699040, guid: e44a5790bb8027e4a9c187147b0a797e, type: 3}
       propertyPath: scalingMode
@@ -114,23 +114,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3263525590242699040, guid: e44a5790bb8027e4a9c187147b0a797e, type: 3}
       propertyPath: InitialModule.startColor.maxColor.b
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3263525590242699040, guid: e44a5790bb8027e4a9c187147b0a797e, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0.7707996
       objectReference: {fileID: 0}
     - target: {fileID: 3263525590242699040, guid: e44a5790bb8027e4a9c187147b0a797e, type: 3}
       propertyPath: InitialModule.startColor.maxColor.r
-      value: 1
+      value: 0.4292453
       objectReference: {fileID: 0}
     - target: {fileID: 3263525590242699040, guid: e44a5790bb8027e4a9c187147b0a797e, type: 3}
       propertyPath: InitialModule.startColor.minColor.b
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3263525590242699040, guid: e44a5790bb8027e4a9c187147b0a797e, type: 3}
       propertyPath: InitialModule.startColor.minColor.g
-      value: 0.7529412
+      value: 0.978901
       objectReference: {fileID: 0}
     - target: {fileID: 3263525590242699040, guid: e44a5790bb8027e4a9c187147b0a797e, type: 3}
       propertyPath: InitialModule.startColor.minColor.r
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8652517119434962361, guid: e44a5790bb8027e4a9c187147b0a797e, type: 3}
       propertyPath: m_Name

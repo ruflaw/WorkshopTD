@@ -102,7 +102,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6513358764735707149}
   m_Layer: 0
-  m_Name: VFX_Electric_PR
+  m_Name: VFX_Electric_PR01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

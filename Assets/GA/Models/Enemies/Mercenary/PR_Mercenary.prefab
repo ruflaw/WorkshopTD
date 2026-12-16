@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3169476371948641001}
   m_Layer: 0
-  m_Name: M_FlyingEnemy
+  m_Name: PR_Mercenary
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -80,6 +80,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -6220593927423978475, guid: d9b49739118dd184494ddaa8a1cbb427, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 0763c702300dd8f4e914b92d7984c479, type: 2}
     - target: {fileID: 919132149155446097, guid: d9b49739118dd184494ddaa8a1cbb427, type: 3}
       propertyPath: m_Name
       value: SM_FlyingEnemy

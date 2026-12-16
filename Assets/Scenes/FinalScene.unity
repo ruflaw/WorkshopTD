@@ -2140,15 +2140,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 383074417}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -17.1, y: 5.88, z: 30}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2013040432}
   - {fileID: 1408010380}
   - {fileID: 2059234813}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 624831082}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &390509653 stripped
 Transform:
@@ -2975,6 +2975,41 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: b94781549fb578b45bcf942842ce1fc5, type: 3}
   m_PrefabInstance: {fileID: 600317570}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &624831081
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 624831082}
+  m_Layer: 0
+  m_Name: PR_Stars
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &624831082
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 624831081}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -17.1, y: 5.88, z: 30}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 383074418}
+  - {fileID: 988649722}
+  - {fileID: 2002619491}
+  - {fileID: 1070449463}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &632331814
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5114,14 +5149,14 @@ Transform:
   m_GameObject: {fileID: 988649721}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 0.06663755, z: -0, w: 0.9977773}
-  m_LocalPosition: {x: -17.1, y: 36.8, z: 19.2}
-  m_LocalScale: {x: 0.6213803, y: 0.6213803, z: 0.6213803}
+  m_LocalPosition: {x: 0, y: 30.919998, z: -10.799999}
+  m_LocalScale: {x: 0.6213804, y: 0.6213803, z: 0.6213804}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1579701857}
   - {fileID: 2121717869}
   - {fileID: 1873524863}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 624831082}
   m_LocalEulerAnglesHint: {x: 0, y: 7.642, z: 0}
 --- !u!1001 &992740959
 PrefabInstance:
@@ -5339,14 +5374,14 @@ Transform:
   m_GameObject: {fileID: 1070449462}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7571654, y: 0.0077602873, z: 0.6531409, w: 0.0068843006}
-  m_LocalPosition: {x: -46.3, y: -36.2, z: -27.5}
-  m_LocalScale: {x: 0.7861704, y: 0.7861704, z: 0.7861704}
+  m_LocalPosition: {x: -29.199999, y: -42.08, z: -57.5}
+  m_LocalScale: {x: 0.78617036, y: 0.78617036, z: 0.78617036}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 46514209}
   - {fileID: 1445226796}
   - {fileID: 155412199}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 624831082}
   m_LocalEulerAnglesHint: {x: -1.178, y: 261.561, z: -179.842}
 --- !u!1001 &1088022055
 PrefabInstance:
@@ -9376,14 +9411,14 @@ Transform:
   m_GameObject: {fileID: 2002619490}
   serializedVersion: 2
   m_LocalRotation: {x: -0.9977236, y: 0.0006912717, z: -0.066634, w: 0.010350738}
-  m_LocalPosition: {x: -7.9, y: -42.8, z: -28}
-  m_LocalScale: {x: 0.7861704, y: 0.7861704, z: 0.7861704}
+  m_LocalPosition: {x: 9.200001, y: -48.68, z: -58}
+  m_LocalScale: {x: 0.78617054, y: 0.7861704, z: 0.7861705}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 61181657}
   - {fileID: 1367779634}
   - {fileID: 558097280}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 624831082}
   m_LocalEulerAnglesHint: {x: -1.178, y: 172.357, z: -179.842}
 --- !u!4 &2005769679 stripped
 Transform:
@@ -10004,7 +10039,4 @@ SceneRoots:
   - {fileID: 1844874255}
   - {fileID: 2132664895}
   - {fileID: 8922631151417159248}
-  - {fileID: 383074418}
-  - {fileID: 988649722}
-  - {fileID: 2002619491}
-  - {fileID: 1070449463}
+  - {fileID: 624831082}

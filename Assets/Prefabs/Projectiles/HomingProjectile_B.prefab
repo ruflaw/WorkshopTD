@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1554041278409582500}
   - component: {fileID: 3250194810083943585}
   m_Layer: 0
-  m_Name: HomingProjectile_Red
+  m_Name: HomingProjectile_B
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -117,27 +117,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3295610365248899214, guid: aa012bd44200b974f937ab76c8a7725b, type: 3}
       propertyPath: InitialModule.startColor.maxColor.b
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3295610365248899214, guid: aa012bd44200b974f937ab76c8a7725b, type: 3}
       propertyPath: InitialModule.startColor.maxColor.g
-      value: 0
+      value: 0.8491096
       objectReference: {fileID: 0}
     - target: {fileID: 3295610365248899214, guid: aa012bd44200b974f937ab76c8a7725b, type: 3}
       propertyPath: InitialModule.startColor.maxColor.r
-      value: 1
+      value: 0.3820755
       objectReference: {fileID: 0}
     - target: {fileID: 3295610365248899214, guid: aa012bd44200b974f937ab76c8a7725b, type: 3}
       propertyPath: InitialModule.startColor.minColor.b
-      value: 0.2509804
+      value: 0.99020815
       objectReference: {fileID: 0}
     - target: {fileID: 3295610365248899214, guid: aa012bd44200b974f937ab76c8a7725b, type: 3}
       propertyPath: InitialModule.startColor.minColor.g
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3295610365248899214, guid: aa012bd44200b974f937ab76c8a7725b, type: 3}
       propertyPath: InitialModule.startColor.minColor.r
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3855361706647882860, guid: aa012bd44200b974f937ab76c8a7725b, type: 3}
       propertyPath: m_LocalScale.x
@@ -185,51 +185,51 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7511872664573586526, guid: aa012bd44200b974f937ab76c8a7725b, type: 3}
       propertyPath: InitialModule.startColor.maxColor.b
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7511872664573586526, guid: aa012bd44200b974f937ab76c8a7725b, type: 3}
       propertyPath: InitialModule.startColor.maxColor.g
-      value: 0
+      value: 0.8540806
       objectReference: {fileID: 0}
     - target: {fileID: 7511872664573586526, guid: aa012bd44200b974f937ab76c8a7725b, type: 3}
       propertyPath: InitialModule.startColor.maxColor.r
-      value: 1
+      value: 0.2216981
       objectReference: {fileID: 0}
     - target: {fileID: 7511872664573586526, guid: aa012bd44200b974f937ab76c8a7725b, type: 3}
       propertyPath: InitialModule.startColor.minColor.b
-      value: 0.2509804
+      value: 0.9600265
       objectReference: {fileID: 0}
     - target: {fileID: 7511872664573586526, guid: aa012bd44200b974f937ab76c8a7725b, type: 3}
       propertyPath: InitialModule.startColor.minColor.g
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7511872664573586526, guid: aa012bd44200b974f937ab76c8a7725b, type: 3}
       propertyPath: InitialModule.startColor.minColor.r
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7560849518270738782, guid: aa012bd44200b974f937ab76c8a7725b, type: 3}
       propertyPath: m_Parameters.colorGradient.key0.b
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7560849518270738782, guid: aa012bd44200b974f937ab76c8a7725b, type: 3}
       propertyPath: m_Parameters.colorGradient.key0.g
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7560849518270738782, guid: aa012bd44200b974f937ab76c8a7725b, type: 3}
       propertyPath: m_Parameters.colorGradient.key0.r
-      value: 1
+      value: 0.3915094
       objectReference: {fileID: 0}
     - target: {fileID: 7560849518270738782, guid: aa012bd44200b974f937ab76c8a7725b, type: 3}
       propertyPath: m_Parameters.colorGradient.key1.b
-      value: 0.2509804
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7560849518270738782, guid: aa012bd44200b974f937ab76c8a7725b, type: 3}
       propertyPath: m_Parameters.colorGradient.key1.g
-      value: 0
+      value: 0.66026175
       objectReference: {fileID: 0}
     - target: {fileID: 7560849518270738782, guid: aa012bd44200b974f937ab76c8a7725b, type: 3}
       propertyPath: m_Parameters.colorGradient.key1.r
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7560849518270738782, guid: aa012bd44200b974f937ab76c8a7725b, type: 3}
       propertyPath: m_Parameters.widthCurve.m_Curve.Array.data[0].value
