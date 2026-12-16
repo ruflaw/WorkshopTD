@@ -1894,6 +1894,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: TowerButton1
       objectReference: {fileID: 0}
+    - target: {fileID: 2130960748818818070, guid: db59b7ab2ff9928408cc78a4ae86c8a2, type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2130960748818818070, guid: db59b7ab2ff9928408cc78a4ae86c8a2, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 6805150946426555134, guid: 767ae0d4858c9ea48b2ba6088af702cd, type: 3}
+    - target: {fileID: 2130960748818818070, guid: db59b7ab2ff9928408cc78a4ae86c8a2, type: 3}
+      propertyPath: m_PreserveAspect
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2796766638478567438, guid: db59b7ab2ff9928408cc78a4ae86c8a2, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
