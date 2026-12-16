@@ -5,7 +5,7 @@ using UnityEngine.UI;
 [RequireComponent(typeof(RectTransform))]
 public class ButtonHoverScale : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
-    const float hoverScaleMultiplier = 1.06f;
+    [SerializeField] private float hoverScaleMultiplier = 1.06f;
 
     const float transitionSpeed = 20f;
 

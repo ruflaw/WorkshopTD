@@ -584,7 +584,7 @@ MonoBehaviour:
   mapInput: {fileID: 0}
   outcomeImage: {fileID: 2886643468345901703}
   mapHealth: {fileID: 0}
-  defeatSprite: {fileID: -8878894414690091467, guid: 7875882c24bd3004db96e549555a4a50, type: 3}
+  defeatSprite: {fileID: -3163589452071012158, guid: 6ddd13213ccf81e459b3175475c306ea, type: 3}
   victorySprite: {fileID: -8878894414690091467, guid: 7875882c24bd3004db96e549555a4a50, type: 3}
 --- !u!1 &5512529961574553372
 GameObject:

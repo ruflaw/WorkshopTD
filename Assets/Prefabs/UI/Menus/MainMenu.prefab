@@ -116,8 +116,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bafce5bc4cd7bf4193503e0e2632b4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
-  hoverScaleMultiplier: 1.08
-  transitionSpeed: 12
+  hoverScaleMultiplier: 1.06
   targetSelectable: {fileID: 0}
 --- !u!1 &1278675937657241083
 GameObject:
@@ -1044,8 +1043,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bafce5bc4cd7bf4193503e0e2632b4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
-  hoverScaleMultiplier: 1.08
-  transitionSpeed: 12
+  hoverScaleMultiplier: 1.06
   targetSelectable: {fileID: 0}
 --- !u!1 &8029666616242254693
 GameObject:
@@ -1238,8 +1236,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bafce5bc4cd7bf4193503e0e2632b4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonHoverScale
-  hoverScaleMultiplier: 1.08
-  transitionSpeed: 12
+  hoverScaleMultiplier: 1.06
   targetSelectable: {fileID: 0}
 --- !u!1 &8941005154454487540
 GameObject:
